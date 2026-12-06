@@ -19,10 +19,30 @@ Planning session with the project owner on 2026-12-06 (Opus). Every decision bel
 
 ## How to run this
 
-- Open a new chat in this workspace and type `/execute`. Do one item per chat.
-- `/execute` reads `HANDOFF.md`, then takes the first item below whose status is `planned` or `in-progress`.
+- Open a new chat in your lane's workspace (table below) and type `/execute`. Do one item per chat.
+- `/execute` reads `HANDOFF.md` in that folder, then takes the item named there, or else the first item **of its own lane** whose status is `planned` or `in-progress`.
 - Items marked `blocked` are skipped until the owner clears the blocker. Clear one by editing its status to `planned`.
-- Each plan in `plans/` is complete. Do not re-plan with `/plan`, and do not re-ask the decisions listed below.
+- Each plan in `plans/` is complete. Do not re-plan with `/plan`, and do not re-ask the decisions listed below. When an item is done, the next `/execute` takes the lane's next item; ignore the template's "Run /plan" line.
+
+### Parallel lanes
+
+Up to three chats can run at once, one per lane. Each lane has its own folder, branch, `HANDOFF.md` and ports, so the chats never edit the same files. Your lane is the one whose folder your chat opened in.
+
+| Lane | VS Code workspace | Folder | Branch | Items | Ports |
+|---|---|---|---|---|---|
+| A, website | `c:\Users\rexed\codes\yif.code-workspace` | `c:\Users\rexed\codes\yif` | `roadmap/dec-2026` | 01, 02, 03, 04, 05, 16 | website 3000 |
+| B, sign-on | `c:\Users\rexed\codes\yif-wt-sso.code-workspace` | `c:\Users\rexed\codes\yif-wt-sso` (git worktree) | `roadmap/wt-sso` | 06 | website 3010; throwaway DB 51313–51315 |
+| C, community | `c:\Users\rexed\codes\yif-wt-community.code-workspace` | docs in `c:\Users\rexed\codes\yif-wt-community` (git worktree); code in `c:\Users\rexed\codes\yif-community` | `roadmap/wt-community` (docs); `main` (yif-community) | 07–15, 17 | community 3200; throwaway DB 51323–51325 |
+
+Lane rules:
+
+1. Run only your lane's items. When the rest are done or blocked, stop and say so.
+2. Stay on your lane's branch. Never `git switch` to another lane's branch (git refuses anyway, because each branch is checked out in its own folder).
+3. Edit only your own lane's folders. Lane C writes its `HANDOFF.md`, `ROADMAP.md` status and plan checkboxes in `yif-wt-community`, never in `yif`.
+4. Ports: lane A's website runs on 3000 (`pnpm dev`); lane B's on 3010 (`pnpm dev -p 3010`; its `.env.local` already points at 3010); the community on 3200. `pnpm email` (React Email preview) uses 3001. Only lane B starts the website's throwaway database (`node scripts/start-test-db.mjs`); lane C's copy uses its own ports (plan 07 step 6).
+5. Item 08 needs item 06. Lane C starts 08 only when `git log roadmap/wt-sso --oneline --grep "^item 06:"` shows a commit; until then it stops after 07. From item 08 on, the community signs in against lane B's website: run `pnpm dev -p 3010` in `yif-wt-sso` and set the community's `YIF_URL=http://localhost:3010`.
+6. Merging: when lane B's items are done, it merges `roadmap/dec-2026` into its own branch, fixes any conflicts, re-runs lint, build and tests, and commits. Lane A then merges `roadmap/wt-sso`, and `roadmap/wt-community` whenever it has new commits, into `roadmap/dec-2026`, but only between items (clean working tree), then re-runs lint and build and commits. `HANDOFF.md` always keeps the receiving branch's version (`.gitattributes` sets `merge=ours`). In `ROADMAP.md` conflicts, keep the most advanced status for each row. Never merge into `main`.
+7. One chat per lane at a time. Running item 02 in a second chat while lane A is on item 01 breaks both.
 
 ## Repositories
 
@@ -80,8 +100,17 @@ Order notes: 06 must be done before 08. Items 09 to 13 can run in any order afte
 **Mobile**
 - Plan the remaining app work, and design the community so it can appear inside the app later (item 17).
 
-**Working rules**
-- Commit each finished item (owner, 2026-12-06). Branches and messages are in `HANDOFF.md`, "Commits". Never push, merge into `main` or deploy without the owner's OK.
+**Working rules** (kept here because `/execute` rewrites `HANDOFF.md` from its template)
+- Commit each finished item (owner, 2026-12-06). Branches: see the lanes table; yif-mobile uses `roadmap/dec-2026` (create it from `main` the first time); yif-community uses `main` (a new repo, with no remote).
+- When an item's definition of done passes, commit in every repo the item touched, with the message `item NN: <item name>` plus a short body listing the main changes. Update `HANDOFF.md` first, so it is in the commit.
+- If an item ends unfinished, commit the work so far as `item NN (in progress): <what is done>`, but only if lint and build pass; otherwise leave it uncommitted and say why in `HANDOFF.md`.
+- Never commit `.env*` files, secrets, `node_modules`, build output or downloaded raw datasets.
+- Never push, merge into `main` or deploy without the owner's OK in the current chat. `main` on the website deploys to production.
+- Never run `prisma migrate` or tests against the database in `.env.local`. It is the real production database. Use a throwaway database from `node scripts/start-test-db.mjs`, and pass `DATABASE_URL` explicitly.
+- Never modify `c:\Users\rexed\codes\singletree`.
+- Never put secrets (keys, passwords, database URLs) in the repo, in chat, or in `HANDOFF.md`.
+- On Windows, long Bash heredocs fail. Write files with the Write tool.
+- `flutter analyze` and Gradle builds take 10 minutes or more. Run them in the background.
 
 ## Open questions (owner)
 
