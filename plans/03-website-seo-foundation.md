@@ -19,7 +19,7 @@ Every public page is crawlable, canonical, uniquely titled and described, shares
 5. **noindex** in `app/(auth)/layout.tsx`, `app/admin/layout.tsx`, `app/(public)/payment/**` and `app/(public)/join/[token]` (metadata `robots: { index: false, follow: false }`).
 6. **Open Graph images**: `app/opengraph-image.tsx` (brand default, 1200×630, using `next/og`), plus `opengraph-image.tsx` in `blog/[slug]` and `events/[slug]` showing the item's title, date and the YIF mark. Load Cormorant Garamond for the image text.
 7. **JSON-LD** through `components/seo/JsonLd.tsx` (escape `<`):
-   - Root layout: `NGO` and `WebSite` with the `@id`s in standard §4. The description includes "the brainchild of Yoruba indigenes at home and in the diaspora". `sameAs` = the Facebook, Instagram and X profiles from the footer, plus anything the owner adds (open question 5).
+   - Root layout: `NGO` and `WebSite` with the `@id`s in standard §4. The description includes "the brainchild of Yoruba indigenes at home and in the diaspora". `sameAs` = the Facebook, Instagram and X profiles from the footer, plus anything the owner adds (ROADMAP open question 2).
    - `BreadcrumbList` on every non-home public page (one `Breadcrumbs` component that renders both the visible trail and the JSON-LD).
    - `Event` on `events/[slug]` and the Yoruba World Day page, with offers from the ticket tiers. Nigeria times get `+01:00`; follow the time rules in `docs/YIF Member App Build Plan.md` (M2 decisions).
    - `NewsArticle` on `blog/[slug]`.

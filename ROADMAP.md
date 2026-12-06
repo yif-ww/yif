@@ -64,6 +64,8 @@ Order notes: 06 must be done before 08. Items 09 to 13 can run in any order afte
 - The current sacred-places slideshow moves to its own "Yoruba Heritage Sites" band lower on the homepage.
 - Hero layout: **concept B, full-bleed portrait**, as drawn on the design canvas (desktop and phone): https://claude.ai/artifact/NNrMNeovj39Tf3PVbguPas
 - About page: YIF is "the brainchild of Yoruba indigenes" worldwide. No single founder is named in the story text. All 14 founding members from the original site are listed A to Z by surname. The two known titles (Founding Chairman, Founding President/CEO) are kept as roles, and everyone else is "Founding Member".
+- Spellings confirmed: Frederick Fasehun, Mobolaji Osomo, Okunade Sijuwade.
+- The current Alaafin, Oba Abimbola Akeem Owoade I, is **not** a YIF patron. The late Alaafin Lamidi Adeyemi stays on the patron list, marked "Late".
 - Search: build for SEO, AEO and GEO as one standard (`docs/SEO AEO GEO Standard.md`). AI crawlers are allowed.
 
 **Community**
@@ -82,9 +84,7 @@ Order notes: 06 must be done before 08. Items 09 to 13 can run in any order afte
 
 ## Open questions (owner)
 
-1. Is the current Alaafin, Oba Abimbola Akeem Owoade I, a YIF Grand Patron? Item 02 marks the late Alaafin Lamidi Adeyemi as "Late" either way, and adds the current Alaafin as a patron only if the owner says yes.
-2. Name spellings in the founding list. Item 02 uses the common published spellings: Frederick Fasehun (not Fasheun), Mobolaji Osomo (not Oshomo), Okunade Sijuwade (not Okuade Sijuade). Correct them if YIF writes them differently.
-3. Yoruba level names for gamification (item 11) need a Yoruba speaker to confirm spelling and tone marks.
-4. Social profiles beyond Facebook, Instagram and X (YouTube, LinkedIn, TikTok?), and whether YIF has a Wikipedia or Wikidata entry or a UN ECOSOC NGO database page (items 03 and 04).
-5. Google Search Console and Bing Webmaster Tools access for yifww.org (items 03 and 04).
-6. Default tier benefits for courses (Community PRD §4.4 proposes Gold and Platinum free, Silver 50% off). Admins can change them at any time.
+1. Yoruba level names for gamification (item 11) need a Yoruba speaker to confirm spelling and tone marks.
+2. Social profiles beyond Facebook, Instagram and X (YouTube, LinkedIn, TikTok?), and whether YIF has a Wikipedia or Wikidata entry or a UN ECOSOC NGO database page (items 03 and 04).
+3. Google Search Console and Bing Webmaster Tools access for yifww.org (items 03 and 04).
+4. Default tier benefits for courses (Community PRD §4.4 proposes Gold and Platinum free, Silver 50% off). Admins can change them at any time.
