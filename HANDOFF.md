@@ -1,37 +1,40 @@
 ## Status
 
-Planning complete on 2026-12-06 (Opus). Hero concept B chosen. Nothing is built yet. Work runs in up to three parallel lanes (`ROADMAP.md`, "Parallel lanes"). **This folder is lane A (website).**
+Item #01 hero is built and verified except LCP (not under 2.5 s). Work is **uncommitted** on `roadmap/dec-2026`. **This folder is lane A (website).**
 
 ## Active roadmap item
 
-#01 — website-hero-icons — planned (concept B)
+#01 — website-hero-icons — in-progress
 
 ## Done this session
 
-- Wrote `ROADMAP.md`, `plans/01` to `plans/17`, `docs/SEO AEO GEO Standard.md`, `docs/community/YIF Community PRD.md` and `docs/community/YIF Community Architecture.md`.
-- Hero concepts on the design canvas (B chosen): https://claude.ai/artifact/NNrMNeovj39Tf3PVbguPas
-- Set up lane B (`c:\Users\rexed\codes\yif-wt-sso`, item 06) and lane C (`c:\Users\rexed\codes\yif-wt-community`, items 07 onward) as git worktrees with their own `HANDOFF.md`.
+- Hero slideshow (concept B): `HeroIcons.tsx` parts plus `HeroSection.tsx`; heritage band `HeritageSites.tsx`; `JsonLd.tsx`; photo credits and Person `ItemList` in `HeroCredits.tsx`.
+- 4 slides: Ooni Ogunwusi, Soyinka, Olajuwon, Joshua. Yoruba heritage confirmed on Wikipedia; licences in `lib/hero-icons.ts`.
+- `#icon-<id>` now opens a profile in the icons wall; the wall anchor is `id="icons"`.
+- Fela's wall photo replaced (public domain). `Femi_Kuti.jpg` and the watermarked Alaafin file deleted.
+- Ankara border PNGs converted to WebP (800 KB to 80 KB).
+- Verified: contrast 64/64 (scripted), keyboard, pause, hover, reduced motion, names and roles in the HTML, CLS 0, `pnpm build` passes. Screenshots: `docs/screenshots/item-01/`.
 
 ## Current state
 
-- Files touched: documents only.
+- Files touched: `git status`. New: `lib/hero-icons.ts`, `lib/heritage-sites.ts`, `components/home/Hero{Icons,Credits}.tsx`, `HeritageSites.tsx`, `components/shared/JsonLd.tsx`, `public/image/hero-icons/`.
+- Conflicts with PRD/spec: portrait starts at 36% (plan says 28%), and on phones it fills the top 66% of the hero, not all of it. Both are for text contrast and so captions never cover faces. I built from the plan text and did not open the design canvas.
 - Known issues:
-  - Production lacks `QR_SIGNING_PRIVATE_KEY`: `GET https://www.yifww.org/api/mobile/v1/keys` answers 503 `QR_SIGNING_UNAVAILABLE` (item 05).
-  - `lib/yoruba-icons.ts` uses `Femi_Kuti.jpg` (Fela's son) as Fela's photo (items 01 and 02).
-  - The late Alaafin Lamidi Adeyemi (died 22 April 2022) is listed as a Grand Patron without "Late" (item 02).
-  - `yif-mobile/README.md` still says "Milestone M1 is complete" (item 05).
+  - **LCP** on Lighthouse mobile is 5 to 7.7 s simulated (baseline 14.5 s); CLS 0. Target is under 2.5 s.
+  - **Not committed**: `pnpm lint` fails with 26 errors in files I did not touch (same count on a clean tree). My files lint clean.
+  - **Left out of the hero** (no free photo of 1200 px or more): Alaafin Owoade, Awolowo, Funmilayo, Fela (836 px, public domain, in `public/image/yif-icons/fela-kuti.jpg`), Ogunde, Abiola, Kelani. Owner decision: relax the size rule for Fela, or supply licensed photos.
+  - Accessibility is 92. The rest are site-wide contrast issues outside the hero (item 03).
 
 ## Next steps
 
-- Run `/execute` here. It picks #01; later chats take 02, 03, 04 and 05 (lane A's items only).
-- Between items (clean working tree), merge finished lane branches as in `ROADMAP.md` lane rule 6.
+- Cut LCP (main JS chunk, fonts, `IconsWall` hydration), re-run Lighthouse, then tick the last two boxes in `plans/01-website-hero-icons.md`.
+- Then commit `item 01: website-hero-icons` (the lint rule in `ROADMAP.md` decides whether the global lint errors block it).
 
 ## Do NOT
 
-- Do not start items 06 to 15 or 17 here. They belong to lanes B and C.
-- Follow `ROADMAP.md` "Working rules" (commits, branches, safety) and the lane rules. `/execute` rewrites this file, so they live there.
-- Never push, merge into `main` or deploy without the owner's OK in the current chat. `main` on the website deploys to production.
-- Never run `prisma migrate` or tests against the database in `.env.local`. It is the real production database.
-- Never modify `c:\Users\rexed\codes\singletree`.
-- Never put secrets (keys, passwords, database URLs) in the repo, in chat, or in this file.
-- Do not re-ask decisions recorded in `ROADMAP.md`.
+- Do not start items 06 to 15 or 17 here; they belong to lanes B and C.
+- Follow `ROADMAP.md` "Working rules" and the lane rules. `/execute` rewrites this file.
+- Never push, merge into `main` or deploy without the owner's OK in the current chat.
+- Never run `prisma migrate` or tests against the database in `.env.local` (production).
+- Never modify `c:\Users\rexed\codes\singletree`. Never put secrets in the repo, in chat or in this file.
+- Do not use `Femi_Kuti.jpg` or unlicensed photos. Do not kill browsers wholesale; stop only servers you started.

@@ -335,9 +335,10 @@ export const YORUBA_ICONS: readonly YorubaIcon[] = [
       "Anchor of YIF's youth-creative pillar — a reminder that Yoruba sound and stagecraft are world-class economic engines.",
     programs: ["youth", "recognition", "economic"],
     relatedIds: ["funmilayo-ransome-kuti", "wole-soyinka"],
-    imageUrl: "/image/yif-icons/Femi_Kuti.jpg",
-    imageCredit: "Wikimedia Commons",
-    imageAlt: "Fela Anikulapo-Kuti, founder of Afrobeat.",
+    imageUrl: "/image/yif-icons/fela-kuti.jpg",
+    imageCredit:
+      "Wikimedia Commons · Public Domain (1986 promotional photo, Celluloid Records)",
+    imageAlt: "Fela Anikulapo-Kuti on stage, both fists raised.",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Fela_Kuti",
     yearAnchor: 1938,
   },

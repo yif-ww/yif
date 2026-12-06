@@ -36,9 +36,35 @@ export function IconCard({ icon, size = "md", delayMs = 0 }: IconCardProps) {
   const cat = CATEGORY_STYLES[icon.category];
   const impact = IMPACT_STYLES[icon.impact];
 
+  // Deep link: `/#icon-<id>` (used by the hero) opens this icon's profile.
+  useEffect(() => {
+    const sync = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith("#icon-")) setOpen(hash === `#icon-${icon.id}`);
+    };
+    const frame = window.requestAnimationFrame(sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, [icon.id]);
+
+  const close = () => {
+    setOpen(false);
+    if (window.location.hash === `#icon-${icon.id}`) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search + "#icons",
+      );
+    }
+  };
+
   return (
     <>
       <article
+        id={`icon-${icon.id}`}
         className={`group relative ${SIZE_CLASSES[size]} animate-fade-up overflow-hidden rounded-2xl bg-yif-navy ring-1 ring-yif-navy/10 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl focus-within:-translate-y-1 [animation-delay:var(--icon-card-delay)]`}
         // CSS custom property carries the stagger delay (avoids inline style lint)
         ref={(el) => {
@@ -116,7 +142,7 @@ export function IconCard({ icon, size = "md", delayMs = 0 }: IconCardProps) {
         </div>
       </article>
 
-      {open && <IconModal icon={icon} onClose={() => setOpen(false)} />}
+      {open && <IconModal icon={icon} onClose={close} />}
     </>
   );
 }

@@ -57,7 +57,7 @@ Lane rules:
 
 | # | Item | Repo | Source | Status | Plan |
 |---|------|------|--------|--------|------|
-| 01 | website-hero-icons | yif | Owner request; SEO standard §6 | planned (concept B) | plans/01-website-hero-icons.md |
+| 01 | website-hero-icons | yif | Owner request; SEO standard §6 | in-progress (hero built; LCP target open) | plans/01-website-hero-icons.md |
 | 02 | website-founding-story | yif | Owner request; Content Inventory §1.1 | planned | plans/02-website-founding-story.md |
 | 03 | website-seo-foundation | yif | SEO standard §1–4 | planned | plans/03-website-seo-foundation.md |
 | 04 | website-aeo-geo | yif | SEO standard §5–7 | planned | plans/04-website-aeo-geo.md |

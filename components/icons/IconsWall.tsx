@@ -22,7 +22,7 @@ export function IconsWall() {
 
   return (
     <section
-      id="wall-of-influence"
+      id="icons"
       className="relative overflow-hidden bg-yif-navy py-24 sm:py-32"
     >
       {/* Cultural background wash */}

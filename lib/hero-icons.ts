@@ -1,0 +1,150 @@
+/**
+ * Homepage hero slideshow: iconic Yoruba figures.
+ *
+ * Rules (owner, 2026-12-06): royals, history, arts and culture, and diaspora
+ * figures only. No serving politicians and no clergy.
+ *
+ * Photos come from Wikimedia Commons only. Every photo is at least 1200 px on
+ * its short side after cropping, freely licensed, and credited below. The
+ * credits are rendered on the page ("Photo credits"), as CC BY and CC BY-SA
+ * require. Anyone without such a photo stays out of the hero and remains in
+ * the Wall of Influence (`lib/yoruba-icons.ts`).
+ */
+
+export type HeroTag =
+  | "Royalty"
+  | "Statesman"
+  | "Activist"
+  | "Arts & Letters"
+  | "Music"
+  | "Cinema"
+  | "Sport"
+  | "Democracy";
+
+export interface HeroIcon {
+  id: string;
+  name: string;
+  tag: HeroTag;
+  /** One line, at most 90 characters, a fact from the person's Wikipedia page. */
+  role: string;
+  image: {
+    src: string;
+    width: number;
+    height: number;
+    /** CSS `object-position` on wide screens. */
+    focal: string;
+    /** CSS `object-position` on phones, where the portrait fills the hero. */
+    focalMobile: string;
+    alt: string;
+  };
+  credit: {
+    author: string;
+    license: string;
+    licenseUrl: string;
+    /** Commons file page. */
+    sourceUrl: string;
+    note?: string;
+  };
+  /** Matching id in `lib/yoruba-icons.ts`; its profile opens in the icons wall. */
+  iconId?: string;
+  wikipediaUrl: string;
+}
+
+const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
+const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
+
+export const HERO_ICONS: readonly HeroIcon[] = [
+  {
+    id: "ooni-ogunwusi",
+    name: "Oba Adeyeye Enitan Ogunwusi, Ọjájá II",
+    tag: "Royalty",
+    role: "51st Ooni of Ifẹ and spiritual head of the Yoruba, on the throne since 2015.",
+    image: {
+      src: "/image/hero-icons/ooni-ogunwusi.jpg",
+      width: 1650,
+      height: 2200,
+      focal: "50% 6%",
+      focalMobile: "50% 0%",
+      alt: "Oba Adeyeye Enitan Ogunwusi, the Ooni of Ifẹ, seated in a white garment and a beaded gold cap.",
+    },
+    credit: {
+      author: "Isani Bright",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:OONI_OF_IFE.jpg",
+      note: "Cropped",
+    },
+    iconId: "ooni-ogunwusi",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Adeyeye_Enitan_Ogunwusi",
+  },
+  {
+    id: "wole-soyinka",
+    name: "Prof. Wole Soyinka",
+    tag: "Arts & Letters",
+    role: "Playwright and poet; first African to win the Nobel Prize in Literature (1986).",
+    image: {
+      src: "/image/hero-icons/wole-soyinka.jpg",
+      width: 1800,
+      height: 2400,
+      focal: "50% 25%",
+      focalMobile: "50% 100%",
+      alt: "Wole Soyinka with white hair and beard, hands clasped, in conversation at Stockholm Public Library in 2018.",
+    },
+    credit: {
+      author: "Frankie Fouganthin",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Wole_Soyinka_in_2018_(3x4_cropped).jpg",
+      note: "Cropped",
+    },
+    iconId: "wole-soyinka",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Wole_Soyinka",
+  },
+  {
+    id: "hakeem-olajuwon",
+    name: "Hakeem Olajuwon",
+    tag: "Sport",
+    role: "Born in Lagos; two-time NBA champion and Finals MVP with the Houston Rockets.",
+    image: {
+      src: "/image/hero-icons/hakeem-olajuwon.jpg",
+      width: 1572,
+      height: 1988,
+      focal: "50% 0%",
+      focalMobile: "50% 0%",
+      alt: "Hakeem Olajuwon in a black-and-white photograph, seated in a checked jacket, looking down as he signs an autograph.",
+    },
+    credit: {
+      author: "University of Houston Digital Library",
+      license: "Public domain",
+      licenseUrl:
+        "https://commons.wikimedia.org/wiki/File:Hakeemsigningautocropped.jpg",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Hakeemsigningautocropped.jpg",
+      note: "Cropped",
+    },
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+  },
+  {
+    id: "anthony-joshua",
+    name: "Anthony Joshua",
+    tag: "Sport",
+    role: "Two-time unified heavyweight champion and 2012 Olympic super-heavyweight gold medallist.",
+    image: {
+      src: "/image/hero-icons/anthony-joshua.jpg",
+      width: 1800,
+      height: 2044,
+      focal: "46% 0%",
+      focalMobile: "41% 0%",
+      alt: "Anthony Joshua smiling, wearing his 2012 London Olympic gold medal.",
+    },
+    credit: {
+      author: "Bill",
+      license: "CC BY 2.0",
+      licenseUrl: CC_BY_2,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Anthony_Joshua.jpg",
+      note: "Resized",
+    },
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Anthony_Joshua",
+  },
+];

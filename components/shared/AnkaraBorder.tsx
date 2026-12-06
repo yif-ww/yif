@@ -22,8 +22,8 @@ export function AnkaraBorder({
 }) {
   const src =
     variant === "top"
-      ? "/image/yoruba-ankara-patterns/1-top.png"
-      : "/image/yoruba-ankara-patterns/1-bottom.png";
+      ? "/image/yoruba-ankara-patterns/1-top.webp"
+      : "/image/yoruba-ankara-patterns/1-bottom.webp";
 
   return (
     <div

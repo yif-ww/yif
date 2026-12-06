@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
+import { HeroCredits } from "@/components/home/HeroCredits";
+import { HeritageSites } from "@/components/home/HeritageSites";
 import { StatsSection } from "@/components/home/StatsSection";
 import { MissionSection } from "@/components/home/MissionSection";
 import { ProgramsSection } from "@/components/home/ProgramsSection";
@@ -26,9 +28,11 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <HeroCredits />
       <StatsSection />
       <MissionSection />
       <ProgramsSection />
+      <HeritageSites />
       <IconsWall />
       <TestimonialsSection />
       <CtaBanner />

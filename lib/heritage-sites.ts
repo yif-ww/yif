@@ -1,20 +1,15 @@
-"use client";
-
-import Image from "next/image";
-import { useEffect, useState } from "react";
-
-type PlaceImage = {
+/**
+ * Sacred and historic Yoruba places shown in the homepage "Yoruba Heritage
+ * Sites" band. Files live in /public/image/yoruba-places/<slug>/...
+ */
+export type HeritageSite = {
   src: string;
   name: string;
   location: string;
   alt: string;
 };
 
-/**
- * Curated background images of sacred Yoruba places.
- * Files live in /public/image/yoruba-places/<slug>/...
- */
-const PLACE_IMAGES: PlaceImage[] = [
+export const HERITAGE_SITES: readonly HeritageSite[] = [
   {
     src: "/image/yoruba-places/osun-osogbo-sacred-grove/site_1118_0001-1000-740-20090922145846.jpg",
     name: "Osun-Osogbo Sacred Grove",
@@ -94,67 +89,3 @@ const PLACE_IMAGES: PlaceImage[] = [
     alt: "Confluence of cold and warm springs at Ikogosi, Ekiti State",
   },
 ];
-
-const INTERVAL_MS = 6500;
-
-export function HeroSlideshow() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    if (PLACE_IMAGES.length <= 1) return;
-    const id = window.setInterval(() => {
-      setActive((i) => (i + 1) % PLACE_IMAGES.length);
-    }, INTERVAL_MS);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const current = PLACE_IMAGES[active];
-
-  return (
-    <>
-      <div aria-hidden className="absolute inset-0 overflow-hidden">
-        {PLACE_IMAGES.map((slide, i) => (
-          <div
-            key={slide.src}
-            className={`absolute inset-0 transition-opacity duration-1400 ease-in-out ${
-              i === active ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className="object-cover object-center will-change-transform animate-hero-kenburns"
-            />
-          </div>
-        ))}
-
-        {/* Cinematic wash — balances photo visibility with text legibility */}
-        <div className="absolute inset-0 bg-(--yif-navy)/30" />
-        <div className="absolute inset-0 bg-linear-to-r from-(--yif-navy)/92 via-(--yif-navy)/65 to-(--yif-navy)/30" />
-        <div className="absolute inset-0 bg-linear-to-t from-(--yif-navy)/90 via-transparent to-(--yif-navy)/40" />
-      </div>
-
-      {/* Place caption — strategic bottom-right pin, away from headline + CTAs */}
-      <figcaption
-        aria-live="polite"
-        className="pointer-events-none absolute bottom-20 right-4 z-20 hidden max-w-[18rem] sm:bottom-24 sm:right-8 sm:block"
-      >
-        <div
-          key={current.src}
-          className="animate-fade-up rounded-l-md border-l-2 border-yif-gold bg-(--yif-navy)/55 px-4 py-3 text-right text-white shadow-2xl backdrop-blur-md"
-        >
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-yif-gold">
-            Yoruba Heritage
-          </p>
-          <p className="mt-1 font-display text-base leading-tight text-white">
-            {current.name}
-          </p>
-          <p className="mt-1 text-xs text-white/70">{current.location}</p>
-        </div>
-      </figcaption>
-    </>
-  );
-}

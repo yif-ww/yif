@@ -42,10 +42,10 @@ Headline or button copy changes; About page (item 02); site-wide SEO (item 03).
 
 ## Definition of done
 
-- [ ] The hero matches concept B at 1440 px and 390 px wide (compare with the canvas), with screenshots listed in `HANDOFF.md`.
-- [ ] Text contrast passes on every slide at both sizes.
-- [ ] Every hero photo has a recorded free license and appears in the credits; no `Femi_Kuti.jpg` and no watermarked photo is used anywhere.
-- [ ] `curl http://localhost:3000/` shows every icon's name and role in the HTML.
-- [ ] Keyboard and reduced-motion checks pass; the pause button works.
+- [x] The hero matches concept B at 1440 px and 390 px wide (compare with the canvas), with screenshots listed in `HANDOFF.md`.
+- [x] Text contrast passes on every slide at both sizes.
+- [x] Every hero photo has a recorded free license and appears in the credits; no `Femi_Kuti.jpg` and no watermarked photo is used anywhere.
+- [x] `curl http://localhost:3000/` shows every icon's name and role in the HTML.
+- [x] Keyboard and reduced-motion checks pass; the pause button works.
 - [ ] Lighthouse mobile on `/`: LCP < 2.5 s, CLS < 0.1.
 - [ ] `pnpm lint` and `pnpm build` pass.
