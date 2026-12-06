@@ -70,7 +70,8 @@ Order notes: 06 must be done before 08. Items 09 to 13 can run in any order afte
 
 **Community**
 - Name: **YIF Community**, at **community.yifww.org**, in a new repo (`yif-community`) that starts from a copy of Singletree's code. The owner confirmed the right to reuse that code.
-- Access: free to join with a YIF account. Courses are sold one by one. Paid YIF members get courses free or discounted by tier, set per course by an admin.
+- Access: free to join with a YIF account. Courses are sold one by one at their listed price.
+- **No course discounts at launch** (owner, 2026-12-06), but make room for them: per-course tier benefits (free or a percentage off for YIF tiers) and discount codes are built and work, with none set up, so YIF can switch them on later without code changes.
 - One login: the YIF website is the only place accounts and passwords live, and the community trusts it (Architecture §2).
 - First version includes everything Singletree has (feed, courses with video, certificates, live-session calendar, member directory, Q&A, notifications), plus points, levels and leaderboard, chapter spaces, direct messages and a diaspora member map.
 - YIF runs all courses. Teachers are credited, and all money goes to YIF's Paystack and Stripe accounts. No revenue share.
@@ -87,4 +88,3 @@ Order notes: 06 must be done before 08. Items 09 to 13 can run in any order afte
 1. Yoruba level names for gamification (item 11) need a Yoruba speaker to confirm spelling and tone marks.
 2. Social profiles beyond Facebook, Instagram and X (YouTube, LinkedIn, TikTok?), and whether YIF has a Wikipedia or Wikidata entry or a UN ECOSOC NGO database page (items 03 and 04).
 3. Google Search Console and Bing Webmaster Tools access for yifww.org (items 03 and 04).
-4. Default tier benefits for courses (Community PRD §4.4 proposes Gold and Platinum free, Silver 50% off). Admins can change them at any time.

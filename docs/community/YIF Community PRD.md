@@ -11,7 +11,7 @@
 
 YIF Community is where Yoruba indigenes worldwide meet, learn and organise: one feed and many chapter spaces, courses YIF sells, live sessions, a member directory and map, direct messages, and Skool-style points and levels that reward people who help others.
 
-It is free to join with a YIF account. YIF earns from course sales, and the community pushes people toward paid YIF membership, because paid members get courses free or discounted.
+It is free to join with a YIF account. YIF earns from course sales. The platform can also give paid YIF members free or discounted courses by tier, which is a way to push people toward membership. That is built but switched off at launch: there are no course discounts yet (owner, 2026-12-06).
 
 **Goals (first 12 months after launch)**
 
@@ -66,8 +66,8 @@ Singletree (`c:\Users\rexed\codes\singletree`, never modified) already has: a co
 - A course has a slug, title, subtitle, cover, outcomes, audience, curriculum (modules and lessons), teacher credit (name, title, photo, bio; no payouts), FAQ, language, and a status of draft or published. Lessons have Cloudinary video (signed, expiring URLs), transcript, workbook, and an optional "free preview" flag.
 - **Access modes**, one per course: Free, Paid, or Level-unlocked (opens at level N, §4.6).
 - **Prices** per currency: NGN, USD, GBP and EUR (admin sets each; any left blank is not offered).
-- **Tier benefits**, per course, set by an admin: for each YIF tier, either free or a percentage off. **Default for new courses: Gold and Platinum free, Silver 50% off** (owner to confirm; changeable at any time).
-- Discount codes (Singletree's Discount model, re-pointed at courses). When a tier benefit and a code both apply, the larger saving wins. They never stack.
+- **Tier benefits**, per course, set by an admin: for each YIF tier, either free or a percentage off. **None at launch** (owner, 2026-12-06): every course starts with no tier benefits, so everyone pays the listed price. The feature is built and tested so YIF can add benefits later without code changes.
+- Discount codes (Singletree's Discount model, re-pointed at courses), built but none created at launch. When a tier benefit and a code both apply, the larger saving wins. They never stack.
 - Progress, completion and PDF certificates (Singletree's), with YIF branding and a verification URL on each certificate.
 - **Launch content**: four draft course outlines, unpublished: "Learn Yoruba: Beginners", "Yoruba History and Culture", "Karo-Ojire: Cooperative Business" and "Scholarship and University Prep". Outlines only, with no invented lessons. YIF adds real lessons in the admin area before publishing.
 
@@ -137,7 +137,7 @@ Follow `docs/SEO AEO GEO Standard.md` §8. Public: `/`, `/courses`, `/courses/[s
 
 - [ ] A YIF website user signs in once and is signed in on the community, and signing out on either signs out of both.
 - [ ] A non-member can sign up free from the community and land back in it.
-- [ ] A Gold member gets a Gold-free course without paying. A Silver member sees 50% off. A non-member pays full price.
+- [ ] With no tier benefits set (the launch state), a paid member and a non-member see the same price. On a preview deployment, a test course with test rules shows the feature works: a "Gold: free" rule lets a Gold member enrol without paying, a "Silver: 50% off" rule halves the price, and removing the rules restores the full price.
 - [ ] An NGN purchase (Paystack) and a USD purchase (Stripe) both unlock the course exactly once, including when the buyer closes the browser before returning.
 - [ ] Points, levels and leaderboards update correctly. A level-locked course opens at its level.
 - [ ] Direct messages respect level, privacy setting and blocks, and reports reach the queue.
@@ -151,8 +151,8 @@ Revenue share for outside teachers; group chats; course reviews and ratings; liv
 
 ## 10. Open questions (owner)
 
-1. Default tier benefits (§4.4).
-2. Yoruba level names (§4.6): confirmation by a Yoruba speaker.
-3. Refund policy wording for courses.
-4. Which chapters to seed, and who leads each.
-5. Who answers "Ask YIF" questions (staff, or named experts per topic).
+1. Yoruba level names (§4.6): confirmation by a Yoruba speaker.
+2. Refund policy wording for courses.
+3. Which chapters to seed, and who leads each.
+4. Who answers "Ask YIF" questions (staff, or named experts per topic).
+5. When to switch on tier benefits or discount codes (§4.4), and with what values. Not needed for launch.
