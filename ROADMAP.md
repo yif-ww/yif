@@ -110,6 +110,7 @@ Order notes: 06 must be done before 08. Items 09 to 13 can run in any order afte
 - Never modify `c:\Users\rexed\codes\singletree`.
 - Never put secrets (keys, passwords, database URLs) in the repo, in chat, or in `HANDOFF.md`.
 - On Windows, long Bash heredocs fail. Write files with the Write tool.
+- pnpm 12 stops `pnpm install` with `ERR_PNPM_IGNORED_BUILDS`. Use `pnpm install --config.strict-dep-builds=false`, then `pnpm exec prisma generate` (the main folder skips the same build scripts and works).
 - `flutter analyze` and Gradle builds take 10 minutes or more. Run them in the background.
 
 ## Open questions (owner)
