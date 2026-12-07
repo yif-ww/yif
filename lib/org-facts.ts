@@ -14,9 +14,13 @@ export const SITE_URL = "https://www.yifww.org";
 export const ORG = {
   name: "Yoruba Indigenes' Foundation",
   alternateNames: ["YIF", "YIF Worldwide"],
+  // TODO(owner): add `unNgoDatabaseUrl` (YIF's entry in the UN ECOSOC NGO database) and
+  // link it from /about and the FAQ. Also confirm any Wikidata item and extra social profiles.
   /** Legal registration number. */
   registrationNumber: "IT 28744",
   foundingYear: "2005",
+  /** How the founding date is written on the site. */
+  established: "2005/06",
   /** Plain-language founding line; the owner chose "brainchild" (no single founder). */
   founding:
     "the brainchild of Yoruba indigenes at home and in the diaspora, founded in 2005/06",
@@ -47,6 +51,11 @@ export const ORG = {
     { label: "Twitter / X", href: "https://twitter.com/yifworldwide" },
     { label: "Instagram", href: "https://instagram.com/yifworldwide" },
   ],
+  /**
+   * Date the facts on this page were last reviewed. Change it whenever a fact
+   * above changes: it is shown as "Last updated" on About and the FAQ.
+   */
+  updated: { iso: "2026-12-07", label: "7 December 2026" },
   /** 512 x 512 mark for structured data. */
   logo: `${SITE_URL}/android-chrome-512x512.png`,
 } as const;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { AnswerSummary } from "@/components/seo/AnswerSummary";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,6 +28,13 @@ export default function YouthPage() {
           </p>
         </div>
       </section>
+
+      <AnswerSummary>
+        The YIF Youth Development and Empowerment Program equips young Yorubas, at
+        home and in the diaspora, with tools, networks and opportunities to lead.
+        It is coordinated by Youth Coordinator Ogundare Adenike and Oluwatosin
+        Famori, Director of IT and Youth Affairs.
+      </AnswerSummary>
 
       <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
         {/* Leadership */}

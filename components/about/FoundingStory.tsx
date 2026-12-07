@@ -159,7 +159,7 @@ export function FoundingStory() {
         </div>
 
         {/* Founding members: the brainchild of many */}
-        <div className="bg-[var(--yif-navy)] rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <div id="founding-members" className="scroll-mt-24 bg-[var(--yif-navy)] rounded-3xl p-8 sm:p-12 relative overflow-hidden">
           <div
             aria-hidden
             className="absolute inset-0 pattern-adinkra opacity-30"

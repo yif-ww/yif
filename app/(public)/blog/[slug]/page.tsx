@@ -61,6 +61,10 @@ export default async function BlogPostPage({ params }: Props) {
 
   const encodedTitle = encodeURIComponent(post.title);
   const postPath = `/blog/${post.slug}`;
+  // Show "Updated" only for a real edit (more than a day after publishing).
+  const updatedLater =
+    post.publishedAt !== null &&
+    post.updatedAt.getTime() - post.publishedAt.getTime() > 24 * 60 * 60 * 1000;
 
   return (
     <>
@@ -182,9 +186,23 @@ export default async function BlogPostPage({ params }: Props) {
             <span aria-hidden="true" className="hidden sm:inline">
               |
             </span>
-            <time dateTime={post.publishedAt?.toISOString() ?? ""}>
-              {formatDate(post.publishedAt)}
-            </time>
+            <span>
+              Published{" "}
+              <time dateTime={post.publishedAt?.toISOString() ?? ""}>
+                {formatDate(post.publishedAt)}
+              </time>
+            </span>
+            {updatedLater && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Updated{" "}
+                  <time dateTime={post.updatedAt.toISOString()}>
+                    {formatDate(post.updatedAt)}
+                  </time>
+                </span>
+              </>
+            )}
             <span aria-hidden="true">·</span>
             <span>{post.readTime ?? 5} min read</span>
           </div>

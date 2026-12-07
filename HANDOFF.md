@@ -1,36 +1,36 @@
 ## Status
 
-Item #03 is done and committed on `roadmap/dec-2026` (not pushed), apart from the validator.schema.org check and the owner tasks. **This folder is lane A (website).**
+Item #04 is built and checked locally, committed on `roadmap/dec-2026` (not pushed). Item #03 is merged and live. **This folder is lane A (website).**
 
 ## Active roadmap item
 
-#03 — website-seo-foundation — in-progress
+#04 — website-aeo-geo — in-progress
 
 ## Done this session
 
-- `lib/org-facts.ts` is the one source of facts; footer and contact page read it.
-- `app/robots.ts` (named AI crawlers allowed; `/admin /dashboard /api/ /payment/ /join/` blocked) and `app/sitemap.ts` (static routes plus published posts and events from Prisma, `revalidate = 3600`).
-- Every public page: short unique title, 120-160 char description, canonical, Open Graph and Twitter via `lib/seo.ts` `pageMetadata()`. Blog and event pages 404 on unknown or unpublished slugs.
-- noindex on `(auth)`, `admin`, `payment`, `join`. Branded OG images (`app/opengraph-image.tsx`, plus blog and event).
-- JSON-LD: NGO + WebSite (root), BreadcrumbList, Event (event pages and Yoruba World Day), NewsArticle. `app/not-found.tsx`. Nested `<main>` removed; footer headings now `<h2>`.
-- `tests/unit/seo.test.ts`; `pnpm test` passes (33).
+- `/faq` (14 questions, 40 to 60-word direct answers, live membership prices, `FAQPage` JSON-LD), from `lib/faq.ts`; linked from the footer and the About "at a glance" box; in the sitemap.
+- Answer-first `AnswerSummary` under the hero on /about, /programs, /programs/scholarship, /programs/youth, /membership, /donate and the Yoruba World Day page.
+- "YIF at a glance" `<dl>` with "Last updated" on /about (`components/about/AtAGlance.tsx`).
+- `/llms.txt` and `/llms-full.txt` route handlers (`lib/llms.ts`), hourly revalidate.
+- Stats counters render their final numbers in the server HTML (`StatsSection.tsx`); blog posts show Published and Updated dates.
+- `tests/unit/faq.test.ts` (answer length, unique ids). `pnpm test` passed (38) before the last edits; changed files lint clean.
 
 ## Current state
 
 - Files touched: see `git show --stat HEAD`.
-- Conflicts with PRD/spec: none. Deviations from the plan: `revalidate` export instead of `"use cache"` (`cacheComponents` is off); OG image uses the default font, not Cormorant Garamond.
+- Conflicts with PRD/spec: the plan's "19+ countries" and "open to every faith" are left out because the repo does not back them (see below).
 - Known issues:
-  - Verified on the final build: Lighthouse SEO 100 on `/`, `/about`, `/events/yoruba-world-day-2026` and a blog post; `pnpm build` and `pnpm test` pass; every JSON-LD block parses.
-  - Not run: the validator.schema.org check (needs a browser paste).
-  - `/membership/apply` has no `<h1>` in server HTML (client form behind Suspense).
-  - `pnpm lint` fails on pre-existing errors elsewhere; files changed here lint clean.
-  - Item #01 owner decisions remain open (photo rights, Ogun governor, Alaafin photo).
+  - **Checked on the final build:** `pnpm build` and `pnpm test` pass; `/faq` (FAQPage JSON-LD, 14 entries), `/llms.txt` and `/llms-full.txt` return 200 as `text/plain`; the about, programs and home HTML contain the summaries, the at-a-glance box, the founding story and the stat figures. Lighthouse mobile: `/` perf 64, `/about` 72, `/events/yoruba-world-day-2026` 79, `/faq` 83; SEO 100, accessibility 96, CLS 0 on all; LCP 2.4, 1.7, 1.3 and 1.2 s.
+  - **Still open:** Total Blocking Time is high (1.8 s home, 1.3 s about; INP not measured), so step 8 is only partly met. Not run: validator.schema.org on the `FAQPage` JSON-LD.
+  - **Production has zero membership tiers** (checked read-only): `/membership` shows no tier cards and the FAQ and llms files fall back to generic membership text. Owner: create tiers in `/admin/settings/tiers`.
+  - **Site figures disagree** (owner to decide one set, then put it in `lib/org-facts.ts`): countries 15 (home), 19+ (About hero), 20+ (join page), 30+ (donate), 32 (membership); members 2,500+ (home) vs 1,200+ (membership); years 15+ (donate) vs 20+ (home). No count is used in the new copy.
+  - Footer links `/volunteer` and `/press`, which do not exist.
+  - `pnpm lint` fails on older files outside this item.
 
 ## Next steps
 
-- Paste a page's HTML into validator.schema.org, tick that box in `plans/03-website-seo-foundation.md` and set ROADMAP row 03 to done.
-- Owner tasks: set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` in Vercel; submit `https://www.yifww.org/sitemap.xml` in Search Console and Bing; check the apex-to-www redirect in Vercel; answer ROADMAP open question 2 (social profiles, Wikidata).
-- Then /execute item #04 (its plan exists).
+- Find what drives the Total Blocking Time on `/` and `/about` (Lighthouse trace), fix it, validate the FAQ JSON-LD, tick the last boxes in `plans/04-website-aeo-geo.md`, set ROADMAP row 04 to done. Step 7 waits for the UN NGO database URL (TODO in `lib/org-facts.ts`).
+- Owner: UN ECOSOC NGO database URL; confirm "open to every faith" and the "annual financial reports" claim on /donate; Wikidata item, consistent social bios, Google Business Profile, partner links; set Search Console and Bing values; test "What is the Yoruba Indigenes' Foundation?" in ChatGPT, Perplexity and Google 4 to 6 weeks after release.
 
 ## Do NOT
 
@@ -38,4 +38,4 @@ Item #03 is done and committed on `roadmap/dec-2026` (not pushed), apart from th
 - Never push, merge into `main` or deploy without the owner's OK in the current chat.
 - Never run `prisma migrate` or tests against the database in `.env.local` (production).
 - Never modify `c:\Users\rexed\codes\singletree`. No secrets in the repo, chat or this file.
-- Do not add a single named founder, or the current Alaafin as a patron, on any page.
+- Do not invent facts or numbers; do not add a single named founder or the current Alaafin as a patron.

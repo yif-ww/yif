@@ -49,7 +49,7 @@ Off-site work (owner). Community (item 14).
 ## Definition of done
 
 - [ ] `/faq` is live with `FAQPage` JSON-LD that validates, and every unknown fact is on the `HANDOFF.md` owner list (none invented).
-- [ ] `/llms.txt` and `/llms-full.txt` return 200 as `text/plain`, with correct links.
-- [ ] `curl` confirms the step 5 text is in the HTML.
+- [x] `/llms.txt` and `/llms-full.txt` return 200 as `text/plain`, with correct links.
+- [x] `curl` confirms the step 5 text is in the HTML.
 - [ ] Lighthouse mobile meets the standard's §6 targets on the three pages in step 8.
 - [ ] `pnpm lint`, `pnpm build` and `pnpm test` pass.

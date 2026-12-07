@@ -10,7 +10,9 @@ const STATS = [
 ] as const;
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const [count, setCount] = useState(0);
+  // Start at the final number so the server HTML (and crawlers, and visitors
+  // with no JavaScript) read the real figure. The count-up only replays visually.
+  const [count, setCount] = useState<number>(value);
   const spanRef = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
@@ -22,6 +24,8 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
           started.current = true;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          setCount(0);
           const DURATION = 1800;
           const startTime = performance.now();
 
