@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
+
+// Sign-in, password reset and the member portal are never indexed.
+export const metadata: Metadata = NOINDEX;
+
 export default function AuthLayout({
   children,
 }: {

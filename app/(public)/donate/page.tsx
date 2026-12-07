@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import DonateForm from "./DonateForm";
 
-export const metadata: Metadata = {
-  title: "Donate | Yoruba Indigenes' Foundation",
+export const metadata: Metadata = pageMetadata({
+  title: "Donate",
   description:
-    "Support the Yoruba Indigenes' Foundation. Your donation funds scholarships, cultural preservation, and community development Programs worldwide.",
-};
+    "Support the Yoruba Indigenes' Foundation. Your gift funds scholarships, cultural preservation and community development for Yoruba people worldwide.",
+  path: "/donate",
+});
 
 const IMPACT_ITEMS = [
   {

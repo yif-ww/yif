@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { getActiveTiers } from "@/lib/membership";
 import { TierCards } from "./TierCards";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Membership | YIF",
+export const metadata: Metadata = pageMetadata({
+  title: "Become a Member",
   description:
-    "Join the Yoruba Indigenes' Foundation as a member and be part of a global community committed to Yoruba unity and progress.",
-  openGraph: {
-    title: "Join YIF — Membership",
-    description: "Choose a membership tier and join the global Yoruba community.",
-    images: [{ url: "/logo.jpg", width: 1200, height: 630, alt: "YIF Membership" }],
-  },
-  twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
-};
+    "Join the Yoruba Indigenes' Foundation as a member. Compare membership tiers and become part of a global community committed to Yoruba unity and progress.",
+  path: "/membership",
+});
 
 const STEPS = [
   {

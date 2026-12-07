@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ProgramsHero } from "@/components/programs/ProgramsHero";
 import { KaroOjireSection } from "@/components/programs/KaroOjireSection";
 import { ScholarshipSection } from "@/components/programs/ScholarshipSection";
@@ -8,19 +9,12 @@ import {
 } from "@/components/programs/AwardsYouthSections";
 import { ProgramIcons } from "@/components/icons/ProgramIcons";
 
-export const metadata: Metadata = {
-  title: "Programs & Initiatives | YIF",
+export const metadata: Metadata = pageMetadata({
+  title: "Programs and Initiatives",
   description:
-    "Explore YIF's four core programs: Karo-Ojire Economic Empowerment, the 2024–25 Scholarship, Annual Events & Awards (Order of Odua), and Youth Development.",
-  openGraph: {
-    title: "Programs & Initiatives | Yoruba Indigenes' Foundation",
-    description:
-      "Four pillars driving Yoruba advancement — economic empowerment, education, cultural recognition, and youth development.",
-    type: "website",
-    images: [{ url: "/logo.jpg", width: 1200, height: 630, alt: "Yoruba Indigenes' Foundation" }],
-  },
-  twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
-};
+    "YIF's four core programs: Karo-Ojire economic empowerment, scholarships, annual events and awards (Order of Odua), and youth development.",
+  path: "/programs",
+});
 
 export default function ProgramsPage() {
   return (

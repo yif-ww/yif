@@ -3,7 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Join YIF | Yoruba Indigenes' Foundation",
+  title: "Join YIF",
 };
 
 type Props = { params: Promise<{ token: string }> };

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Use | YIF — Yoruba Indigenes' Foundation",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Use",
+  description:
+    "The terms that apply when you use the Yoruba Indigenes' Foundation website, including membership, donations, event tickets and acceptable use.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

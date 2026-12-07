@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
+import { ORG } from "@/lib/org-facts";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Yoruba Indigenes' Foundation",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
   description:
-    "Get in touch with YIF. Reach our Lagos headquarters, UK regional office, or global diaspora representatives. We'd love to hear from you.",
-  openGraph: {
-    title: "Contact Us | Yoruba Indigenes' Foundation",
-    description:
-      "Reach our Lagos headquarters, UK regional office, or global diaspora representatives.",
-    type: "website",
-    images: [{ url: "/logo.jpg", width: 1200, height: 630, alt: "Yoruba Indigenes' Foundation" }],
-  },
-  twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
-};
+    "Contact the Yoruba Indigenes' Foundation: head office at 33A Bode Thomas Street, Surulere, Lagos, plus phone, email and WhatsApp for diaspora members.",
+  path: "/contact",
+});
 
 /* ── Data ─────────────────────────────────────────── */
 
-const phones = ["+234 816 919 9745", "+1 (917) 703-0107", "+234 802 288 9403"];
+const phones = ORG.phones;
 
-const emails = ["info@yifworldwide.org", "yorubaindigenesngo@gmail.com"];
+const emails = ORG.emails;
 
 const ukTeam = [
   {
@@ -160,11 +155,11 @@ export default function ContactPage() {
                     Address
                   </p>
                   <p className="text-sm text-white/80 leading-relaxed">
-                    33A Bode Thomas Street
+                    {ORG.address.street}
                     <br />
-                    Surulere, Lagos State
+                    {ORG.address.locality}, {ORG.address.region}
                     <br />
-                    Nigeria
+                    {ORG.address.country}
                   </p>
                 </div>
               </div>
@@ -247,7 +242,7 @@ export default function ContactPage() {
                   Quick Connect
                 </p>
                 <a
-                  href="https://wa.me/2348169199745"
+                  href={ORG.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 rounded-xl bg-[#25D366] px-6 py-3.5 text-white font-semibold text-sm hover:bg-[#1ebe59] transition-colors"

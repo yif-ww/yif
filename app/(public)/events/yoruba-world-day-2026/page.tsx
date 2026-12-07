@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,16 +18,14 @@ import {
   YWD_IMAGE_DIR,
 } from "@/lib/yoruba-world-day-2026";
 import { formatCurrency } from "@/lib/currency";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { eventSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: `${YWD_EVENT.title} — ${YWD_EVENT.subtitle}`,
-  description: `${YWD_EVENT.theme}. ${YWD_EVENT.dateLabel} · ${YWD_EVENT.city}. A flagship YIF gathering convening Heads of State, Federal Ministers, the Ooni of Ife, and the global Yoruba diaspora.`,
-  openGraph: {
-    title: `${YWD_EVENT.title} — ${YWD_EVENT.subtitle}`,
-    description: YWD_EVENT.theme,
-    images: [`${YWD_IMAGE_DIR}/og-image.jpg`],
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: YWD_EVENT.title,
+  description: `${YWD_EVENT.theme}. ${YWD_EVENT.dateLabel}, ${YWD_EVENT.city}. A YIF gathering of leaders, scholars and the global Yoruba diaspora.`,
+  path: "/events/yoruba-world-day-2026",
+});
 
 function initials(name: string): string {
   return name
@@ -86,7 +85,19 @@ export default function YorubaWorldDay2026Page() {
   const ministers = YWD_DIGNITARIES.filter((d) => d.group === "minister");
 
   return (
-    <main className="bg-[var(--yif-cream-dark)]">
+    <div className="bg-[var(--yif-cream-dark)]">
+      <JsonLd
+        data={eventSchema({
+          name: `${YWD_EVENT.title}: ${YWD_EVENT.subtitle}`,
+          description: `${YWD_EVENT.theme}. A two-day gathering of leaders, scholars and the global Yoruba diaspora.`,
+          // Only the dates are published for this event, so no time of day is claimed.
+          startDate: YWD_EVENT.startDate,
+          endDate: YWD_EVENT.endDate,
+          path: "/events/yoruba-world-day-2026",
+          venue: { name: YWD_EVENT.venue, address: YWD_EVENT.address, country: "US" },
+          tiers: [{ name: "Delegate Pass", price: YWD_EVENT.ticketPriceUsd, currency: "USD" }],
+        })}
+      />
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section className="relative isolate overflow-hidden bg-[var(--yif-navy-dark)] text-white">
         <div className="absolute inset-0 -z-10">
@@ -603,6 +614,6 @@ export default function YorubaWorldDay2026Page() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

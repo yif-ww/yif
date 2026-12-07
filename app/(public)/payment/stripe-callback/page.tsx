@@ -4,7 +4,7 @@ import { stripe, fromStripeMinor } from "@/lib/stripe";
 import { fulfillStripeCheckoutSession } from "@/lib/stripe-fulfillment";
 
 export const metadata: Metadata = {
-  title: "Payment Status | YIF",
+  title: "Payment Status",
 };
 
 export const dynamic = "force-dynamic";

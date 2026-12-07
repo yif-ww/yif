@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { getActiveTiers } from "@/lib/membership";
 import { MembershipApplyForm } from "./_form";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Apply for Membership",
+  description:
+    "Apply to join the Yoruba Indigenes' Foundation. Choose a membership tier, complete the short application and become part of the global Yoruba community.",
+  path: "/membership/apply",
+});
 
 export default async function MembershipApplyPage() {
   const [session, tiers] = await Promise.all([
