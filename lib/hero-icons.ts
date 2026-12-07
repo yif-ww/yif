@@ -28,7 +28,10 @@ export interface HeroIcon {
   /** One line, at most 90 characters, a fact from the person's Wikipedia page. */
   role: string;
   image: {
+    /** JPEG fallback (960 px wide). AVIF and WebP variants sit beside it: see `heroSrcSet`. */
     src: string;
+    /** Widths of the pre-generated `<id>-<width>.avif|webp` files in /public/image/hero-icons. */
+    widths: readonly number[];
     width: number;
     height: number;
     /** CSS `object-position` on wide screens. */
@@ -60,7 +63,8 @@ export const HERO_ICONS: readonly HeroIcon[] = [
     tag: "Royalty",
     role: "51st Ooni of Ifẹ and spiritual head of the Yoruba, on the throne since 2015.",
     image: {
-      src: "/image/hero-icons/ooni-ogunwusi.jpg",
+      src: "/image/hero-icons/ooni-ogunwusi-960.jpg",
+      widths: [640, 960, 1280, 1600],
       width: 1650,
       height: 2200,
       focal: "50% 6%",
@@ -83,7 +87,8 @@ export const HERO_ICONS: readonly HeroIcon[] = [
     tag: "Arts & Letters",
     role: "Playwright and poet; first African to win the Nobel Prize in Literature (1986).",
     image: {
-      src: "/image/hero-icons/wole-soyinka.jpg",
+      src: "/image/hero-icons/wole-soyinka-960.jpg",
+      widths: [640, 960, 1280, 1600],
       width: 1800,
       height: 2400,
       focal: "50% 25%",
@@ -107,7 +112,8 @@ export const HERO_ICONS: readonly HeroIcon[] = [
     tag: "Sport",
     role: "Born in Lagos; two-time NBA champion and Finals MVP with the Houston Rockets.",
     image: {
-      src: "/image/hero-icons/hakeem-olajuwon.jpg",
+      src: "/image/hero-icons/hakeem-olajuwon-960.jpg",
+      widths: [640, 960, 1280, 1572],
       width: 1572,
       height: 1988,
       focal: "50% 0%",
@@ -131,7 +137,8 @@ export const HERO_ICONS: readonly HeroIcon[] = [
     tag: "Sport",
     role: "Two-time unified heavyweight champion and 2012 Olympic super-heavyweight gold medallist.",
     image: {
-      src: "/image/hero-icons/anthony-joshua.jpg",
+      src: "/image/hero-icons/anthony-joshua-960.jpg",
+      widths: [640, 960, 1280, 1600],
       width: 1800,
       height: 2044,
       focal: "46% 0%",
@@ -148,3 +155,17 @@ export const HERO_ICONS: readonly HeroIcon[] = [
     wikipediaUrl: "https://en.wikipedia.org/wiki/Anthony_Joshua",
   },
 ];
+
+/**
+ * `srcset` for a hero portrait. The files are generated ahead of time and
+ * served as static assets, so the first portrait (the LCP element) never waits
+ * on the runtime image optimizer.
+ */
+export function heroSrcSet(icon: HeroIcon, format: "avif" | "webp"): string {
+  return icon.image.widths
+    .map((w) => `/image/hero-icons/${icon.id}-${w}.${format} ${w}w`)
+    .join(", ");
+}
+
+/** Matches the portrait area: about 64% of the viewport on desktop, all of it on phones. */
+export const HERO_IMAGE_SIZES = "(min-width: 1024px) 64vw, 100vw";

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { preload } from "react-dom";
 import {
   createContext,
   useCallback,
@@ -14,7 +14,11 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import type { HeroIcon } from "@/lib/hero-icons";
+import {
+  HERO_IMAGE_SIZES,
+  heroSrcSet,
+  type HeroIcon,
+} from "@/lib/hero-icons";
 
 /**
  * Homepage hero: a slideshow of iconic Yoruba figures (concept B,
@@ -189,6 +193,15 @@ export function HeroIconsRoot({
 export function HeroIconsStage() {
   const { icons, active, shown, ready, reduced } = useHeroIcons();
 
+  // Start fetching the first portrait (the LCP element) from the document head.
+  preload(icons[0].image.src, {
+    as: "image",
+    imageSrcSet: heroSrcSet(icons[0], "avif"),
+    imageSizes: HERO_IMAGE_SIZES,
+    fetchPriority: "high",
+    type: "image/avif",
+  });
+
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden">
       {/* Portrait area: the top two-thirds of the hero on phones (faces stay clear of the text), the right ~68% at full height on desktop */}
@@ -202,34 +215,50 @@ export function HeroIconsStage() {
               data-active={isActive}
               style={{
                 opacity: isActive ? 1 : 0,
-                transition: `opacity ${reduced ? 300 : FADE_MS}ms ease-in-out`,
+                // Hidden slides are not painted at all, so a later slide's image
+                // is never mistaken for the page's largest contentful paint.
+                visibility: isActive ? "visible" : "hidden",
+                transition: `opacity ${reduced ? 300 : FADE_MS}ms ease-in-out, visibility 0s linear ${isActive ? 0 : reduced ? 300 : FADE_MS}ms`,
               }}
             >
               {shown.has(i) && (
-                <Image
-                  src={icon.image.src}
-                  alt={icon.image.alt}
-                  fill
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "auto"}
-                  quality={70}
-                  sizes="(min-width: 1024px) 72vw, 100vw"
-                  className="hero-portrait object-cover"
-                  style={
-                    {
-                      "--focal": icon.image.focal,
-                      "--focal-m": icon.image.focalMobile,
-                      transform:
-                        ready && isActive && !reduced
-                          ? "scale(1.12)"
-                          : "scale(1.02)",
-                      transition:
-                        ready && isActive && !reduced
-                          ? "transform 16s linear"
-                          : `transform 0s linear ${FADE_MS}ms`,
-                    } as CSSProperties
-                  }
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={heroSrcSet(icon, "avif")}
+                    sizes={HERO_IMAGE_SIZES}
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={heroSrcSet(icon, "webp")}
+                    sizes={HERO_IMAGE_SIZES}
+                  />
+                  {/* Plain <img>: pre-generated static files, no runtime optimizer on the LCP path */}
+                  <img
+                    src={icon.image.src}
+                    alt={icon.image.alt}
+                    width={icon.image.width}
+                    height={icon.image.height}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding="async"
+                    className="hero-portrait absolute inset-0 h-full w-full object-cover"
+                    style={
+                      {
+                        "--focal": icon.image.focal,
+                        "--focal-m": icon.image.focalMobile,
+                        transform:
+                          ready && isActive && !reduced
+                            ? "scale(1.12)"
+                            : "scale(1.02)",
+                        transition:
+                          ready && isActive && !reduced
+                            ? "transform 16s linear"
+                            : `transform 0s linear ${FADE_MS}ms`,
+                      } as CSSProperties
+                    }
+                  />
+                </picture>
               )}
             </div>
           );

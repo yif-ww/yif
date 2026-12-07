@@ -1,10 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    // 70 is used by the hero portraits; 75 is the Next.js default.
-    qualities: [70, 75],
-  },
   async redirects() {
     return [
       {
