@@ -1,6 +1,6 @@
 ## Status
 
-Item #03 code is done and committed on `roadmap/dec-2026` (not pushed). Lighthouse SEO, the JSON-LD validator and the owner tasks are still open. **This folder is lane A (website).**
+Item #03 is done and committed on `roadmap/dec-2026` (not pushed), apart from the validator.schema.org check and the owner tasks. **This folder is lane A (website).**
 
 ## Active roadmap item
 
@@ -20,14 +20,15 @@ Item #03 code is done and committed on `roadmap/dec-2026` (not pushed). Lighthou
 - Files touched: see `git show --stat HEAD`.
 - Conflicts with PRD/spec: none. Deviations from the plan: `revalidate` export instead of `"use cache"` (`cacheComponents` is off); OG image uses the default font, not Cormorant Garamond.
 - Known issues:
-  - Not yet run: Lighthouse SEO on `/`, `/about`, `/events/yoruba-world-day-2026`, a blog post; validator.schema.org check; a final `pnpm build` after the last small edits (an earlier build passed and the page audit was done on it).
+  - Verified on the final build: Lighthouse SEO 100 on `/`, `/about`, `/events/yoruba-world-day-2026` and a blog post; `pnpm build` and `pnpm test` pass; every JSON-LD block parses.
+  - Not run: the validator.schema.org check (needs a browser paste).
   - `/membership/apply` has no `<h1>` in server HTML (client form behind Suspense).
   - `pnpm lint` fails on pre-existing errors elsewhere; files changed here lint clean.
   - Item #01 owner decisions remain open (photo rights, Ogun governor, Alaafin photo).
 
 ## Next steps
 
-- Run `pnpm build`, `pnpm start`, then Lighthouse SEO on the four pages; paste a page's HTML into validator.schema.org; tick the remaining boxes in `plans/03-website-seo-foundation.md`; set ROADMAP row 03 to done.
+- Paste a page's HTML into validator.schema.org, tick that box in `plans/03-website-seo-foundation.md` and set ROADMAP row 03 to done.
 - Owner tasks: set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` in Vercel; submit `https://www.yifww.org/sitemap.xml` in Search Console and Bing; check the apex-to-www redirect in Vercel; answer ROADMAP open question 2 (social profiles, Wikidata).
 - Then /execute item #04 (its plan exists).
 

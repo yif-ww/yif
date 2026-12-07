@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: clip(post.excerpt, 160),
     path: `/blog/${post.slug}`,
     type: "article",
-    // No image: the branded card from opengraph-image.tsx is used, unless the post has its own.
-    image: post.imageUrl ?? undefined,
+    // Without its own image the post uses the card from opengraph-image.tsx next to this file.
+    image: post.imageUrl ?? null,
     article: {
       publishedTime: post.publishedAt?.toISOString(),
       modifiedTime: post.updatedAt.toISOString(),

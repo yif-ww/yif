@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       160,
     ),
     path: `/events/${event.slug}`,
-    image: event.imageUrl ?? undefined,
+    image: event.imageUrl ?? null,
   });
 }
 

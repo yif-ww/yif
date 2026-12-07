@@ -20,8 +20,8 @@ interface PageMetadataInput {
   /** Site-relative path, for example "/about". Becomes the canonical URL. */
   path: string;
   type?: "website" | "article";
-  /** Page-specific share image. Leave out to use the branded default. */
-  image?: string;
+  /** Page-specific share image. Leave out for the branded default. Pass `null` where the route has its own `opengraph-image` file. */
+  image?: string | null;
   /** Article fields (blog posts). */
   article?: {
     publishedTime?: string;
@@ -43,7 +43,7 @@ export function pageMetadata({
   image,
   article,
 }: PageMetadataInput): Metadata {
-  const img = image ?? DEFAULT_IMAGE;
+  const img = image === null ? undefined : (image ?? DEFAULT_IMAGE);
   return {
     title,
     description,
@@ -54,13 +54,13 @@ export function pageMetadata({
       url: path,
       type,
       ...(article ?? {}),
-      images: [{ url: img, width: 1200, height: 630, alt: title }],
+      ...(img ? { images: [{ url: img, width: 1200, height: 630, alt: title }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [img],
+      ...(img ? { images: [img] } : {}),
     },
   };
 }
