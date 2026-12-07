@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ExhibitForm from "./_ExhibitForm";
 import { YWD_EVENT } from "@/lib/yoruba-world-day-2026";
 
-export const metadata: Metadata = {
-  title: `Exhibit — ${YWD_EVENT.title}`,
-  description: `Exhibit your products and services to a global Yoruba diaspora audience at ${YWD_EVENT.title}.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: `Exhibit at ${YWD_EVENT.title}`,
+  description: `Show your products and services to a global Yoruba diaspora audience at ${YWD_EVENT.title}, ${YWD_EVENT.dateLabel}, ${YWD_EVENT.city}.`,
+  path: "/events/yoruba-world-day-2026/exhibit",
+});
 
 export default function ExhibitPage() {
   return (
-    <main className="bg-[var(--yif-cream-dark)] py-16">
+    <div className="bg-[var(--yif-cream-dark)] py-16">
       <div className="mx-auto max-w-3xl px-6">
         <Link
           href="/events/yoruba-world-day-2026"
@@ -36,6 +38,6 @@ export default function ExhibitPage() {
           <ExhibitForm />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

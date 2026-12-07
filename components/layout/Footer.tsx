@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TrustBadge } from "./TrustBadge";
 import { AnkaraBorder } from "@/components/shared/AnkaraBorder";
+import { ORG, telephone } from "@/lib/org-facts";
 
 const FOOTER_LINKS = {
   organization: [
@@ -31,17 +32,17 @@ const FOOTER_LINKS = {
 
 const SOCIAL_LINKS = [
   {
-    href: "https://facebook.com/yifworldwide",
+    href: ORG.socials[0].href,
     label: "Facebook",
     icon: IconFacebook,
   },
   {
-    href: "https://twitter.com/yifworldwide",
+    href: ORG.socials[1].href,
     label: "Twitter / X",
     icon: IconTwitter,
   },
   {
-    href: "https://instagram.com/yifworldwide",
+    href: ORG.socials[2].href,
     label: "Instagram",
     icon: IconInstagram,
   },
@@ -102,55 +103,38 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--yif-gold)]">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--yif-gold)]">
               Contact
-            </h3>
+            </h2>
             <address className="mt-4 not-italic space-y-2 text-sm text-white/60">
-              <p>33A Bode Thomas Street</p>
-              <p>Surulere, Lagos State, Nigeria</p>
+              <p>{ORG.address.street}</p>
+              <p>
+                {ORG.address.locality}, {ORG.address.region},{" "}
+                {ORG.address.country}
+              </p>
               <div className="mt-3 space-y-1">
-                <p>
-                  <a
-                    href="tel:+2348169199745"
-                    className="hover:text-[var(--yif-gold)] transition-colors"
-                  >
-                    +234 816 919 9745
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href="tel:+19177030107"
-                    className="hover:text-[var(--yif-gold)] transition-colors"
-                  >
-                    +1 (917) 703-0107
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href="tel:+2348022889403"
-                    className="hover:text-[var(--yif-gold)] transition-colors"
-                  >
-                    +234 802 288 9403
-                  </a>
-                </p>
+                {ORG.phones.map((phone) => (
+                  <p key={phone}>
+                    <a
+                      href={`tel:${telephone(phone)}`}
+                      className="hover:text-[var(--yif-gold)] transition-colors"
+                    >
+                      {phone}
+                    </a>
+                  </p>
+                ))}
               </div>
               <div className="mt-3 space-y-1">
-                <p>
-                  <a
-                    href="mailto:info@yifworldwide.org"
-                    className="hover:text-[var(--yif-gold)] transition-colors"
-                  >
-                    info@yifworldwide.org
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href="mailto:yorubaindigenesngo@gmail.com"
-                    className="hover:text-[var(--yif-gold)] transition-colors"
-                  >
-                    yorubaindigenesngo@gmail.com
-                  </a>
-                </p>
+                {ORG.emails.map((email) => (
+                  <p key={email}>
+                    <a
+                      href={`mailto:${email}`}
+                      className="hover:text-[var(--yif-gold)] transition-colors"
+                    >
+                      {email}
+                    </a>
+                  </p>
+                ))}
               </div>
             </address>
           </div>
@@ -171,7 +155,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
           <p>
             &copy; {year} Yoruba Indigenes&apos; Foundation. All rights
-            reserved. Reg. IT 28744.
+            reserved. Reg. {ORG.registrationNumber}.
           </p>
           <div className="flex items-center gap-4">
             <Link
@@ -202,9 +186,9 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--yif-gold)]">
+      <h2 className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--yif-gold)]">
         {title}
-      </h3>
+      </h2>
       <ul className="mt-4 space-y-2">
         {links.map(({ href, label }) => (
           <li key={href}>

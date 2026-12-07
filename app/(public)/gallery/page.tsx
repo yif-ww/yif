@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gallery | YIF — Yoruba Indigenes' Foundation",
+export const metadata: Metadata = pageMetadata({
+  title: "Photo and Video Gallery",
   description:
-    "View photos and videos from YIF events, cultural activities, and community Programs worldwide.",
-};
+    "Photos and videos from Yoruba Indigenes' Foundation events, cultural activities and community programs in Nigeria and around the world.",
+  path: "/gallery",
+});
 
 const PLACEHOLDER_ITEMS = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,

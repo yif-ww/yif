@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import SponsorForm from "./_SponsorForm";
 import { YWD_EVENT, YWD_SPONSORSHIP_TIERS } from "@/lib/yoruba-world-day-2026";
 import { formatCurrency } from "@/lib/currency";
 
-export const metadata: Metadata = {
-  title: `Sponsor — ${YWD_EVENT.title}`,
-  description: `Align your brand with ${YWD_EVENT.title}. Headline, Platinum, Gold and Silver tiers available.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: `Sponsor ${YWD_EVENT.title}`,
+  description: `Place your brand before leaders and the global Yoruba diaspora at ${YWD_EVENT.title}, ${YWD_EVENT.dateLabel}. Headline, Platinum, Gold and Silver tiers.`,
+  path: "/events/yoruba-world-day-2026/sponsor",
+});
 
 export default function SponsorPage() {
   return (
-    <main className="bg-[var(--yif-cream-dark)] py-16">
+    <div className="bg-[var(--yif-cream-dark)] py-16">
       <div className="mx-auto max-w-5xl px-6">
         <Link
           href="/events/yoruba-world-day-2026"
@@ -63,6 +65,6 @@ export default function SponsorPage() {
           </aside>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

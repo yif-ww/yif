@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | YIF — Yoruba Indigenes' Foundation",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "How the Yoruba Indigenes' Foundation collects, uses and protects personal information from members, donors and visitors to its website.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

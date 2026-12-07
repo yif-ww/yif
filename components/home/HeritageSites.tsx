@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { HERITAGE_SITES } from "@/lib/heritage-sites";
-import { JsonLd } from "@/components/shared/JsonLd";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const SITE_URL = "https://www.yifww.org";
 

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Scholarship Program | YIF — Yoruba Indigenes' Foundation",
+export const metadata: Metadata = pageMetadata({
+  title: "Scholarship Program 2024–2025",
   description:
-    "YIF Scholarship Program 2024–2025. Open to Yoruba indigenes with academic merit and financial need. Registration fee: ₦5,000.",
-};
+    "The YIF Scholarship Program 2024–2025 is open to Yoruba indigenes with academic merit and financial need. Registration fee: ₦5,000. See how to apply.",
+  path: "/programs/scholarship",
+});
 
 export default function ScholarshipPage() {
   return (

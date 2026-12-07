@@ -8,7 +8,7 @@ import {
 import { fulfillPaystackPayment } from "@/lib/fulfillment";
 
 export const metadata: Metadata = {
-  title: "Payment Status | YIF",
+  title: "Payment Status",
 };
 
 type Props = {

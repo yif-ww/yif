@@ -1,5 +1,5 @@
 import { HERO_ICONS } from "@/lib/hero-icons";
-import { JsonLd } from "@/components/shared/JsonLd";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const SITE_URL = "https://www.yifww.org";
 

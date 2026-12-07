@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Events & Conferences | YIF",
+export const metadata: Metadata = pageMetadata({
+  title: "Events and Conferences",
   description:
-    "Browse upcoming YIF events, award ceremonies, conferences, and cultural gatherings around the world. Buy tickets securely via Paystack.",
-};
+    "Upcoming Yoruba Indigenes' Foundation events, award ceremonies, conferences and cultural gatherings worldwide, with online ticket sales.",
+  path: "/events",
+});
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   Awards: "from-[#c9913d] to-[#1a2744]",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeroCredits } from "@/components/home/HeroCredits";
 import { HeritageSites } from "@/components/home/HeritageSites";
@@ -11,17 +12,13 @@ import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { IconsWall } from "@/components/icons/IconsWall";
 
 export const metadata: Metadata = {
-  title: "Yoruba Indigenes' Foundation — Uniting the global Yoruba in diaspora",
-  description:
-    "YIF is a UN/ECOSOC Special Consultative Status NGO dedicated to the unity, economic empowerment, and cultural preservation of Yoruba people worldwide. Reg. IT 28744.",
-  openGraph: {
-    title: "Yoruba Indigenes' Foundation",
+  ...pageMetadata({
+    title: "Yoruba Indigenes' Foundation | Uniting the Global Yoruba",
     description:
-      "Uniting the global Yoruba in diaspora through culture, education, and economic empowerment.",
-    type: "website",
-    images: [{ url: "/logo.jpg", width: 1200, height: 630, alt: "Yoruba Indigenes' Foundation" }],
-  },
-  twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
+      "YIF is a UN ECOSOC consultative status NGO working for the unity, education and economic empowerment of Yoruba people at home and abroad. Reg. IT 28744.",
+    path: "/",
+  }),
+  title: { absolute: "Yoruba Indigenes' Foundation | Uniting the Global Yoruba" },
 };
 
 const BELOW_FOLD =

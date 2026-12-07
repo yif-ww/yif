@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import type { BlogPost, BlogTopic } from "@/generated/prisma/client";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Blog & News | Yoruba Indigenes' Foundation",
+export const metadata: Metadata = pageMetadata({
+  title: "News and Blog",
   description:
-    "Stay informed with the latest news, cultural insights, and community updates from the Yoruba Indigenes' Foundation.",
-  openGraph: {
-    title: "Blog & News | YIF",
-    description:
-      "News, cultural insights, and community updates from the Yoruba Indigenes' Foundation worldwide.",
-    type: "website",
-    images: [{ url: "/logo.jpg", width: 1200, height: 630, alt: "Yoruba Indigenes' Foundation" }],
-  },
-  twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
-};
+    "News, cultural insights and community updates from the Yoruba Indigenes' Foundation, an ECOSOC consultative status NGO serving Yoruba people worldwide.",
+  path: "/blog",
+});
 
 function formatDate(date: Date | null): string {
   if (!date) return "";

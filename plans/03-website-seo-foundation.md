@@ -36,9 +36,9 @@ FAQ page, answer-first copy, `llms.txt` (item 04). Community (item 14).
 
 ## Definition of done
 
-- [ ] `/robots.txt` and `/sitemap.xml` are correct locally, and the sitemap includes database posts and events.
-- [ ] `curl` shows canonical, Open Graph tags and JSON-LD on `/`, `/about`, one event and one blog post; private routes show `noindex`.
+- [x] `/robots.txt` and `/sitemap.xml` are correct locally, and the sitemap includes database posts and events.
+- [x] `curl` shows canonical, Open Graph tags and JSON-LD on `/`, `/about`, one event and one blog post; private routes show `noindex`.
 - [ ] JSON-LD validates at validator.schema.org (paste the HTML).
 - [ ] Lighthouse SEO 100 on `/`, `/about`, `/events/yoruba-world-day-2026` and one blog post.
-- [ ] `pnpm lint`, `pnpm build` and `pnpm test` pass.
+- [ ] `pnpm lint`, `pnpm build` and `pnpm test` pass. (build and test pass; whole-repo lint fails on older files)
 - [ ] `HANDOFF.md` lists the owner's tasks: Search Console and Bing verification values, sitemap submission, apex-to-www redirect check in Vercel.

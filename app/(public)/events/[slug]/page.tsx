@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import TicketCheckout from "./TicketCheckout";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl } from "@/lib/org-facts";
+import { eventDateTime, eventSchema } from "@/lib/schema";
+import { clip, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,11 +33,18 @@ function formatEventDate(date: Date, endDate?: Date | null): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const event = await prisma.event.findUnique({ where: { slug } });
-  if (!event) return { title: "Event Not Found | YIF" };
-  return {
-    title: `${event.title} | YIF`,
-    description: (event.description ?? "").slice(0, 160),
-  };
+  if (!event || !event.isPublished) notFound();
+  const when = formatEventDate(event.date, event.endDate);
+  return pageMetadata({
+    title: event.title,
+    description: clip(
+      event.description ||
+        `${event.title}: ${when}${event.location ? `, ${event.location}` : ""}. A Yoruba Indigenes' Foundation event. Tickets available online.`,
+      160,
+    ),
+    path: `/events/${event.slug}`,
+    image: event.imageUrl ?? undefined,
+  });
 }
 
 export default async function EventPage({ params }: Props) {
@@ -41,7 +53,7 @@ export default async function EventPage({ params }: Props) {
     where: { slug },
     include: { tiers: true },
   });
-  if (!event) notFound();
+  if (!event || !event.isPublished) notFound();
 
   const isPast = event.date < new Date();
   const gradient =
@@ -52,8 +64,44 @@ export default async function EventPage({ params }: Props) {
     ? (event.speakers as Array<{ name: string; role: string }>)
     : [];
 
+  const eventPath = `/events/${event.slug}`;
+
   return (
     <>
+      <Breadcrumbs
+        visible={false}
+        trail={[
+          { name: "Events", path: "/events" },
+          { name: event.title, path: eventPath },
+        ]}
+      />
+      <JsonLd
+        data={eventSchema({
+          name: event.title,
+          description: event.description ? clip(event.description, 300) : undefined,
+          startDate: eventDateTime(event.date, event.time, event.country),
+          endDate: event.endDate
+            ? eventDateTime(event.endDate, null, event.country)
+            : undefined,
+          path: eventPath,
+          image: event.imageUrl
+            ? event.imageUrl.startsWith("http")
+              ? event.imageUrl
+              : absoluteUrl(event.imageUrl)
+            : undefined,
+          venue: {
+            name: event.location ?? undefined,
+            address: event.address ?? undefined,
+            country: event.country ?? undefined,
+          },
+          tiers: event.tiers.map((t) => ({
+            name: t.name,
+            price: Number(t.price),
+            currency: "NGN",
+            remaining: t.capacity - t.sold,
+          })),
+        })}
+      />
       {/* ── Hero band ── */}
       <div
         className={`relative overflow-hidden bg-gradient-to-br ${gradient} py-24 sm:py-32`}

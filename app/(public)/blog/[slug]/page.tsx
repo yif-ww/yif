@@ -3,6 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import RichTextRenderer from "@/components/editor/RichTextRenderer";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl } from "@/lib/org-facts";
+import { articleSchema } from "@/lib/schema";
+import { clip, pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -20,31 +25,21 @@ function formatDate(date: Date | null): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await prisma.blogPost.findUnique({ where: { slug } });
-  if (!post) return { title: "Post Not Found" };
+  if (!post || !post.isPublished) notFound();
 
-  return {
-    title: `${post.title} | YIF Blog`,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
+  return pageMetadata({
+    title: post.title,
+    description: clip(post.excerpt, 160),
+    path: `/blog/${post.slug}`,
+    type: "article",
+    // No image: the branded card from opengraph-image.tsx is used, unless the post has its own.
+    image: post.imageUrl ?? undefined,
+    article: {
       publishedTime: post.publishedAt?.toISOString(),
+      modifiedTime: post.updatedAt.toISOString(),
       authors: [post.authorName],
-      images: [
-        {
-          url: post.imageUrl ?? "/logo.jpg",
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
     },
-    twitter: {
-      card: "summary_large_image",
-      images: [post.imageUrl ?? "/logo.jpg"],
-    },
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -69,6 +64,29 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        visible={false}
+        trail={[
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: postPath },
+        ]}
+      />
+      <JsonLd
+        data={articleSchema({
+          headline: post.title,
+          description: clip(post.excerpt, 160),
+          path: postPath,
+          image: post.imageUrl
+            ? post.imageUrl.startsWith("http")
+              ? post.imageUrl
+              : absoluteUrl(post.imageUrl)
+            : undefined,
+          datePublished: (post.publishedAt ?? post.createdAt).toISOString(),
+          dateModified: post.updatedAt.toISOString(),
+          authorName: post.authorName,
+          authorRole: post.authorRole,
+        })}
+      />
       {/* ── Hero banner ── */}
       <div
         className="relative overflow-hidden py-28 sm:py-36"

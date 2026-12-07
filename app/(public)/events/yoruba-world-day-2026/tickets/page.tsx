@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import TicketForm from "./_TicketForm";
 import { YWD_EVENT } from "@/lib/yoruba-world-day-2026";
 
-export const metadata: Metadata = {
-  title: `Buy Delegate Pass — ${YWD_EVENT.title}`,
-  description: `Reserve your seat at ${YWD_EVENT.title} (${YWD_EVENT.dateLabel}, ${YWD_EVENT.city}). $${YWD_EVENT.ticketPriceUsd} per delegate.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: `${YWD_EVENT.title} Delegate Pass`,
+  description: `Reserve your seat at ${YWD_EVENT.title}: ${YWD_EVENT.dateLabel} at ${YWD_EVENT.venue}, ${YWD_EVENT.city}. A delegate pass is $${YWD_EVENT.ticketPriceUsd}.`,
+  path: "/events/yoruba-world-day-2026/tickets",
+});
 
 export default function TicketsPage() {
   const paystackKey = process.env.PAYSTACK_SECRET_KEY ?? "";
   const paystackIsLive = paystackKey.startsWith("sk_live_");
 
   return (
-    <main className="bg-[var(--yif-cream-dark)] py-16">
+    <div className="bg-[var(--yif-cream-dark)] py-16">
       <div className="mx-auto max-w-3xl px-6">
         <Link
           href="/events/yoruba-world-day-2026"
@@ -38,6 +40,6 @@ export default function TicketsPage() {
           <TicketForm paystackIsLive={paystackIsLive} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

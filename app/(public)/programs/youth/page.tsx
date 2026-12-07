@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Youth Development & Empowerment | YIF",
+export const metadata: Metadata = pageMetadata({
+  title: "Youth Development and Empowerment",
   description:
-    "YIF Youth Development and Empowerment Program — building the next generation of Yoruba leaders at home and in the diaspora.",
-};
+    "The YIF Youth Development and Empowerment Program builds the next generation of Yoruba leaders, at home in Nigeria and across the diaspora.",
+  path: "/programs/youth",
+});
 
 export default function YouthPage() {
   return (
