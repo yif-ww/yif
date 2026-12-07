@@ -22,6 +22,7 @@ const FOOTER_LINKS = {
     { href: "/membership", label: "Become a Member" },
     { href: "/volunteer", label: "Volunteer" },
     { href: "/contact", label: "Contact Us" },
+    { href: "/faq", label: "FAQ" },
   ],
   media: [
     { href: "/blog", label: "News & Blog" },

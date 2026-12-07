@@ -79,7 +79,7 @@ export function DiasporaSection() {
   return (
     <>
       {/* ── Diaspora Network ── */}
-      <section className="bg-[var(--yif-navy)] py-24 sm:py-32 overflow-hidden relative">
+      <section id="diaspora" className="scroll-mt-24 bg-[var(--yif-navy)] py-24 sm:py-32 overflow-hidden relative">
         <div
           aria-hidden
           className="absolute inset-0 pattern-adinkra opacity-40"

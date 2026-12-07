@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/org-facts";
 // Rebuilt at most once an hour (docs/SEO AEO GEO Standard.md §2).
 export const revalidate = 3600;
 
-/** Public pages with no database record. Add `/faq` here when item 04 builds it. */
+/** Public pages with no database record. */
 const STATIC_ROUTES: {
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -27,6 +27,7 @@ const STATIC_ROUTES: {
   { path: "/gallery", changeFrequency: "monthly", priority: 0.5 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
 ];

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { AnswerSummary } from "@/components/seo/AnswerSummary";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,6 +28,13 @@ export default function ScholarshipPage() {
           </p>
         </div>
       </section>
+
+      <AnswerSummary>
+        The YIF Scholarship Program 2024–2025 offers scholarships at universities in
+        Nigeria and abroad to Yoruba indigenes with academic merit and financial need.
+        The registration fee is ₦5,000 (about $14 or £11). Apply through the member
+        portal; awards are made once a year.
+      </AnswerSummary>
 
       <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
         {/* About */}

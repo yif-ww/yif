@@ -30,6 +30,7 @@ export const BREADCRUMBS: Record<string, Entry> = {
   "/donate": { trail: [{ name: "Donate", path: "/donate" }] },
   "/gallery": { trail: [{ name: "Gallery", path: "/gallery" }] },
   "/blog": { trail: [{ name: "Blog", path: "/blog" }] },
+  "/faq": { trail: [{ name: "FAQ", path: "/faq" }] },
   "/contact": { trail: [{ name: "Contact", path: "/contact" }], visible: false },
   "/privacy": { trail: [{ name: "Privacy Policy", path: "/privacy" }] },
   "/terms": { trail: [{ name: "Terms of Use", path: "/terms" }] },

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { AnswerSummary } from "@/components/seo/AnswerSummary";
+import { formatCurrency } from "@/lib/currency";
+import { nairaRange } from "@/lib/faq";
 import Link from "next/link";
 import { getActiveTiers } from "@/lib/membership";
 import { TierCards } from "./TierCards";
@@ -54,6 +57,7 @@ const BENEFIT_ROWS = [
 
 export default async function MembershipPage() {
   const tiers = await getActiveTiers();
+  const range = nairaRange(tiers);
 
   return (
     <>
@@ -116,6 +120,16 @@ export default async function MembershipPage() {
           </div>
         </div>
       </section>
+
+      <AnswerSummary>
+        Membership of YIF is renewed every year and has {tiers.length}{" "}
+        {tiers.length === 1 ? "tier" : "tiers"}
+        {range
+          ? `, from ${formatCurrency(range.low, "NGN")} to ${formatCurrency(range.high, "NGN")} a year in naira`
+          : ""}
+        . You can pay in naira, US dollars, pounds or euros, and you receive a
+        membership number and member-portal access after you apply.
+      </AnswerSummary>
 
       {/* Tiers */}
       <section id="tiers" className="py-20 px-4 sm:px-6 lg:px-8 bg-[var(--yif-cream)]">

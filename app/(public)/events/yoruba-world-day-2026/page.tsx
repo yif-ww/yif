@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { AnswerSummary } from "@/components/seo/AnswerSummary";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -181,6 +182,13 @@ export default function YorubaWorldDay2026Page() {
           </div>
         </div>
       </section>
+
+      <AnswerSummary>
+        {YWD_EVENT.title} is a YIF gathering of leaders, scholars and the global
+        Yoruba diaspora on {YWD_EVENT.dateLabel} at the {YWD_EVENT.venue},{" "}
+        {YWD_EVENT.city}. The theme is “{YWD_EVENT.theme}”. A delegate pass costs
+        ${YWD_EVENT.ticketPriceUsd}.
+      </AnswerSummary>
 
       {/* ── EXECUTIVE SUMMARY ─────────────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-6 py-20">

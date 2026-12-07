@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { AnswerSummary } from "@/components/seo/AnswerSummary";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import DonateForm from "./DonateForm";
@@ -125,6 +126,12 @@ export default async function DonatePage({
           </p>
         </div>
       </div>
+
+      <AnswerSummary>
+        You can donate to YIF in naira, US dollars, euros or pounds, once or every
+        month, to the General Fund or to scholarships, youth development or
+        cultural programs. Pay by card online and a receipt is emailed to you.
+      </AnswerSummary>
 
       {/* ── Main content ── */}
       <div className="bg-[var(--yif-cream)] py-20">
