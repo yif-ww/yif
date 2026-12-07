@@ -59,8 +59,8 @@ Lane rules:
 |---|------|------|--------|--------|------|
 | 01 | website-hero-icons | yif | Owner request; SEO standard §6 | in-progress (hero built, LCP 2.0 s; open: global lint errors, owner photo and rights decisions) | plans/01-website-hero-icons.md |
 | 02 | website-founding-story | yif | Owner request; Content Inventory §1.1 | done (whole-repo lint errors remain in other files) | plans/02-website-founding-story.md |
-| 03 | website-seo-foundation | yif | SEO standard §1–4 | in-progress (code done; Lighthouse, validator and owner tasks open) | plans/03-website-seo-foundation.md |
-| 04 | website-aeo-geo | yif | SEO standard §5–7 | in-progress (built and checked locally; validator, TBT and owner items open) | plans/04-website-aeo-geo.md |
+| 03 | website-seo-foundation | yif | SEO standard §1–4 | done (merged and live; owner tasks open: Search Console and Bing values, sitemap submission, apex 301) | plans/03-website-seo-foundation.md |
+| 04 | website-aeo-geo | yif | SEO standard §5–7 | in-progress (merged and live; open: homepage TBT check in PageSpeed Insights, FAQ JSON-LD validator, owner items) | plans/04-website-aeo-geo.md |
 | 05 | mobile-go-live | yif, yif-mobile | Build Plan §7; M2 Release Checklist | planned (owner at Vercel and with the phone) | plans/05-mobile-go-live.md |
 | 06 | website-community-sso | yif | Community Architecture §2, §5 | planned | plans/06-website-community-sso.md |
 | 07 | community-scaffold | yif-community | Community PRD §2; Architecture §1 | planned | plans/07-community-scaffold.md |
