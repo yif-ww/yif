@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
+import { HeroCredits } from "@/components/home/HeroCredits";
+import { HeritageSites } from "@/components/home/HeritageSites";
 import { StatsSection } from "@/components/home/StatsSection";
 import { MissionSection } from "@/components/home/MissionSection";
 import { ProgramsSection } from "@/components/home/ProgramsSection";
@@ -22,17 +24,35 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
 };
 
+const BELOW_FOLD =
+  "[content-visibility:auto] [contain-intrinsic-size:auto_700px]";
+
 export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <HeroCredits />
       <StatsSection />
       <MissionSection />
-      <ProgramsSection />
-      <IconsWall />
-      <TestimonialsSection />
-      <CtaBanner />
-      <NewsletterSection />
+      {/* Below the fold: the browser skips layout and paint until each band nears the screen */}
+      <div className={BELOW_FOLD}>
+        <ProgramsSection />
+      </div>
+      <div className={BELOW_FOLD}>
+        <HeritageSites />
+      </div>
+      <div className={BELOW_FOLD}>
+        <IconsWall />
+      </div>
+      <div className={BELOW_FOLD}>
+        <TestimonialsSection />
+      </div>
+      <div className={BELOW_FOLD}>
+        <CtaBanner />
+      </div>
+      <div className={BELOW_FOLD}>
+        <NewsletterSection />
+      </div>
     </>
   );
 }

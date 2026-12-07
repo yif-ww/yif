@@ -138,3 +138,18 @@ h6 {
     animation: none;
   }
 }
+
+/* Hero icon portraits: per-person focal point, phone vs desktop */
+.hero-portrait {
+  --shift-y: var(--shift-m, 0px);
+  object-position: var(--focal-m, 50% 0%);
+  transform-origin: 50% 30%;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .hero-portrait {
+    --shift-y: 0px;
+    object-position: var(--focal, 50% 0%);
+  }
+}

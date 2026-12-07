@@ -1,28 +1,16 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
 import { YORUBA_ICONS } from "@/lib/yoruba-icons";
 import { IconCard } from "@/components/icons/IconCard";
+import { CarouselButtons } from "@/components/icons/CarouselButtons";
 
 /**
  * Homepage "Yoruba Icons — Wall of Influence".
  * Horizontally-scrolling carousel on small screens, snap grid on large.
  */
 export function IconsWall() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  const scrollBy = (dir: 1 | -1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-icon-slide]");
-    const step = card ? card.offsetWidth + 24 : el.clientWidth * 0.8;
-    el.scrollBy({ left: step * dir, behavior: "smooth" });
-  };
-
   return (
     <section
-      id="wall-of-influence"
+      id="icons"
       className="relative overflow-hidden bg-yif-navy py-24 sm:py-32"
     >
       {/* Cultural background wash */}
@@ -56,8 +44,7 @@ export function IconsWall() {
           </div>
 
           <div className="flex items-center gap-3">
-            <CarouselButton dir="left" onClick={() => scrollBy(-1)} />
-            <CarouselButton dir="right" onClick={() => scrollBy(1)} />
+            <CarouselButtons targetId="icons-scroller" />
             <Link
               href="/about#yoruba-icons"
               className="ml-2 hidden text-xs font-semibold uppercase tracking-[0.2em] text-yif-gold-light hover:text-yif-gold sm:inline-flex"
@@ -69,7 +56,7 @@ export function IconsWall() {
 
         {/* Scroller */}
         <div
-          ref={scrollerRef}
+          id="icons-scroller"
           className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14"
         >
           {YORUBA_ICONS.map((icon, idx) => (
@@ -94,39 +81,5 @@ export function IconsWall() {
         </div>
       </div>
     </section>
-  );
-}
-
-function CarouselButton({
-  dir,
-  onClick,
-}: {
-  dir: "left" | "right";
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={dir === "left" ? "Scroll left" : "Scroll right"}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-yif-gold/40 text-yif-gold-light transition-colors hover:border-yif-gold-light hover:bg-yif-gold/15"
-    >
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 14 14"
-        fill="none"
-        aria-hidden
-        className={dir === "left" ? "rotate-180" : ""}
-      >
-        <path
-          d="M2 7h10M8 3l4 4-4 4"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </button>
   );
 }
