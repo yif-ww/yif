@@ -1,8 +1,12 @@
 /**
  * Homepage hero slideshow: iconic Yoruba figures.
  *
- * Rules (owner, 2026-12-06): royals, history, arts and culture, and diaspora
- * figures only. No serving politicians and no clergy.
+ * Rules (owner): royals, history, arts and culture, and diaspora figures. No
+ * clergy. On 2026-12-07 the owner asked for the founder (Oduduwa), the Ooni, the
+ * Alaafin and the governors of Oyo, Osun, Ekiti, Ondo, Lagos, Ogun, Kwara, Edo
+ * and Delta, in that order, ahead of the others. Only those with a freely
+ * licensed photo of usable quality are here; the rest are listed in HANDOFF.md.
+ * Governors are office-holders: update `role` and the order after elections.
  *
  * Photos come from Wikimedia Commons only. Every photo is at least 1200 px on
  * its short side after cropping, freely licensed, and credited below. The
@@ -19,7 +23,8 @@ export type HeroTag =
   | "Music"
   | "Cinema"
   | "Sport"
-  | "Democracy";
+  | "Democracy"
+  | "Governance";
 
 export interface HeroIcon {
   id: string;
@@ -38,6 +43,8 @@ export interface HeroIcon {
     focal: string;
     /** CSS `object-position` on phones, where the portrait fills the hero. */
     focalMobile: string;
+    /** Optional upward shift on phones (a CSS length or %), to lift a tight face clear of the caption panel. */
+    shiftMobile?: string;
     alt: string;
   };
   credit: {
@@ -57,6 +64,29 @@ const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
 
 export const HERO_ICONS: readonly HeroIcon[] = [
+  {
+    id: "oduduwa",
+    name: "Oduduwa",
+    tag: "Royalty",
+    role: "Ancestral founder of the Yoruba and first Ooni of Ifẹ, in Yoruba tradition.",
+    image: {
+      src: "/image/hero-icons/oduduwa-960.jpg",
+      widths: [640, 960, 1280, 1600],
+      width: 2570,
+      height: 3427,
+      focal: "50% 0%",
+      focalMobile: "50% 0%",
+      alt: "The grey statue of Oduduwa in flowing robes, holding a tall staff topped with a bird, with a hen at its feet.",
+    },
+    credit: {
+      author: "Tunde Akangbe",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Oduduwa_02.jpg",
+      note: "Cropped; a statue, not a portrait from life",
+    },
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Oduduwa",
+  },
   {
     id: "ooni-ogunwusi",
     name: "Oba Adeyeye Enitan Ogunwusi, Ọjájá II",
@@ -80,6 +110,55 @@ export const HERO_ICONS: readonly HeroIcon[] = [
     },
     iconId: "ooni-ogunwusi",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Adeyeye_Enitan_Ogunwusi",
+  },
+  {
+    id: "babajide-sanwo-olu",
+    name: "Babajide Sanwo-Olu",
+    tag: "Governance",
+    role: "Governor of Lagos State since 2019.",
+    image: {
+      src: "/image/hero-icons/babajide-sanwo-olu-960.jpg",
+      widths: [640, 960, 1080],
+      width: 1080,
+      height: 1080,
+      focal: "50% 30%",
+      focalMobile: "50% 30%",
+      shiftMobile: "-17%",
+      alt: "Babajide Sanwo-Olu smiling, in round glasses and a blue-and-white patterned cap.",
+    },
+    credit: {
+      author: "Ademola Olaniran",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Babajide_sanwo_olu_official_portrait.jpg",
+    },
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Babajide_Sanwo-Olu",
+  },
+  {
+    id: "abdulrahman-abdulrazaq",
+    name: "AbdulRahman AbdulRazaq",
+    tag: "Governance",
+    role: "Governor of Kwara State since 2019.",
+    image: {
+      src: "/image/hero-icons/abdulrahman-abdulrazaq-960.jpg",
+      widths: [640, 960, 1220],
+      width: 1220,
+      height: 1728,
+      focal: "50% 40%",
+      focalMobile: "50% 0%",
+      shiftMobile: "-13%",
+      alt: "AbdulRahman AbdulRazaq in glasses, a patterned cap and a white tunic.",
+    },
+    credit: {
+      author: "Cuttondigital",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:AbdulRahman_AbdulRasaq_(cropped).jpg",
+      note: "Cropped version",
+    },
+    wikipediaUrl: "https://en.wikipedia.org/wiki/AbdulRahman_AbdulRazaq",
   },
   {
     id: "wole-soyinka",

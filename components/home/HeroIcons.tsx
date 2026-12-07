@@ -247,10 +247,11 @@ export function HeroIconsStage() {
                       {
                         "--focal": icon.image.focal,
                         "--focal-m": icon.image.focalMobile,
+                        "--shift-m": icon.image.shiftMobile ?? "0px",
                         transform:
                           ready && isActive && !reduced
-                            ? "scale(1.12)"
-                            : "scale(1.02)",
+                            ? "translateY(var(--shift-y)) scale(1.12)"
+                            : "translateY(var(--shift-y)) scale(1.02)",
                         transition:
                           ready && isActive && !reduced
                             ? "transform 16s linear"
