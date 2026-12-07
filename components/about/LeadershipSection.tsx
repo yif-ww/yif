@@ -9,7 +9,7 @@ const NATIONAL_LEADERSHIP: Leader[] = [
   },
   { name: "Dr. Aderibole Olumide", role: "National President / CEO" },
   { name: "Chief Aderounmu Adesesan", role: "National Coordinator" },
-  { name: "Chief Mrs Oseyemi Awosika", role: "Vice President (Co-founder)" },
+  { name: "Chief Mrs Oseyemi Awosika", role: "Vice President · Founding Member" },
   { name: "Mr. Omosehin Lawson", role: "National Secretary / CEO" },
   { name: "Mrs. Funmilola Osifowora", role: "Director of Welfare" },
   { name: "Ogundare Adenike", role: "Youth Coordinator" },
@@ -54,7 +54,7 @@ const GRAND_PATRONS = [
   {
     name: "HIM Oba Lamidi Olayiwola Adeyemi",
     title: "Alaafin of Oyo",
-    note: "Grand Patron",
+    note: "Grand Patron (Late)",
   },
   {
     name: "HIM Oba Alayeluwa Okunade Sijuwade Olubuse II",

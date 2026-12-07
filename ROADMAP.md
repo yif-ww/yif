@@ -58,7 +58,7 @@ Lane rules:
 | # | Item | Repo | Source | Status | Plan |
 |---|------|------|--------|--------|------|
 | 01 | website-hero-icons | yif | Owner request; SEO standard §6 | in-progress (hero built, LCP 2.0 s; open: global lint errors, owner photo and rights decisions) | plans/01-website-hero-icons.md |
-| 02 | website-founding-story | yif | Owner request; Content Inventory §1.1 | planned | plans/02-website-founding-story.md |
+| 02 | website-founding-story | yif | Owner request; Content Inventory §1.1 | done (whole-repo lint errors remain in other files) | plans/02-website-founding-story.md |
 | 03 | website-seo-foundation | yif | SEO standard §1–4 | planned | plans/03-website-seo-foundation.md |
 | 04 | website-aeo-geo | yif | SEO standard §5–7 | planned | plans/04-website-aeo-geo.md |
 | 05 | mobile-go-live | yif, yif-mobile | Build Plan §7; M2 Release Checklist | planned (owner at Vercel and with the phone) | plans/05-mobile-go-live.md |

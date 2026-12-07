@@ -37,7 +37,7 @@ No page says one person founded YIF. The founding story credits the collective, 
 3. **Spellings** (confirmed by the owner, 2026-12-06): Frederick Fasehun, Mobolaji Osomo, Okunade Sijuwade. Replace the old forms ("Fredrick Fasheun", "Oshomo", "Okuade Sijuade") everywhere: `grep -rniE "fasheun|fredrick|oshomo|okuade|sijuade" app components lib docs/*.md`.
 4. **Leadership** (`components/about/LeadershipSection.tsx`): "Vice President (Co-founder)" becomes "Vice President · Founding Member". In `GRAND_PATRONS`, mark "HIM Oba Lamidi Olayiwola Adeyemi" as "Grand Patron (Late)", because he died on 22 April 2022. Do **not** add the current Alaafin, Oba Abimbola Akeem Owoade I: the owner confirmed he is not a YIF patron.
 5. **Content inventory**: add a line under §1.1 recording the "brainchild" decision and its date.
-6. **Fela's photo**: if item 01 has not run yet, replace `imageUrl` for `fela-kuti` in `lib/yoruba-icons.ts`. Use a licensed Fela photo from Wikimedia Commons (record the credit in `imageCredit`), or, if none exists, the card's no-photo treatment. Never the Femi Kuti photo.
+6. **Fela's photo**: done by item 01 (public-domain photo in `public/image/yif-icons/fela-kuti.jpg`; `Femi_Kuti.jpg` deleted). Skip this step. If it were not done, replace `imageUrl` for `fela-kuti` in `lib/yoruba-icons.ts`. Use a licensed Fela photo from Wikimedia Commons (record the credit in `imageCredit`), or, if none exists, the card's no-photo treatment. Never the Femi Kuti photo.
 7. Search for any remaining single-founder wording: `grep -rniE "founded by|founder of yif|co-?founder" app components lib emails docs/*.md`. Fix the hits that describe YIF's own founding (icons' biographies are fine).
 
 ## Files likely touched
@@ -50,7 +50,7 @@ Organization JSON-LD with the "brainchild" description (item 03), the FAQ answer
 
 ## Definition of done
 
-- [ ] `/about` shows the new timeline text and 14 founding members in the order above.
-- [ ] The search in step 7 finds no single-founder wording about YIF.
-- [ ] The late Alaafin Adeyemi is marked "Late"; Fela's card no longer shows Femi Kuti.
-- [ ] `pnpm lint` and `pnpm build` pass; checked at 390 px and 1440 px.
+- [x] `/about` shows the new timeline text and 14 founding members in the order above.
+- [x] The search in step 7 finds no single-founder wording about YIF.
+- [x] The late Alaafin Adeyemi is marked "Late". (Fela's card no longer shows Femi Kuti: done in item 01.)
+- [ ] `pnpm lint` and `pnpm build` pass; checked at 390 px and 1440 px. (Build passes and both sizes were checked. Files changed here lint clean; the whole-repo lint still fails on errors in other files, e.g. `AboutHero.tsx`, `MissionVisionSection.tsx`.)

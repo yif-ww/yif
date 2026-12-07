@@ -24,7 +24,9 @@
 
 - Late Chief Ambassador Segun Olusola (Founding Chairman)
 - Comrade Dr. Aderibole Olumide (Founding President)
-- Co-founders: Late Ooni of Ile-Ife (Oba Okuade Sijuade Olubuse II), Late Dr. Fredrick Fasheun, Chief Rasheed Abiodun Gbadamosi, Late Dr. Lateef Adegbite, Late General Adeyinka Adebayo (retired), Chief Mrs. Mobolaji Oshomo, Chief Mrs. Winifred Awosika, Chief Mrs. Oseyemi Awosika, Mrs. Olagoroye Oluyemisi Abisola, Mr. Dayo Onibile, Pastor Folorunsho Oguntoke, Alhaji Saola Bamidele Jimoh
+- Founding members (A to Z by surname on the site): Late Ooni of Ile-Ife (Oba Okunade Sijuwade Olubuse II), Late Dr. Frederick Fasehun, Chief Rasheed Abiodun Gbadamosi, Late Dr. Lateef Adegbite, Late General Adeyinka Adebayo (retired), Chief Mrs. Mobolaji Osomo, Chief Mrs. Winifred Awosika, Chief Mrs. Oseyemi Awosika, Mrs. Olagoroye Oluyemisi Abisola, Mr. Dayo Onibile, Pastor Folorunsho Oguntoke, Alhaji Saola Bamidele Jimoh
+
+Owner decision (2026-12-06): the site presents YIF as the brainchild of Yoruba indigenes worldwide, names no single founder, and lists all 14 founding members A to Z. Only the two titles above are kept; everyone else is "Founding Member". Spellings confirmed: Frederick Fasehun, Mobolaji Osomo, Okunade Sijuwade.
 
 **Mission Statement:**
 The organization's mission is to genuinely and sincerely reach out to corporate entities, traditional rulers, leaders, organizations, sons and daughters of the Yoruba race for progress and unity. The reach-out endeavor aims to update knowledge towards conscious and unparalleled ideas for strengthening cultural entities of Yoruba cultural values, primarily through formal teaching and learning processes in high schools, colleges, and abroad.
@@ -55,7 +57,7 @@ The Foundation aims to achieve the following objectives:
 | Prince Tajudeen Olusi (MON, OON) | Life Patron YIF Worldwide         |                    |
 | Dr. Aderibole Olumide            | National President/CEO            | Founding President |
 | Chief Aderounmu Adesesan         | National Coordinator              |                    |
-| Chief Mrs Oseyemi Awosika        | Vice President                    | Co-founder         |
+| Chief Mrs Oseyemi Awosika        | Vice President                    | Founding Member    |
 | Mr. Omosehin Lawson              | National Secretary/CEO            |                    |
 | Mrs. Funmilola Osifowora         | Director Welfare                  |                    |
 | Ogundare Adenike                 | Youth Coordinator                 |                    |

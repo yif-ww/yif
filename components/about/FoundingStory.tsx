@@ -1,9 +1,9 @@
 const TIMELINE = [
   {
     year: "2005/06",
-    title: "Foundation Established",
+    title: "A Shared Vision Takes Shape",
     description:
-      "The Yoruba Indigenes' Foundation was founded by Late Chief Ambassador Segun Olusola and co-founders including Dr. Aderibole Olumide, Chief Mrs. Winifred Awosika, Chief Rasheed Abiodun Gbadamosi, and other distinguished Yoruba leaders united by a shared vision of global Yoruba unity.",
+      "The Yoruba Indigenes' Foundation is the brainchild of Yoruba indigenes at home and across the diaspora: traditional rulers, statesmen, scholars, professionals and community leaders who shared one conviction, that Yoruba people, wherever they live, are stronger together. In 2005/06 that shared vision became YIF.",
     highlight: true,
   },
   {
@@ -29,17 +29,35 @@ const TIMELINE = [
   },
 ];
 
-const COFOUNDERS = [
-  "Late Chief Ambassador Segun Olusola (Founding Chairman)",
-  "Dr. Aderibole Olumide (Founding President/CEO)",
-  "Chief Mrs. Winifred Awosika",
-  "Chief Rasheed Abiodun Gbadamosi",
-  "Late Dr. Lateef Adegbite",
-  "Late Dr. Fredrick Fasheun",
-  "Late General Adeyinka Adebayo",
-  "Chief Mrs. Mobolaji Oshomo",
-  "Late Ooni Okuade Sijuade Olubuse II",
-];
+interface FoundingMember {
+  name: string;
+  role: string;
+  /** Surname (with an initial where two share one): the list is sorted by this, never by parsing `name`. */
+  sortKey: string;
+}
+
+// All 14 founding members from the original site (Content Inventory §1.1).
+// Only two titles are known; everyone else is a Founding Member.
+const FOUNDING_MEMBERS: readonly FoundingMember[] = (
+  [
+    { sortKey: "Adebayo", name: "Late General Adeyinka Adebayo (rtd.)", role: "Founding Member" },
+    { sortKey: "Adegbite", name: "Late Dr. Lateef Adegbite", role: "Founding Member" },
+    { sortKey: "Awosika O", name: "Chief Mrs. Oseyemi Awosika", role: "Founding Member" },
+    { sortKey: "Awosika W", name: "Chief Mrs. Winifred Awosika", role: "Founding Member" },
+    { sortKey: "Fasehun", name: "Late Dr. Frederick Fasehun", role: "Founding Member" },
+    { sortKey: "Gbadamosi", name: "Chief Rasheed Abiodun Gbadamosi", role: "Founding Member" },
+    { sortKey: "Jimoh", name: "Alhaji Saola Bamidele Jimoh", role: "Founding Member" },
+    { sortKey: "Oguntoke", name: "Pastor Folorunsho Oguntoke", role: "Founding Member" },
+    { sortKey: "Olagoroye", name: "Mrs. Olagoroye Oluyemisi Abisola", role: "Founding Member" },
+    { sortKey: "Olumide", name: "Comrade Dr. Aderibole Olumide", role: "Founding President/CEO" },
+    { sortKey: "Olusola", name: "Late Chief Ambassador Segun Olusola", role: "Founding Chairman" },
+    { sortKey: "Onibile", name: "Mr. Dayo Onibile", role: "Founding Member" },
+    { sortKey: "Osomo", name: "Chief Mrs. Mobolaji Osomo", role: "Founding Member" },
+    { sortKey: "Sijuwade", name: "Late Oba Okunade Sijuwade, Olubuse II, Ooni of Ife", role: "Founding Member" },
+  ] satisfies FoundingMember[]
+)
+  .slice()
+  .sort((a, b) => a.sortKey.localeCompare(b.sortKey));
 
 export function FoundingStory() {
   return (
@@ -71,7 +89,7 @@ export function FoundingStory() {
           />
 
           <div className="space-y-0">
-            {TIMELINE.map(({ year, title, description, highlight }, i) => (
+            {TIMELINE.map(({ year, title, description, highlight }) => (
               <div
                 key={year}
                 className="relative flex gap-8 sm:gap-12 pb-12 last:pb-0"
@@ -140,7 +158,7 @@ export function FoundingStory() {
           </div>
         </div>
 
-        {/* Co-founders section */}
+        {/* Founding members: the brainchild of many */}
         <div className="bg-[var(--yif-navy)] rounded-3xl p-8 sm:p-12 relative overflow-hidden">
           <div
             aria-hidden
@@ -148,25 +166,34 @@ export function FoundingStory() {
           />
           <div className="relative z-10">
             <p className="text-[var(--yif-gold)] text-xs font-semibold uppercase tracking-[0.25em] mb-3">
-              Standing on the Shoulders of Giants
+              The brainchild of many
             </p>
-            <h3 className="font-display text-3xl sm:text-4xl font-semibold text-white mb-8">
-              Our Founding Figures
+            <h3 className="font-display text-3xl sm:text-4xl font-semibold text-white mb-3">
+              Our Founding Members
             </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {COFOUNDERS.map((name) => (
-                <div
-                  key={name}
-                  className="flex items-center gap-3 bg-white/5 border border-white/8 rounded-xl px-4 py-3"
+            <p className="mb-8 max-w-2xl text-sm leading-relaxed text-white/75">
+              YIF was not the work of one person. These are the men and women
+              who came together to give it shape.
+            </p>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {FOUNDING_MEMBERS.map(({ name, role, sortKey }) => (
+                <li
+                  key={sortKey}
+                  className="flex items-start gap-3 bg-white/5 border border-white/8 rounded-xl px-4 py-3"
                 >
                   <span
                     aria-hidden
-                    className="flex-none w-1.5 h-1.5 rounded-full bg-[var(--yif-gold)]"
+                    className="mt-1.5 flex-none w-1.5 h-1.5 rounded-full bg-[var(--yif-gold)]"
                   />
-                  <span className="text-white/80 text-sm">{name}</span>
-                </div>
+                  <span>
+                    <span className="block text-white/90 text-sm">{name}</span>
+                    <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--yif-gold)]">
+                      {role}
+                    </span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>
