@@ -122,12 +122,10 @@ export default async function MembershipPage() {
       </section>
 
       <AnswerSummary>
-        Membership of YIF is renewed every year and has {tiers.length}{" "}
-        {tiers.length === 1 ? "tier" : "tiers"}
-        {range
-          ? `, from ${formatCurrency(range.low, "NGN")} to ${formatCurrency(range.high, "NGN")} a year in naira`
-          : ""}
-        . You can pay in naira, US dollars, pounds or euros, and you receive a
+        {tiers.length > 0
+          ? `Membership of YIF is renewed every year and has ${tiers.length} ${tiers.length === 1 ? "tier" : "tiers"}${range ? `, from ${formatCurrency(range.low, "NGN")} to ${formatCurrency(range.high, "NGN")} a year in naira` : ""}.`
+          : "Membership of YIF is renewed every year."}{" "}
+        You can pay in naira, US dollars, pounds or euros, and you receive a
         membership number and member-portal access after you apply.
       </AnswerSummary>
 
