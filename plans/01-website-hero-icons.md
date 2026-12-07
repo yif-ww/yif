@@ -47,5 +47,5 @@ Headline or button copy changes; About page (item 02); site-wide SEO (item 03).
 - [x] Every hero photo has a recorded free license and appears in the credits; no `Femi_Kuti.jpg` and no watermarked photo is used anywhere.
 - [x] `curl http://localhost:3000/` shows every icon's name and role in the HTML.
 - [x] Keyboard and reduced-motion checks pass; the pause button works.
-- [ ] Lighthouse mobile on `/`: LCP < 2.5 s, CLS < 0.1.
-- [ ] `pnpm lint` and `pnpm build` pass.
+- [x] Lighthouse mobile on `/`: LCP < 2.5 s, CLS < 0.1. (2026-12-07: LCP 2.0 s, CLS 0, a11y 96, SEO 100, three runs.)
+- [ ] `pnpm lint` and `pnpm build` pass. (Build passes. Lint: no errors in files changed for this item; 26 errors remain in files outside it.)

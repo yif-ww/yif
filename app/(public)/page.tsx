@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/logo.jpg"] },
 };
 
+const BELOW_FOLD =
+  "[content-visibility:auto] [contain-intrinsic-size:auto_700px]";
+
 export default function HomePage() {
   return (
     <>
@@ -31,12 +34,25 @@ export default function HomePage() {
       <HeroCredits />
       <StatsSection />
       <MissionSection />
-      <ProgramsSection />
-      <HeritageSites />
-      <IconsWall />
-      <TestimonialsSection />
-      <CtaBanner />
-      <NewsletterSection />
+      {/* Below the fold: the browser skips layout and paint until each band nears the screen */}
+      <div className={BELOW_FOLD}>
+        <ProgramsSection />
+      </div>
+      <div className={BELOW_FOLD}>
+        <HeritageSites />
+      </div>
+      <div className={BELOW_FOLD}>
+        <IconsWall />
+      </div>
+      <div className={BELOW_FOLD}>
+        <TestimonialsSection />
+      </div>
+      <div className={BELOW_FOLD}>
+        <CtaBanner />
+      </div>
+      <div className={BELOW_FOLD}>
+        <NewsletterSection />
+      </div>
     </>
   );
 }

@@ -345,6 +345,16 @@ export function HeroIconsControls({ className = "" }: { className?: string }) {
         <Arrow flip />
       </button>
 
+      {icons.length > 8 ? (
+        // Too many for dots: a counter, with the arrows to move through them.
+        <p
+          aria-label={`Icon ${active + 1} of ${icons.length}`}
+          className="min-w-[4.5rem] text-center text-sm tabular-nums text-white/90"
+        >
+          <span className="font-semibold text-yif-gold-light">{active + 1}</span>
+          <span aria-hidden> / {icons.length}</span>
+        </p>
+      ) : (
       <div role="group" aria-label="Choose an icon" className="flex items-center">
         {icons.map((icon, i) => (
           <button
@@ -365,6 +375,7 @@ export function HeroIconsControls({ className = "" }: { className?: string }) {
           </button>
         ))}
       </div>
+      )}
 
       <button type="button" onClick={next} className={btn} aria-label="Next icon">
         <Arrow />

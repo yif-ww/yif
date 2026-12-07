@@ -43,25 +43,39 @@ export function HeroCredits() {
             <li key={icon.id}>
               <span className="text-white">{icon.name}</span>
               {": "}
-              <a
-                href={icon.credit.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:text-yif-gold-light"
-              >
-                photo
-              </a>{" "}
-              by {icon.credit.author},{" "}
-              <a
-                href={icon.credit.licenseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:text-yif-gold-light"
-              >
-                {icon.credit.license}
-              </a>
-              {icon.credit.note ? ` (${icon.credit.note.toLowerCase()})` : ""}
-              , via Wikimedia Commons.
+              {icon.credit.sourceUrl ? (
+                <>
+                  <a
+                    href={icon.credit.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-yif-gold-light"
+                  >
+                    photo
+                  </a>{" "}
+                  by {icon.credit.author},{" "}
+                  {icon.credit.licenseUrl ? (
+                    <a
+                      href={icon.credit.licenseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-yif-gold-light"
+                    >
+                      {icon.credit.license}
+                    </a>
+                  ) : (
+                    icon.credit.license
+                  )}
+                  {icon.credit.note ? ` (${icon.credit.note.toLowerCase()})` : ""}
+                  , via Wikimedia Commons.
+                </>
+              ) : (
+                <>
+                  photo: {icon.credit.author}. {icon.credit.license}
+                  {icon.credit.note ? ` (${icon.credit.note.toLowerCase()})` : ""}
+                  .
+                </>
+              )}
             </li>
           ))}
         </ul>
