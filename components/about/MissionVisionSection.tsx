@@ -72,7 +72,7 @@ export function MissionVisionSection() {
             <p className="text-[var(--yif-charcoal)] leading-relaxed text-base sm:text-lg mb-6">
               The Yoruba Indigenes&apos; Foundation (YIF) is a global
               non-governmental organization uniting Yoruba people across the
-              world. With UN/ECOSOC Special Consultative Status granted in 2019,
+              world. With UN/ECOSOC Special Consultative Status granted in 2018,
               YIF operates at the intersection of culture, governance, and
               community development.
             </p>

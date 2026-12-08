@@ -233,7 +233,7 @@ export function DiasporaSection() {
               </h3>
               <p className="text-white/60 text-sm leading-relaxed max-w-lg">
                 Granted by the United Nations Economic and Social Council in
-                2019. YIF holds Special Consultative Status as a recognised
+                2018. YIF holds Special Consultative Status as a recognised
                 international non-governmental organisation. Registration No.{" "}
                 <span className="text-[var(--yif-gold)] font-semibold">
                   IT 28744

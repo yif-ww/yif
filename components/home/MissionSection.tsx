@@ -140,7 +140,7 @@ export function MissionSection() {
               bridges across a diaspora spanning five continents.
             </p>
             <p className="text-[var(--yif-charcoal)]/65 text-base leading-relaxed mb-10">
-              Backed by UN/ECOSOC Special Consultative Status (granted 2019) and
+              Backed by UN/ECOSOC Special Consultative Status (granted 2018) and
               registered as Reg.&nbsp;IT&nbsp;28744, we are a recognised force
               for cultural preservation and collective advancement.
             </p>

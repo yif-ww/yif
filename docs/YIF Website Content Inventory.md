@@ -18,7 +18,7 @@
 
 - Registration Number: IT 28744
 - Founded: 2005/06
-- Status: UN/ECOSOC Special Consultative Status (granted 2019)
+- Status: UN/ECOSOC Special Consultative Status (granted 2018; corrected by the owner on 2026-12-07, earlier drafts said 2019)
 
 **Founding Leadership:**
 

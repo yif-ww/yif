@@ -27,9 +27,9 @@ export const ORG = {
   description:
     "The Yoruba Indigenes' Foundation (YIF) is a non-governmental organisation with Special Consultative Status at the United Nations Economic and Social Council (ECOSOC), the brainchild of Yoruba indigenes at home and in the diaspora. It works for the unity, education, economic empowerment and cultural preservation of Yoruba people worldwide.",
   ecosoc: {
-    year: "2019",
+    year: "2018",
     status:
-      "Special Consultative Status with the United Nations Economic and Social Council (ECOSOC), 2019",
+      "Special Consultative Status with the United Nations Economic and Social Council (ECOSOC), 2018",
   },
   motto: {
     yoruba: "Fun Isokan, Idagbasoke ati Ilosiwaju Omo Yoruba Lapapo",

@@ -94,7 +94,7 @@ The existing yifworldwide.org website suffers from the following critical issues
   - Executive Leadership
   - Regional Coordinators
 - **Diaspora Network Map:** Interactive world map showing YIF representatives in 15+ countries with contact details and regional initiatives.
-- **UN/ECOSOC Certification:** Display of special consultative status granted in 2019.
+- **UN/ECOSOC Certification:** Display of special consultative status granted in 2018.
 - **Organizational Values:** Visual representation of core principles (Unity, Empowerment, Transparency, Cultural Pride).
 - **Governance Documents:** Links to downloadable bylaws, mission statements, and organizational policies.
 

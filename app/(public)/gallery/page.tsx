@@ -64,7 +64,7 @@ export default function GalleryPage() {
 
         <p className="text-center text-xs text-[var(--yif-navy)]/30 mt-10">
           Registration No. IT 28744 · UN/ECOSOC Special Consultative Status
-          (2019)
+          (2018)
         </p>
       </div>
     </div>

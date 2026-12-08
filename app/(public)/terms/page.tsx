@@ -37,7 +37,7 @@ export default function TermsPage() {
             </p>
             <p className="mt-2">
               YIF holds <strong>UN/ECOSOC Special Consultative Status</strong>{" "}
-              (granted 2019).
+              (granted 2018).
             </p>
           </section>
 
@@ -145,7 +145,7 @@ export default function TermsPage() {
 
         <p className="text-xs text-[var(--yif-navy)]/25 mt-12">
           Registration No. IT 28744 · UN/ECOSOC Special Consultative Status
-          (2019)
+          (2018)
         </p>
       </div>
     </div>

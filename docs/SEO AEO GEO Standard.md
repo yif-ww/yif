@@ -44,7 +44,7 @@ Render with one `JsonLd` server component that escapes `<` as `<` (see `node_mod
 | `https://www.yifww.org/#website` | `WebSite` | Website root layout |
 | `https://community.yifww.org/#website` | `WebSite` | Community root layout, `publisher` = the organization `@id` |
 
-**Organization (`NGO`)** fields: `name` "Yoruba Indigenes' Foundation"; `alternateName` ["YIF", "YIF Worldwide"]; `url`; `logo` (512×512); `description` (includes "the brainchild of Yoruba indigenes at home and in the diaspora"); `foundingDate` "2005"; `identifier` (a `PropertyValue` named "Registration number", value "IT 28744"); `award` "Special Consultative Status with the United Nations Economic and Social Council (ECOSOC), 2019"; `slogan` (the motto); `areaServed` "Worldwide"; `sameAs` (social profiles, Wikidata and the UN ECOSOC NGO database page once known); `contactPoint`; `address`; `potentialAction` [`DonateAction` → /donate, `JoinAction` → /membership].
+**Organization (`NGO`)** fields: `name` "Yoruba Indigenes' Foundation"; `alternateName` ["YIF", "YIF Worldwide"]; `url`; `logo` (512×512); `description` (includes "the brainchild of Yoruba indigenes at home and in the diaspora"); `foundingDate` "2005"; `identifier` (a `PropertyValue` named "Registration number", value "IT 28744"); `award` "Special Consultative Status with the United Nations Economic and Social Council (ECOSOC), 2018"; `slogan` (the motto); `areaServed` "Worldwide"; `sameAs` (social profiles, Wikidata and the UN ECOSOC NGO database page once known); `contactPoint`; `address`; `potentialAction` [`DonateAction` → /donate, `JoinAction` → /membership].
 
 **Per page:**
 

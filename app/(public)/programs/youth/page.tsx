@@ -118,7 +118,7 @@ export default function YouthPage() {
           </Link>
           <p className="text-white/25 text-xs mt-5">
             Registration No. IT 28744 · UN/ECOSOC Special Consultative Status
-            (2019)
+            (2018)
           </p>
         </div>
       </div>

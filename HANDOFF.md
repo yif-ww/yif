@@ -11,7 +11,7 @@ Items #18 and #19 are done and committed on `roadmap/dec-2026`, not pushed or re
 - #18: register without paying; `/subscribe` gate (design option B).
 - #19: bank transfer for Nigerians with WhatsApp receipt, approver queue (`/staff/payments`), payment settings (`/admin/settings/payments`), Paystack membership switch (off).
 - Checks: 52 unit and 93 integration tests, build, browser pass at 390 and 1440 px.
-- Owner corrected UN/ECOSOC status to **2018**; changed in `lib/org-facts.ts`, site files and docs. **Still not committed** (ask the owner).
+- Owner corrected UN/ECOSOC status to **2018**; changed in `lib/org-facts.ts`, site files and docs, and committed.
 
 ## Current state
 

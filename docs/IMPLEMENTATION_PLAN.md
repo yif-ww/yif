@@ -103,7 +103,7 @@ app/(public)/layout.tsx
 | Section              | Key details                                                                                                                                                                                                            |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Hero**             | Full-viewport. Headline: "Uniting the global Yoruba in diaspora". Subtext from mission statement in content inventory §1.1. CTAs: "Become a Member", "Donate Now", "Explore Events". Cultural pattern texture overlay. |
-| **Stats bar**        | Animated counters on scroll. Stats: 15+ Countries, 19 years active (founded 2005), UN/ECOSOC 2019, scholarships awarded.                                                                                               |
+| **Stats bar**        | Animated counters on scroll. Stats: 15+ Countries, 19 years active (founded 2005), UN/ECOSOC 2018, scholarships awarded.                                                                                               |
 | **Programs grid**    | 4 cards: Karo-Ojire Investments, Scholarship 2024–25, Events & Awards, Youth Development. Each links to its page.                                                                                                      |
 | **About teaser**     | 2-col layout: mission text (from §1.1 content inventory) + founding history blurb. CTA "Our Story".                                                                                                                    |
 | **Leadership strip** | Horizontal scroll of top 6 leaders from content inventory §2.1 with name + title.                                                                                                                                      |
@@ -127,14 +127,14 @@ app/(public)/layout.tsx
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Page hero**                | Title "About YIF". Brief tagline from mission.                                                                     |
 | **Mission & Vision**         | Full text from content inventory §1.1                                                                              |
-| **Founding story timeline**  | Founded 2005/06, UN/ECOSOC 2019 milestone, key events                                                              |
+| **Founding story timeline**  | Founded 2005/06, UN/ECOSOC 2018 milestone, key events                                                              |
 | **Organizational values**    | Unity · Empowerment · Transparency · Cultural Pride                                                                |
 | **National leadership grid** | Full table from content inventory §2.1. Cards with name, role.                                                     |
 | **Advisory & patrons**       | Content inventory §2.2                                                                                             |
 | **UK Executive team**        | Content inventory §2.3                                                                                             |
 | **Diaspora map**             | Content inventory §2.4 — world map (static SVG or simple CSS grid of countries) with representative names/contacts |
 | **Affiliated orgs**          | Content inventory §4.1 — list of 21 affiliate orgs                                                                 |
-| **UN/ECOSOC certification**  | Prominent badge + "Granted 2019"                                                                                   |
+| **UN/ECOSOC certification**  | Prominent badge + "Granted 2018"                                                                                   |
 | **Governance CTA**           | Link to downloadable documents (placeholder PDF link for now)                                                      |
 
 **Acceptance:** All real names/titles from content inventory used verbatim. No invented leadership data.
