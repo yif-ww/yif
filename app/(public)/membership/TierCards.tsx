@@ -114,7 +114,7 @@ export function TierCards({ tiers }: { tiers: Tier[] }) {
 
       {selectedCurrency !== "NGN" && (
         <p className="mt-4 text-center text-xs text-[var(--muted)]">
-          International payments processed securely via Stripe. NGN payments via Paystack.
+          International card payments are processed securely by Stripe. Members in Nigeria pay in naira.
         </p>
       )}
     </div>

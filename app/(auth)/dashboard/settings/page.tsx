@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { SettingsForm } from "./_SettingsForm";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 export const metadata: Metadata = {
   title: "Settings | YIF Member Portal",
 };
 
 export default async function SettingsPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
+  const { session } = await requireMemberAccess();
 
   const user = await prisma.user.findUniqueOrThrow({
     where: { id: session.user.id },

@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { admin, bearer } from "better-auth/plugins";
+import { nextCookies } from "better-auth/next-js";
 import { prisma } from "./prisma";
 import { sendPasswordReset } from "./send-email";
 
@@ -53,7 +54,9 @@ export const auth = betterAuth({
   // `bearer` lets the mobile app sign in with the same account and then send
   // the session as an `Authorization: Bearer` header. Sign-in responses carry
   // the token in a `set-auth-token` header. Web sessions still use cookies.
-  plugins: [admin(), bearer()],
+  // `nextCookies` must stay last: it lets a server action that signs someone up
+  // set the session cookie, so a new registrant lands on /subscribe signed in.
+  plugins: [admin(), bearer(), nextCookies()],
   // Throttle guessing of passwords. Stored in the database so the limit holds
   // across every server instance. Better Auth identifies callers by the
   // x-forwarded-for header, which the hosting platform sets.

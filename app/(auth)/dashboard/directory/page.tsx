@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 export const metadata: Metadata = {
   title: "Member Directory | YIF Member Portal",
@@ -18,8 +16,7 @@ function getInitials(name: string) {
 }
 
 export default async function DirectoryPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
+  await requireMemberAccess();
 
   const members = await prisma.user.findMany({
     where: { member: { status: "ACTIVE" } },

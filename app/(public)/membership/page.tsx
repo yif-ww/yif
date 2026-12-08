@@ -19,23 +19,23 @@ export const metadata: Metadata = pageMetadata({
 const STEPS = [
   {
     num: "01",
+    title: "Create Your Account",
+    desc: "It is free and takes a minute: your name, contact details and where you live.",
+  },
+  {
+    num: "02",
     title: "Choose a Tier",
     desc: "Select the membership level that fits your goals and commitment.",
   },
   {
-    num: "02",
-    title: "Complete Application",
-    desc: "Fill out the membership form with your personal and contact details.",
-  },
-  {
     num: "03",
     title: "Make Payment",
-    desc: "Pay securely via Paystack (NGN) or Stripe (USD, GBP, EUR).",
+    desc: "Pay in naira from Nigeria, or by card in USD, GBP or EUR from elsewhere.",
   },
   {
     num: "04",
     title: "Get Activated",
-    desc: "Receive your membership number and access your member portal within 24 hours.",
+    desc: "Once your payment is confirmed, you get your membership number and the member portal opens.",
   },
 ];
 
@@ -126,7 +126,7 @@ export default async function MembershipPage() {
           ? `Membership of YIF is renewed every year and has ${tiers.length} ${tiers.length === 1 ? "tier" : "tiers"}${range ? `, from ${formatCurrency(range.low, "NGN")} to ${formatCurrency(range.high, "NGN")} a year in naira` : ""}.`
           : "Membership of YIF is renewed every year."}{" "}
         You can pay in naira, US dollars, pounds or euros, and you receive a
-        membership number and member-portal access after you apply.
+        membership number and member-portal access once your payment is confirmed.
       </AnswerSummary>
 
       {/* Tiers */}

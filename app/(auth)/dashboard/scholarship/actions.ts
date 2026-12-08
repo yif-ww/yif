@@ -1,9 +1,8 @@
 "use server";
 
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 const scholarshipSchema = z.object({
   firstName: z.string().min(1).max(100),
@@ -28,8 +27,7 @@ const scholarshipSchema = z.object({
 export async function submitScholarship(
   data: z.infer<typeof scholarshipSchema>,
 ): Promise<{ success: boolean; error?: string }> {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) return { success: false, error: "Not authenticated" };
+  const { session } = await requireMemberAccess();
 
   const parsed = scholarshipSchema.safeParse(data);
   if (!parsed.success) {

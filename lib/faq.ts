@@ -45,8 +45,8 @@ function membershipEntry(tiers: TierWithPrices[]): FaqItem {
     ? `, from ${formatCurrency(range.low, "NGN")} to ${formatCurrency(range.high, "NGN")} a year in naira`
     : "";
   const answer = count
-    ? `Membership of YIF is renewed each year and comes in ${count} ${tierWord}${priced}, with prices also set in US dollars, pounds and euros. Choose a tier, complete the online application and pay by card. You then receive a membership number and access to the member portal.`
-    : "Membership of YIF is renewed each year, with prices set in naira, US dollars, pounds and euros. Choose a tier, complete the online application and pay by card. You then receive a membership number and access to the member portal. Current tiers and prices are on the Membership page.";
+    ? `Membership of YIF is renewed each year and comes in ${count} ${tierWord}${priced}, with prices also set in US dollars, pounds and euros. Create a free account, choose a tier and pay for one year. Once your payment is confirmed, you receive a membership number and access to the member portal.`
+    : "Membership of YIF is renewed each year, with prices set in naira, US dollars, pounds and euros. Create a free account, choose a tier and pay for one year. Once your payment is confirmed, you receive a membership number and access to the member portal. Current tiers and prices are on the Membership page.";
 
   const detail = tiers.map((t) => {
     const prices = (["NGN", "USD", "GBP", "EUR"] as const)
