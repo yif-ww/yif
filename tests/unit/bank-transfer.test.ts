@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  bankAccounts,
   bankTransferReady,
   newTransferReference,
   paymentMethodsFor,
@@ -66,7 +67,14 @@ describe("bank transfer rules", () => {
   });
 
   it("checks what an admin types on the settings page", () => {
-    const form = { ...ready, accountNumber: "0000 000 000", whatsappNumber: "+234 800 000 0000" };
+    const form = {
+      ...ready,
+      accountNumber: "0000 000 000",
+      whatsappNumber: "+234 800 000 0000",
+      secondBankName: "",
+      secondAccountName: "",
+      secondAccountNumber: "",
+    };
     const parsed = paymentSettingsSchema.parse(form);
     assert.equal(parsed.accountNumber, "0000000000");
     assert.equal(parsed.whatsappNumber, "+2348000000000");
@@ -78,6 +86,35 @@ describe("bank transfer rules", () => {
       paymentSettingsSchema.safeParse({ ...form, whatsappNumber: "08000000000" }).success,
       false,
     );
+  });
+
+  it("lists one or two accounts to pay into", () => {
+    assert.equal(bankAccounts(ready).length, 1);
+    const both = {
+      ...ready,
+      secondBankName: "Other Bank",
+      secondAccountName: "Other Name",
+      secondAccountNumber: "1111111111",
+    };
+    assert.deepEqual(
+      bankAccounts(both).map((a) => a.accountNumber),
+      ["0000000000", "1111111111"],
+    );
+    assert.equal(bankAccounts({ ...both, secondAccountNumber: null }).length, 1, "half-filled is ignored");
+  });
+
+  it("needs all three second-account details or none", () => {
+    const form = { ...ready, secondBankName: "", secondAccountName: "", secondAccountNumber: "" };
+    assert.equal(paymentSettingsSchema.safeParse(form).success, true);
+    const full = {
+      ...form,
+      secondBankName: "Other Bank",
+      secondAccountName: "Other Name",
+      secondAccountNumber: "1111 111 111",
+    };
+    assert.equal(paymentSettingsSchema.parse(full).secondAccountNumber, "1111111111");
+    assert.equal(paymentSettingsSchema.safeParse({ ...full, secondAccountName: "" }).success, false);
+    assert.equal(paymentSettingsSchema.safeParse({ ...full, secondAccountNumber: "12" }).success, false);
   });
 
   it("lets only admins and payments approvers review transfers", () => {

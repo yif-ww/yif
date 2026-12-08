@@ -524,6 +524,10 @@ model PaymentSettings {
   bankName                  String?
   accountName               String?
   accountNumber             String?
+  // Optional second account; members may pay into either.
+  secondBankName            String?
+  secondAccountName         String?
+  secondAccountNumber       String?
   whatsappNumber            String?
   // Off until Paystack finishes onboarding the NGO.
   paystackMembershipEnabled Boolean  @default(false)

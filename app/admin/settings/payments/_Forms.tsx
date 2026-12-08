@@ -61,6 +61,9 @@ export function SettingsForm({
     bankName: string;
     accountName: string;
     accountNumber: string;
+    secondBankName: string;
+    secondAccountName: string;
+    secondAccountNumber: string;
     whatsappNumber: string;
     bankTransferEnabled: boolean;
     paystackMembershipEnabled: boolean;
@@ -87,6 +90,28 @@ export function SettingsForm({
           className={INPUT}
         />
       </label>
+      <fieldset className="flex flex-col gap-4 rounded-xl border border-white/10 p-4">
+        <legend className="px-2 text-sm font-semibold text-white/80">
+          Second account (optional)
+        </legend>
+        <label className={LABEL}>
+          Bank name
+          <input name="secondBankName" defaultValue={settings.secondBankName} className={INPUT} />
+        </label>
+        <label className={LABEL}>
+          Account name
+          <input name="secondAccountName" defaultValue={settings.secondAccountName} className={INPUT} />
+        </label>
+        <label className={LABEL}>
+          Account number
+          <input
+            name="secondAccountNumber"
+            inputMode="numeric"
+            defaultValue={settings.secondAccountNumber}
+            className={INPUT}
+          />
+        </label>
+      </fieldset>
       <label className={LABEL}>
         WhatsApp number for receipts
         <input

@@ -8,7 +8,12 @@ import { SignOutButton } from "@/components/auth/SignOutButton";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { getOwnTransfer } from "@/lib/bank-transfer";
-import { bankTransferReady, receiptMessage, whatsappLink } from "@/lib/bank-transfer-rules";
+import {
+  bankAccounts,
+  bankTransferReady,
+  receiptMessage,
+  whatsappLink,
+} from "@/lib/bank-transfer-rules";
 import { formatCurrency } from "@/lib/currency";
 import { ORG } from "@/lib/org-facts";
 import { getPaymentSettings } from "@/lib/payment-settings";
@@ -206,10 +211,7 @@ export default async function TransferPage({
     );
   }
 
-  const account = [
-    ["Bank", settings.bankName],
-    ["Account name", settings.accountName],
-  ];
+  const accounts = bankAccounts(settings);
 
   return (
     <Shell>
@@ -219,7 +221,7 @@ export default async function TransferPage({
         </p>
         <h1 className={H1}>Pay by bank transfer</h1>
         <p className="max-w-2xl text-[17px] leading-relaxed">
-          Transfer the exact amount below, then send us your receipt on WhatsApp. Your membership is
+          Transfer the exact amount below{accounts.length > 1 ? ", into either account" : ""}, then send us your receipt on WhatsApp. Your membership is
           switched on as soon as we confirm the payment.
         </p>
       </div>
@@ -227,27 +229,45 @@ export default async function TransferPage({
       <div className="flex flex-col items-start gap-7 lg:flex-row">
         <section className="w-full min-w-0 flex-1 rounded-2xl border-[1.5px] border-[#e2d7c2] bg-white px-5 pt-2 pb-6 sm:px-7">
           <dl>
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--yif-cream-dark)] py-4">
+            <div className="flex items-center justify-between gap-4 py-4">
               <dt className="text-[#5c5c5c]">Amount</dt>
               <dd className="text-2xl font-bold">{amount}</dd>
             </div>
-            {account.map(([label, value]) => (
-              <div
-                key={label}
-                className="flex items-center justify-between gap-4 border-b border-[var(--yif-cream-dark)] py-4"
-              >
-                <dt className="text-[#5c5c5c]">{label}</dt>
-                <dd className="text-right font-bold break-words">{value}</dd>
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--yif-cream-dark)] py-4">
-              <div>
-                <dt className="text-[#5c5c5c]">Account number</dt>
-                <dd className="text-2xl font-bold tracking-wider">{settings.accountNumber}</dd>
-              </div>
-              <CopyButton value={settings.accountNumber!} label="account number" />
-            </div>
           </dl>
+          {accounts.map((account, i) => (
+            <dl
+              key={account.accountNumber}
+              aria-label={accounts.length > 1 ? `Account ${i + 1}` : "Account"}
+              className="mt-2 rounded-xl border border-[var(--yif-cream-dark)] px-4"
+            >
+              {accounts.length > 1 && (
+                <p className="pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#a4722a]">
+                  Option {i + 1}
+                </p>
+              )}
+              {(
+                [
+                  ["Bank", account.bankName],
+                  ["Account name", account.accountName],
+                ] as const
+              ).map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex items-center justify-between gap-4 border-b border-[var(--yif-cream-dark)] py-3"
+                >
+                  <dt className="text-[#5c5c5c]">{label}</dt>
+                  <dd className="text-right font-bold break-words">{value}</dd>
+                </div>
+              ))}
+              <div className="flex items-center justify-between gap-4 py-3">
+                <div>
+                  <dt className="text-[#5c5c5c]">Account number</dt>
+                  <dd className="text-2xl font-bold tracking-wider">{account.accountNumber}</dd>
+                </div>
+                <CopyButton value={account.accountNumber} label="account number" />
+              </div>
+            </dl>
+          ))}
           <div className="mt-4 flex items-center justify-between gap-4 rounded-xl bg-[var(--yif-gold-pale)] p-4">
             <div className="flex flex-col gap-1">
               <span className="text-sm font-semibold text-[#5c4416]">Your payment reference</span>

@@ -14,9 +14,30 @@ export type PaymentSetup = {
   bankName: string | null;
   accountName: string | null;
   accountNumber: string | null;
+  secondBankName?: string | null;
+  secondAccountName?: string | null;
+  secondAccountNumber?: string | null;
   whatsappNumber: string | null;
   paystackMembershipEnabled: boolean;
 };
+
+export type BankAccount = { bankName: string; accountName: string; accountNumber: string };
+
+/** The accounts a member can pay into: the first, then the second if it is filled in. */
+export function bankAccounts(s: PaymentSetup): BankAccount[] {
+  const accounts: BankAccount[] = [];
+  if (s.bankName && s.accountName && s.accountNumber) {
+    accounts.push({ bankName: s.bankName, accountName: s.accountName, accountNumber: s.accountNumber });
+  }
+  if (s.secondBankName && s.secondAccountName && s.secondAccountNumber) {
+    accounts.push({
+      bankName: s.secondBankName,
+      accountName: s.secondAccountName,
+      accountNumber: s.secondAccountNumber,
+    });
+  }
+  return accounts;
+}
 
 /** Bank transfer is offered only when every detail the member needs is filled in. */
 export function bankTransferReady(s: PaymentSetup): boolean {
@@ -84,10 +105,17 @@ export const paymentSettingsSchema = z.object({
   bankName: text,
   accountName: text,
   accountNumber: optional(/^\d{10}$/, "The account number must be 10 digits."),
+  secondBankName: text,
+  secondAccountName: text,
+  secondAccountNumber: optional(/^\d{10}$/, "The second account number must be 10 digits."),
   whatsappNumber: optional(
     /^\+[1-9]\d{7,14}$/,
     "Write the WhatsApp number with the country code, starting with +.",
   ),
   bankTransferEnabled: z.boolean(),
   paystackMembershipEnabled: z.boolean(),
-});
+})
+  .refine(
+    (v) => [v.secondBankName, v.secondAccountName, v.secondAccountNumber].filter(Boolean).length % 3 === 0,
+    { message: "Fill in all three details of the second account, or leave all three empty." },
+  );

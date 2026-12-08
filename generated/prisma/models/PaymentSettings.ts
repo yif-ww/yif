@@ -30,6 +30,9 @@ export type PaymentSettingsMinAggregateOutputType = {
   bankName: string | null
   accountName: string | null
   accountNumber: string | null
+  secondBankName: string | null
+  secondAccountName: string | null
+  secondAccountNumber: string | null
   whatsappNumber: string | null
   paystackMembershipEnabled: boolean | null
   updatedAt: Date | null
@@ -42,6 +45,9 @@ export type PaymentSettingsMaxAggregateOutputType = {
   bankName: string | null
   accountName: string | null
   accountNumber: string | null
+  secondBankName: string | null
+  secondAccountName: string | null
+  secondAccountNumber: string | null
   whatsappNumber: string | null
   paystackMembershipEnabled: boolean | null
   updatedAt: Date | null
@@ -54,6 +60,9 @@ export type PaymentSettingsCountAggregateOutputType = {
   bankName: number
   accountName: number
   accountNumber: number
+  secondBankName: number
+  secondAccountName: number
+  secondAccountNumber: number
   whatsappNumber: number
   paystackMembershipEnabled: number
   updatedAt: number
@@ -68,6 +77,9 @@ export type PaymentSettingsMinAggregateInputType = {
   bankName?: true
   accountName?: true
   accountNumber?: true
+  secondBankName?: true
+  secondAccountName?: true
+  secondAccountNumber?: true
   whatsappNumber?: true
   paystackMembershipEnabled?: true
   updatedAt?: true
@@ -80,6 +92,9 @@ export type PaymentSettingsMaxAggregateInputType = {
   bankName?: true
   accountName?: true
   accountNumber?: true
+  secondBankName?: true
+  secondAccountName?: true
+  secondAccountNumber?: true
   whatsappNumber?: true
   paystackMembershipEnabled?: true
   updatedAt?: true
@@ -92,6 +107,9 @@ export type PaymentSettingsCountAggregateInputType = {
   bankName?: true
   accountName?: true
   accountNumber?: true
+  secondBankName?: true
+  secondAccountName?: true
+  secondAccountNumber?: true
   whatsappNumber?: true
   paystackMembershipEnabled?: true
   updatedAt?: true
@@ -177,6 +195,9 @@ export type PaymentSettingsGroupByOutputType = {
   bankName: string | null
   accountName: string | null
   accountNumber: string | null
+  secondBankName: string | null
+  secondAccountName: string | null
+  secondAccountNumber: string | null
   whatsappNumber: string | null
   paystackMembershipEnabled: boolean
   updatedAt: Date
@@ -210,6 +231,9 @@ export type PaymentSettingsWhereInput = {
   bankName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   accountName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   accountNumber?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
+  secondBankName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
+  secondAccountName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
+  secondAccountNumber?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   whatsappNumber?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   paystackMembershipEnabled?: Prisma.BoolFilter<"PaymentSettings"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"PaymentSettings"> | Date | string
@@ -222,6 +246,9 @@ export type PaymentSettingsOrderByWithRelationInput = {
   bankName?: Prisma.SortOrderInput | Prisma.SortOrder
   accountName?: Prisma.SortOrderInput | Prisma.SortOrder
   accountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondBankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondAccountName?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondAccountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   paystackMembershipEnabled?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -237,6 +264,9 @@ export type PaymentSettingsWhereUniqueInput = Prisma.AtLeast<{
   bankName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   accountName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   accountNumber?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
+  secondBankName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
+  secondAccountName?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
+  secondAccountNumber?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   whatsappNumber?: Prisma.StringNullableFilter<"PaymentSettings"> | string | null
   paystackMembershipEnabled?: Prisma.BoolFilter<"PaymentSettings"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"PaymentSettings"> | Date | string
@@ -249,6 +279,9 @@ export type PaymentSettingsOrderByWithAggregationInput = {
   bankName?: Prisma.SortOrderInput | Prisma.SortOrder
   accountName?: Prisma.SortOrderInput | Prisma.SortOrder
   accountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondBankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondAccountName?: Prisma.SortOrderInput | Prisma.SortOrder
+  secondAccountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   paystackMembershipEnabled?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -267,6 +300,9 @@ export type PaymentSettingsScalarWhereWithAggregatesInput = {
   bankName?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
   accountName?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
   accountNumber?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
+  secondBankName?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
+  secondAccountName?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
+  secondAccountNumber?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
   whatsappNumber?: Prisma.StringNullableWithAggregatesFilter<"PaymentSettings"> | string | null
   paystackMembershipEnabled?: Prisma.BoolWithAggregatesFilter<"PaymentSettings"> | boolean
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PaymentSettings"> | Date | string
@@ -279,6 +315,9 @@ export type PaymentSettingsCreateInput = {
   bankName?: string | null
   accountName?: string | null
   accountNumber?: string | null
+  secondBankName?: string | null
+  secondAccountName?: string | null
+  secondAccountNumber?: string | null
   whatsappNumber?: string | null
   paystackMembershipEnabled?: boolean
   updatedAt?: Date | string
@@ -291,6 +330,9 @@ export type PaymentSettingsUncheckedCreateInput = {
   bankName?: string | null
   accountName?: string | null
   accountNumber?: string | null
+  secondBankName?: string | null
+  secondAccountName?: string | null
+  secondAccountNumber?: string | null
   whatsappNumber?: string | null
   paystackMembershipEnabled?: boolean
   updatedAt?: Date | string
@@ -303,6 +345,9 @@ export type PaymentSettingsUpdateInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondBankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackMembershipEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -315,6 +360,9 @@ export type PaymentSettingsUncheckedUpdateInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondBankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackMembershipEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -327,6 +375,9 @@ export type PaymentSettingsCreateManyInput = {
   bankName?: string | null
   accountName?: string | null
   accountNumber?: string | null
+  secondBankName?: string | null
+  secondAccountName?: string | null
+  secondAccountNumber?: string | null
   whatsappNumber?: string | null
   paystackMembershipEnabled?: boolean
   updatedAt?: Date | string
@@ -339,6 +390,9 @@ export type PaymentSettingsUpdateManyMutationInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondBankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackMembershipEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -351,6 +405,9 @@ export type PaymentSettingsUncheckedUpdateManyInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondBankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackMembershipEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,6 +420,9 @@ export type PaymentSettingsCountOrderByAggregateInput = {
   bankName?: Prisma.SortOrder
   accountName?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
+  secondBankName?: Prisma.SortOrder
+  secondAccountName?: Prisma.SortOrder
+  secondAccountNumber?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrder
   paystackMembershipEnabled?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -375,6 +435,9 @@ export type PaymentSettingsMaxOrderByAggregateInput = {
   bankName?: Prisma.SortOrder
   accountName?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
+  secondBankName?: Prisma.SortOrder
+  secondAccountName?: Prisma.SortOrder
+  secondAccountNumber?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrder
   paystackMembershipEnabled?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -387,6 +450,9 @@ export type PaymentSettingsMinOrderByAggregateInput = {
   bankName?: Prisma.SortOrder
   accountName?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
+  secondBankName?: Prisma.SortOrder
+  secondAccountName?: Prisma.SortOrder
+  secondAccountNumber?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrder
   paystackMembershipEnabled?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -401,6 +467,9 @@ export type PaymentSettingsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   bankName?: boolean
   accountName?: boolean
   accountNumber?: boolean
+  secondBankName?: boolean
+  secondAccountName?: boolean
+  secondAccountNumber?: boolean
   whatsappNumber?: boolean
   paystackMembershipEnabled?: boolean
   updatedAt?: boolean
@@ -413,6 +482,9 @@ export type PaymentSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   bankName?: boolean
   accountName?: boolean
   accountNumber?: boolean
+  secondBankName?: boolean
+  secondAccountName?: boolean
+  secondAccountNumber?: boolean
   whatsappNumber?: boolean
   paystackMembershipEnabled?: boolean
   updatedAt?: boolean
@@ -425,6 +497,9 @@ export type PaymentSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   bankName?: boolean
   accountName?: boolean
   accountNumber?: boolean
+  secondBankName?: boolean
+  secondAccountName?: boolean
+  secondAccountNumber?: boolean
   whatsappNumber?: boolean
   paystackMembershipEnabled?: boolean
   updatedAt?: boolean
@@ -437,13 +512,16 @@ export type PaymentSettingsSelectScalar = {
   bankName?: boolean
   accountName?: boolean
   accountNumber?: boolean
+  secondBankName?: boolean
+  secondAccountName?: boolean
+  secondAccountNumber?: boolean
   whatsappNumber?: boolean
   paystackMembershipEnabled?: boolean
   updatedAt?: boolean
   updatedById?: boolean
 }
 
-export type PaymentSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankTransferEnabled" | "bankName" | "accountName" | "accountNumber" | "whatsappNumber" | "paystackMembershipEnabled" | "updatedAt" | "updatedById", ExtArgs["result"]["paymentSettings"]>
+export type PaymentSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankTransferEnabled" | "bankName" | "accountName" | "accountNumber" | "secondBankName" | "secondAccountName" | "secondAccountNumber" | "whatsappNumber" | "paystackMembershipEnabled" | "updatedAt" | "updatedById", ExtArgs["result"]["paymentSettings"]>
 
 export type $PaymentSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PaymentSettings"
@@ -454,6 +532,9 @@ export type $PaymentSettingsPayload<ExtArgs extends runtime.Types.Extensions.Int
     bankName: string | null
     accountName: string | null
     accountNumber: string | null
+    secondBankName: string | null
+    secondAccountName: string | null
+    secondAccountNumber: string | null
     whatsappNumber: string | null
     paystackMembershipEnabled: boolean
     updatedAt: Date
@@ -886,6 +967,9 @@ export interface PaymentSettingsFieldRefs {
   readonly bankName: Prisma.FieldRef<"PaymentSettings", 'String'>
   readonly accountName: Prisma.FieldRef<"PaymentSettings", 'String'>
   readonly accountNumber: Prisma.FieldRef<"PaymentSettings", 'String'>
+  readonly secondBankName: Prisma.FieldRef<"PaymentSettings", 'String'>
+  readonly secondAccountName: Prisma.FieldRef<"PaymentSettings", 'String'>
+  readonly secondAccountNumber: Prisma.FieldRef<"PaymentSettings", 'String'>
   readonly whatsappNumber: Prisma.FieldRef<"PaymentSettings", 'String'>
   readonly paystackMembershipEnabled: Prisma.FieldRef<"PaymentSettings", 'Boolean'>
   readonly updatedAt: Prisma.FieldRef<"PaymentSettings", 'DateTime'>
