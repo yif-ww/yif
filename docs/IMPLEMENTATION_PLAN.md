@@ -150,7 +150,7 @@ app/(public)/layout.tsx
 
 | Program               | Key content (from content inventory §3)                                                                                                         |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Karo-Ojire**        | Description, philosophy quote, membership tiers (Gold N10k, Silver N5k, Platinum N20k, Diamond N15k), sources of finance. CTA "Join Karo-Ojire" |
+| **Karo-Ojire**        | Description, philosophy quote, membership tiers (Silver N10k, Gold N20k, Diamond N50k), sources of finance. CTA "Join Karo-Ojire" |
 | **Scholarship**       | 2024–25 batch info, eligibility (Yoruba heritage, academic merit, N5,000 reg fee), amounts. CTA "Apply for Scholarship" → `/scholarship`        |
 | **Events & Awards**   | Annual ceremony, Order of Odua recognition, upcoming events teaser. CTA "View Events" → `/events`                                               |
 | **Youth Development** | Coordinator: Ogundare Adenike. Director IT & Youth: Mr. Oluwatosin Famori. Program goals. CTA "Join Youth Program"                              |

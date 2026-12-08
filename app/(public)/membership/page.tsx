@@ -39,22 +39,6 @@ const STEPS = [
   },
 ];
 
-const BENEFIT_ROWS = [
-  { label: "Newsletter & community forum" },
-  { label: "Cultural event invitations" },
-  { label: "Member directory listing" },
-  { label: "Event ticket discount (10%)" },
-  { label: "Voting rights at general meetings" },
-  { label: "Mentorship Programme access" },
-  { label: "Event ticket discount (20%)" },
-  { label: "Scholarship nomination rights" },
-  { label: "Priority event registration" },
-  { label: "Quarterly board briefings" },
-  { label: "Complimentary annual gala seat" },
-  { label: "Annual report listing" },
-  { label: "Programme committee invite" },
-];
-
 export default async function MembershipPage() {
   const tiers = await getActiveTiers();
   const range = nairaRange(tiers);
@@ -148,75 +132,8 @@ export default async function MembershipPage() {
         </div>
       </section>
 
-      {/* Benefits comparison */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[var(--yif-cream-dark)]">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--yif-gold)] mb-2">
-              Compare Plans
-            </p>
-            <h2 className="font-display text-4xl font-semibold text-[var(--yif-navy)]">
-              Benefits at a Glance
-            </h2>
-          </div>
-          <div className="overflow-x-auto rounded-2xl shadow-sm">
-            <table className="w-full text-sm bg-white">
-              <thead>
-                <tr className="border-b border-[var(--yif-cream-dark)]">
-                  <th className="text-left px-5 py-4 text-[var(--yif-navy)] font-semibold">
-                    Benefit
-                  </th>
-                  {tiers.map((t) => (
-                    <th
-                      key={t.slug}
-                      className="px-3 py-4 text-center font-display font-semibold"
-                      style={{ color: t.color ?? undefined }}
-                    >
-                      {t.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--yif-cream-dark)]">
-                {BENEFIT_ROWS.map((row, rowIdx) => (
-                  <tr
-                    key={row.label}
-                    className="hover:bg-[var(--yif-cream)]/50 transition-colors"
-                  >
-                    <td className="px-5 py-3 text-[var(--yif-charcoal)]">
-                      {row.label}
-                    </td>
-                    {tiers.map((t, tierIdx) => {
-                      // Tiers are sorted by sortOrder; higher-tier tiers include more benefits
-                      // First 3 rows → all tiers; rows 3-5 → tier ≥ 1; rows 6-9 → tier ≥ 2; rows 10+ → tier ≥ 3
-                      const threshold =
-                        rowIdx < 3 ? 0 : rowIdx < 6 ? 1 : rowIdx < 10 ? 2 : 3;
-                      const included = tierIdx >= threshold;
-                      return (
-                        <td key={t.slug} className="px-3 py-3 text-center">
-                          {included ? (
-                            <span
-                              style={{ color: t.color ?? undefined }}
-                              className="font-bold text-base"
-                            >
-                              ✓
-                            </span>
-                          ) : (
-                            <span className="text-[var(--muted)]/30 text-base">–</span>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       {/* How to join */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[var(--yif-cream)]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[var(--yif-cream-dark)]">
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--yif-gold)] mb-2">

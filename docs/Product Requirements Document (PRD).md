@@ -114,7 +114,7 @@ The existing yifworldwide.org website suffers from the following critical issues
 
 **A. Economic Empowerment Project (Karo-Ojire Investments Limited)**
 - Program overview and objectives
-- Membership tiers (Gold, Silver, Platinum, Diamond) with benefits breakdown
+- Membership tiers (Silver, Gold, Diamond)
 - Application process and eligibility criteria
 - Success stories and case studies
 - Investment returns and financial performance

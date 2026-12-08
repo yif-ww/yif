@@ -60,8 +60,10 @@ export default function TermsPage() {
               Membership in YIF is open to Yoruba indigenes and friends of the
               Yoruba people worldwide. Registration fees are ₦5,000.00 (or
               $14.00 / £11.00) with an annual stipend of ₦2,500.00, $10.00, or
-              £10.00 per head. Membership tiers include Gold (₦10,000), Silver
-              (₦5,000), Platinum (₦20,000), and Diamond (₦15,000).
+              £10.00 per head. Yearly membership
+              plans are Silver (₦10,000), Gold (₦20,000) and Diamond (₦50,000).
+              Outside Nigeria they cost 10, 20 and 50 in US dollars, pounds or
+              euros.
             </p>
           </section>
 

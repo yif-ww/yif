@@ -1,26 +1,20 @@
 const TIERS = [
   {
     name: "Silver",
-    amount: "N5,000",
+    amount: "N10,000",
     icon: "◈",
     accent: "border-white/20 text-white/80",
   },
   {
     name: "Gold",
-    amount: "N10,000",
+    amount: "N20,000",
     icon: "◉",
     accent: "border-[var(--yif-gold)]/60 text-[var(--yif-gold)]",
   },
   {
     name: "Diamond",
-    amount: "N15,000",
+    amount: "N50,000",
     icon: "✦",
-    accent: "border-[var(--yif-gold)] text-[var(--yif-gold)]",
-  },
-  {
-    name: "Platinum",
-    amount: "N20,000",
-    icon: "❋",
     accent: "border-[var(--yif-gold)] text-[var(--yif-gold)]",
   },
 ] as const;
@@ -109,7 +103,7 @@ export function KaroOjireSection() {
               <p className="text-white/40 text-xs uppercase tracking-[0.2em] mb-5">
                 Membership Tiers
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {TIERS.map((tier, i) => (
                   <div
                     key={tier.name}
