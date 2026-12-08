@@ -70,6 +70,10 @@ export type TransactionMinAggregateOutputType = {
   ticketId: string | null
   donationId: string | null
   notes: string | null
+  receiptSentAt: Date | null
+  reviewedAt: Date | null
+  reviewedById: string | null
+  reviewNote: string | null
   paidAt: Date | null
   fulfilledAt: Date | null
   createdAt: Date | null
@@ -104,6 +108,10 @@ export type TransactionMaxAggregateOutputType = {
   ticketId: string | null
   donationId: string | null
   notes: string | null
+  receiptSentAt: Date | null
+  reviewedAt: Date | null
+  reviewedById: string | null
+  reviewNote: string | null
   paidAt: Date | null
   fulfilledAt: Date | null
   createdAt: Date | null
@@ -140,6 +148,10 @@ export type TransactionCountAggregateOutputType = {
   metadata: number
   rawResponse: number
   notes: number
+  receiptSentAt: number
+  reviewedAt: number
+  reviewedById: number
+  reviewNote: number
   paidAt: number
   fulfilledAt: number
   createdAt: number
@@ -192,6 +204,10 @@ export type TransactionMinAggregateInputType = {
   ticketId?: true
   donationId?: true
   notes?: true
+  receiptSentAt?: true
+  reviewedAt?: true
+  reviewedById?: true
+  reviewNote?: true
   paidAt?: true
   fulfilledAt?: true
   createdAt?: true
@@ -226,6 +242,10 @@ export type TransactionMaxAggregateInputType = {
   ticketId?: true
   donationId?: true
   notes?: true
+  receiptSentAt?: true
+  reviewedAt?: true
+  reviewedById?: true
+  reviewNote?: true
   paidAt?: true
   fulfilledAt?: true
   createdAt?: true
@@ -262,6 +282,10 @@ export type TransactionCountAggregateInputType = {
   metadata?: true
   rawResponse?: true
   notes?: true
+  receiptSentAt?: true
+  reviewedAt?: true
+  reviewedById?: true
+  reviewNote?: true
   paidAt?: true
   fulfilledAt?: true
   createdAt?: true
@@ -385,6 +409,10 @@ export type TransactionGroupByOutputType = {
   metadata: runtime.JsonValue | null
   rawResponse: runtime.JsonValue | null
   notes: string | null
+  receiptSentAt: Date | null
+  reviewedAt: Date | null
+  reviewedById: string | null
+  reviewNote: string | null
   paidAt: Date | null
   fulfilledAt: Date | null
   createdAt: Date
@@ -444,6 +472,10 @@ export type TransactionWhereInput = {
   metadata?: Prisma.JsonNullableFilter<"Transaction">
   rawResponse?: Prisma.JsonNullableFilter<"Transaction">
   notes?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  receiptSentAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  reviewNote?: Prisma.StringNullableFilter<"Transaction"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   fulfilledAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -481,6 +513,10 @@ export type TransactionOrderByWithRelationInput = {
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   rawResponse?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   fulfilledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -521,6 +557,10 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   metadata?: Prisma.JsonNullableFilter<"Transaction">
   rawResponse?: Prisma.JsonNullableFilter<"Transaction">
   notes?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  receiptSentAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  reviewNote?: Prisma.StringNullableFilter<"Transaction"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   fulfilledAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -558,6 +598,10 @@ export type TransactionOrderByWithAggregationInput = {
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   rawResponse?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   fulfilledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -602,6 +646,10 @@ export type TransactionScalarWhereWithAggregatesInput = {
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"Transaction">
   rawResponse?: Prisma.JsonNullableWithAggregatesFilter<"Transaction">
   notes?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  receiptSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
+  reviewedById?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  reviewNote?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
   fulfilledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Transaction"> | Date | string
@@ -637,6 +685,10 @@ export type TransactionCreateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: string | null
+  receiptSentAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewNote?: string | null
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   createdAt?: Date | string
@@ -674,6 +726,10 @@ export type TransactionUncheckedCreateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: string | null
+  receiptSentAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewNote?: string | null
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   createdAt?: Date | string
@@ -709,6 +765,10 @@ export type TransactionUpdateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -746,6 +806,10 @@ export type TransactionUncheckedUpdateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -782,6 +846,10 @@ export type TransactionCreateManyInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: string | null
+  receiptSentAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewNote?: string | null
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   createdAt?: Date | string
@@ -817,6 +885,10 @@ export type TransactionUpdateManyMutationInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -853,6 +925,10 @@ export type TransactionUncheckedUpdateManyInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -899,6 +975,10 @@ export type TransactionCountOrderByAggregateInput = {
   metadata?: Prisma.SortOrder
   rawResponse?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  receiptSentAt?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   fulfilledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -941,6 +1021,10 @@ export type TransactionMaxOrderByAggregateInput = {
   ticketId?: Prisma.SortOrder
   donationId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  receiptSentAt?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   fulfilledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -975,6 +1059,10 @@ export type TransactionMinOrderByAggregateInput = {
   ticketId?: Prisma.SortOrder
   donationId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  receiptSentAt?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   fulfilledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1068,6 +1156,10 @@ export type TransactionCreateWithoutUserInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: string | null
+  receiptSentAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewNote?: string | null
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   createdAt?: Date | string
@@ -1103,6 +1195,10 @@ export type TransactionUncheckedCreateWithoutUserInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: string | null
+  receiptSentAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewNote?: string | null
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   createdAt?: Date | string
@@ -1168,6 +1264,10 @@ export type TransactionScalarWhereInput = {
   metadata?: Prisma.JsonNullableFilter<"Transaction">
   rawResponse?: Prisma.JsonNullableFilter<"Transaction">
   notes?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  receiptSentAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  reviewNote?: Prisma.StringNullableFilter<"Transaction"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   fulfilledAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -1203,6 +1303,10 @@ export type TransactionCreateManyUserInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: string | null
+  receiptSentAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewNote?: string | null
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   createdAt?: Date | string
@@ -1238,6 +1342,10 @@ export type TransactionUpdateWithoutUserInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1273,6 +1381,10 @@ export type TransactionUncheckedUpdateWithoutUserInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1308,6 +1420,10 @@ export type TransactionUncheckedUpdateManyWithoutUserInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rawResponse?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1346,6 +1462,10 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   metadata?: boolean
   rawResponse?: boolean
   notes?: boolean
+  receiptSentAt?: boolean
+  reviewedAt?: boolean
+  reviewedById?: boolean
+  reviewNote?: boolean
   paidAt?: boolean
   fulfilledAt?: boolean
   createdAt?: boolean
@@ -1383,6 +1503,10 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   metadata?: boolean
   rawResponse?: boolean
   notes?: boolean
+  receiptSentAt?: boolean
+  reviewedAt?: boolean
+  reviewedById?: boolean
+  reviewNote?: boolean
   paidAt?: boolean
   fulfilledAt?: boolean
   createdAt?: boolean
@@ -1420,6 +1544,10 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   metadata?: boolean
   rawResponse?: boolean
   notes?: boolean
+  receiptSentAt?: boolean
+  reviewedAt?: boolean
+  reviewedById?: boolean
+  reviewNote?: boolean
   paidAt?: boolean
   fulfilledAt?: boolean
   createdAt?: boolean
@@ -1457,13 +1585,17 @@ export type TransactionSelectScalar = {
   metadata?: boolean
   rawResponse?: boolean
   notes?: boolean
+  receiptSentAt?: boolean
+  reviewedAt?: boolean
+  reviewedById?: boolean
+  reviewNote?: boolean
   paidAt?: boolean
   fulfilledAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "reference" | "providerTxId" | "purpose" | "status" | "amount" | "fees" | "netAmount" | "currency" | "baseAmount" | "baseCurrency" | "fxRate" | "channel" | "cardBrand" | "cardLast4" | "cardBank" | "gatewayResponse" | "ipAddress" | "customerEmail" | "customerName" | "customerPhone" | "userId" | "memberId" | "ticketId" | "donationId" | "metadata" | "rawResponse" | "notes" | "paidAt" | "fulfilledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "reference" | "providerTxId" | "purpose" | "status" | "amount" | "fees" | "netAmount" | "currency" | "baseAmount" | "baseCurrency" | "fxRate" | "channel" | "cardBrand" | "cardLast4" | "cardBank" | "gatewayResponse" | "ipAddress" | "customerEmail" | "customerName" | "customerPhone" | "userId" | "memberId" | "ticketId" | "donationId" | "metadata" | "rawResponse" | "notes" | "receiptSentAt" | "reviewedAt" | "reviewedById" | "reviewNote" | "paidAt" | "fulfilledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }
@@ -1509,6 +1641,10 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     metadata: runtime.JsonValue | null
     rawResponse: runtime.JsonValue | null
     notes: string | null
+    receiptSentAt: Date | null
+    reviewedAt: Date | null
+    reviewedById: string | null
+    reviewNote: string | null
     paidAt: Date | null
     fulfilledAt: Date | null
     createdAt: Date
@@ -1966,6 +2102,10 @@ export interface TransactionFieldRefs {
   readonly metadata: Prisma.FieldRef<"Transaction", 'Json'>
   readonly rawResponse: Prisma.FieldRef<"Transaction", 'Json'>
   readonly notes: Prisma.FieldRef<"Transaction", 'String'>
+  readonly receiptSentAt: Prisma.FieldRef<"Transaction", 'DateTime'>
+  readonly reviewedAt: Prisma.FieldRef<"Transaction", 'DateTime'>
+  readonly reviewedById: Prisma.FieldRef<"Transaction", 'String'>
+  readonly reviewNote: Prisma.FieldRef<"Transaction", 'String'>
   readonly paidAt: Prisma.FieldRef<"Transaction", 'DateTime'>
   readonly fulfilledAt: Prisma.FieldRef<"Transaction", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Transaction", 'DateTime'>

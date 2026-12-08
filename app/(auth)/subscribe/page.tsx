@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { latestTransfer } from "@/lib/bank-transfer";
+import { paymentMethodsFor } from "@/lib/bank-transfer-rules";
 import { getActiveTiers } from "@/lib/membership";
 import { currenciesFor, type CheckoutCurrency } from "@/lib/membership-checkout";
+import { getPaymentSettings } from "@/lib/payment-settings";
 import { prisma } from "@/lib/prisma";
 import { getViewer } from "@/lib/require-member-access";
 import { SubscribeForm } from "./_SubscribeForm";
@@ -68,11 +72,48 @@ export default async function SubscribePage({
           : "Your account is created. The member portal opens as soon as your yearly membership is paid.",
       };
 
+  // One transfer at a time: finish it, or cancel it, before choosing again.
+  const transfer = await latestTransfer(viewer.session.user.id);
+  if (transfer?.status === "PENDING") {
+    const sent = Boolean(transfer.receiptSentAt);
+    return (
+      <SubscribeShell {...header}>
+        <SubscribeNotice
+          title={sent ? "We're checking your payment" : "Finish your bank transfer"}
+        >
+          <p>
+            {sent
+              ? "We'll email you as soon as your membership is switched on."
+              : "Your payment details are waiting for you."}{" "}
+            Reference <strong>{transfer.reference}</strong>.
+          </p>
+          <Link
+            href={`/subscribe/transfer/${transfer.reference}`}
+            className="rounded-xl bg-[var(--yif-navy)] px-4 py-3 text-center font-semibold text-white"
+          >
+            {sent ? "See its progress" : "Open payment details"} →
+          </Link>
+        </SubscribeNotice>
+      </SubscribeShell>
+    );
+  }
+
   if (plans.length === 0) {
     return (
       <SubscribeShell {...header}>
         <SubscribeNotice title="Membership plans are being set up">
           <p>There is nothing to pay yet. Please check back soon.</p>
+        </SubscribeNotice>
+      </SubscribeShell>
+    );
+  }
+
+  const methods = paymentMethodsFor(user.country, await getPaymentSettings());
+  if (methods.length === 0) {
+    return (
+      <SubscribeShell {...header}>
+        <SubscribeNotice title="Payment details are being set up">
+          <p>You can&apos;t pay online just yet. Please check back soon.</p>
         </SubscribeNotice>
       </SubscribeShell>
     );
@@ -86,6 +127,15 @@ export default async function SubscribePage({
 
   return (
     <SubscribeShell {...header}>
+      {transfer && (
+        <p className="max-w-2xl rounded-xl border-[1.5px] border-[#e9c3b8] bg-white px-5 py-4 text-sm">
+          <strong className="text-[#8a3b28]">Your last transfer was not confirmed.</strong>{" "}
+          {transfer.reviewNote}{" "}
+          <Link href={`/subscribe/transfer/${transfer.reference}`} className="underline">
+            Details
+          </Link>
+        </p>
+      )}
       <SubscribeForm
         plans={plans.map(({ slug, name, description, badge, prices }) => ({
           slug,
@@ -98,6 +148,7 @@ export default async function SubscribePage({
         initialSlug={initialSlug}
         initialCurrency={initialCurrency}
         country={user.country}
+        methods={methods}
       />
     </SubscribeShell>
   );

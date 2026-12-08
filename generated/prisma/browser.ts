@@ -122,3 +122,8 @@ export type ScholarshipApplication = Prisma.ScholarshipApplicationModel
  * 
  */
 export type Transaction = Prisma.TransactionModel
+/**
+ * Model PaymentSettings
+ * 
+ */
+export type PaymentSettings = Prisma.PaymentSettingsModel

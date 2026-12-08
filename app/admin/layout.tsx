@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { BANK_TRANSFER } from "@/lib/bank-transfer-rules";
+import { prisma } from "@/lib/prisma";
 import AdminShell from "./_AdminShell";
 import { NOINDEX } from "@/lib/seo";
 
@@ -19,5 +21,13 @@ export default async function AdminLayout({
 
   const adminName = session.user.name ?? session.user.email;
 
-  return <AdminShell adminName={adminName}>{children}</AdminShell>;
+  const waitingTransfers = await prisma.transaction.count({
+    where: { provider: BANK_TRANSFER, status: "PENDING", receiptSentAt: { not: null } },
+  });
+
+  return (
+    <AdminShell adminName={adminName} waitingTransfers={waitingTransfers}>
+      {children}
+    </AdminShell>
+  );
 }

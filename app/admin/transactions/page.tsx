@@ -173,7 +173,7 @@ export default async function AdminTransactionsPage({
             Transactions
           </h1>
           <p className="mt-1 text-white/40 text-sm">
-            All Paystack and Stripe payments with full audit detail.
+            All Paystack, Stripe and bank-transfer payments with full audit detail.
           </p>
         </div>
         <a
@@ -284,6 +284,7 @@ export default async function AdminTransactionsPage({
               className="rounded-lg bg-white/8 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none"
             >
               <option value="">All</option>
+              <option value="bank_transfer">Bank transfer</option>
               <option value="paystack">Paystack</option>
               <option value="stripe">Stripe</option>
             </select>

@@ -2,11 +2,14 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { startBankTransfer } from "@/lib/bank-transfer";
+import { paymentMethodsFor } from "@/lib/bank-transfer-rules";
 import {
   CHECKOUT_CURRENCIES,
   CheckoutError,
   prepareMembershipPurchase,
 } from "@/lib/membership-checkout";
+import { getPaymentSettings } from "@/lib/payment-settings";
 import { paystackRequest, toKobo } from "@/lib/paystack";
 import { prisma } from "@/lib/prisma";
 import { getViewer } from "@/lib/require-member-access";
@@ -19,11 +22,12 @@ export type PaymentState = { error?: string };
 const schema = z.object({
   tierSlug: z.string().min(1, "Choose a plan").max(64),
   currency: z.enum(CHECKOUT_CURRENCIES),
+  method: z.enum(["bank_transfer", "paystack", "stripe"], "Choose how to pay"),
 });
 
 type PaystackInit = { authorization_url: string; access_code: string; reference: string };
 
-/** Starts a card payment: Paystack for naira, Stripe for other currencies. */
+/** Starts a payment: bank transfer or Paystack in Nigeria, Stripe elsewhere. */
 export async function startMembershipPayment(
   _prev: PaymentState,
   formData: FormData,
@@ -35,9 +39,33 @@ export async function startMembershipPayment(
   const parsed = schema.safeParse({
     tierSlug: formData.get("tierSlug") ?? "",
     currency: formData.get("currency"),
+    method: formData.get("method"),
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
-  const { tierSlug, currency } = parsed.data;
+  const { tierSlug, currency, method } = parsed.data;
+
+  // Never trust the form about which methods are switched on.
+  const [{ country }, settings] = await Promise.all([
+    prisma.user.findUniqueOrThrow({
+      where: { id: viewer.session.user.id },
+      select: { country: true },
+    }),
+    getPaymentSettings(),
+  ]);
+  if (!paymentMethodsFor(country, settings).includes(method)) {
+    return { error: "That way of paying is not available right now." };
+  }
+
+  if (method === "bank_transfer") {
+    let reference: string;
+    try {
+      reference = await startBankTransfer(viewer.session.user.id, tierSlug);
+    } catch (err) {
+      if (err instanceof CheckoutError) return { error: err.message };
+      throw err;
+    }
+    redirect(`/subscribe/transfer/${reference}`);
+  }
 
   let purchase: Awaited<ReturnType<typeof prepareMembershipPurchase>>;
   try {

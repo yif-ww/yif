@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { auth } from "./auth";
 import { accessFor, HOME_FOR } from "./membership-access";
 import { prisma } from "./prisma";
+import { canApprovePayments } from "./roles";
 
 /** The signed-in person, their membership and what they may open. */
 export async function getViewer() {
@@ -24,4 +25,13 @@ export async function requireMemberAccess() {
   if (!viewer) redirect("/login");
   if (viewer.access !== "member") redirect(HOME_FOR[viewer.access]);
   return { session: viewer.session, member: viewer.member! };
+}
+
+/** For the bank-transfer queue: payments approvers and admins only. */
+export async function requireApprover() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/login");
+  const role = (session.user as { role?: string | null }).role;
+  if (!canApprovePayments(role)) redirect("/dashboard");
+  return { session, role };
 }

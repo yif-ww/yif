@@ -72,7 +72,15 @@ describe("starting a membership payment from the app", () => {
   let unpriced: { id: string };
   let inactive: { id: string };
 
+  const setPaystack = (on: boolean) =>
+    prisma.paymentSettings.upsert({
+      where: { id: "default" },
+      create: { id: "default", paystackMembershipEnabled: on },
+      update: { paystackMembershipEnabled: on },
+    });
+
   before(async () => {
+    await setPaystack(true);
     silver = await prisma.membershipTier.create({ data: { slug: uid("silver"), name: "Silver", sortOrder: 0 } });
     gold = await prisma.membershipTier.create({ data: { slug: uid("gold"), name: "Gold", sortOrder: 1 } });
     platinum = await prisma.membershipTier.create({ data: { slug: uid("platinum"), name: "Platinum", sortOrder: 2 } });
@@ -93,6 +101,7 @@ describe("starting a membership payment from the app", () => {
   });
 
   after(async () => {
+    await setPaystack(false);
     await prisma.$disconnect();
   });
 
@@ -128,6 +137,21 @@ describe("starting a membership payment from the app", () => {
     assert.equal(row.memberId, member.id);
     assert.equal(row.userId, user.id);
     assert.equal((row.metadata as Record<string, unknown>).paymentType, "membership_renewal");
+  });
+
+  it("refuses naira card payment while the Paystack switch is off (409)", async () => {
+    const { user } = await memberOn(gold.id);
+    const { calls, deps } = fakeProviders();
+    await setPaystack(false);
+    try {
+      await assert.rejects(
+        () => startMembershipCheckout(user.id, { tierId: gold.id, currency: "NGN" }, deps),
+        { status: 409, code: "PAYMENT_METHOD_UNAVAILABLE" },
+      );
+      assert.equal(calls.paystack.length, 0);
+    } finally {
+      await setPaystack(true);
+    }
   });
 
   it("the custom fields the webhook reads are all there", async () => {

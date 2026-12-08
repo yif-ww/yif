@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { latestTransfer } from "@/lib/bank-transfer";
 import { formatCurrency } from "@/lib/currency";
 import { getActiveTiers, type TierWithPrices } from "@/lib/membership";
 import { currenciesFor, type CheckoutCurrency } from "@/lib/membership-checkout";
@@ -22,12 +23,13 @@ function priceLabel(tier: TierWithPrices | undefined, currency: CheckoutCurrency
 
 export default async function MembershipPage() {
   const { session, member } = await requireMemberAccess();
-  const [tiers, user] = await Promise.all([
+  const [tiers, user, transfer] = await Promise.all([
     getActiveTiers(),
     prisma.user.findUniqueOrThrow({
       where: { id: session.user.id },
       select: { country: true },
     }),
+    latestTransfer(session.user.id),
   ]);
   const currency = currenciesFor(user.country)[0];
   const current = member.tier;
@@ -56,6 +58,24 @@ export default async function MembershipPage() {
           Manage your YIF membership, renew it, or change your plan.
         </p>
       </div>
+
+      {transfer && (
+        <div
+          role="status"
+          className="mb-8 flex flex-col gap-3 rounded-2xl border border-[var(--yif-gold)]/40 bg-[var(--yif-gold)]/10 p-5 sm:flex-row sm:items-center"
+        >
+          <p className="flex-1 text-sm text-white">
+            {transfer.status === "FAILED"
+              ? `Your bank transfer ${transfer.reference} was not confirmed.`
+              : transfer.receiptSentAt
+                ? `Your bank transfer ${transfer.reference} is waiting for approval.`
+                : `Your bank transfer ${transfer.reference} is not finished yet.`}
+          </p>
+          <Link href={`/subscribe/transfer/${transfer.reference}`} className={PAY_BUTTON}>
+            View transfer
+          </Link>
+        </div>
+      )}
 
       {/* Current status card */}
       <div

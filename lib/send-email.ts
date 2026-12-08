@@ -17,6 +17,7 @@ import MembershipRenewedEmail, {
 import PasswordResetEmail, {
   type PasswordResetEmailProps,
 } from "@/emails/PasswordResetEmail";
+import BankTransferNotConfirmedEmail from "@/emails/BankTransferNotConfirmedEmail";
 import { createElement } from "react";
 
 export type TicketEmailData = Omit<TicketConfirmationEmailProps, never>;
@@ -184,4 +185,49 @@ export async function sendPasswordReset(
     console.error("[sendPasswordReset] Unexpected error:", message);
     return { success: false, error: message };
   }
+}
+
+const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? "https://www.yifww.org";
+
+/** Tells the payments approvers that a member says a receipt is on WhatsApp. */
+export async function sendTransferReceiptNotice(data: {
+  to: string[];
+  memberName: string;
+  amount: number;
+  reference: string;
+}): Promise<EmailResult> {
+  const { error } = await resend.emails.send({
+    from: `YIF <${FROM_EMAIL}>`,
+    to: data.to,
+    subject: `Bank transfer to check: ${data.reference}`,
+    text: [
+      `${data.memberName} says they paid NGN ${data.amount.toLocaleString("en-NG")} and sent the receipt on WhatsApp.`,
+      `Reference: ${data.reference}`,
+      "",
+      `Check your bank statement, then approve it here: ${appUrl()}/staff/payments`,
+    ].join("\n"),
+  });
+  if (error) console.error("[sendTransferReceiptNotice] Resend error:", error);
+  return { success: !error, error: error?.message };
+}
+
+export async function sendTransferNotConfirmed(data: {
+  to: string;
+  name: string;
+  reference: string;
+  reason: string;
+}): Promise<EmailResult> {
+  const { error } = await resend.emails.send({
+    from: `YIF <${FROM_EMAIL}>`,
+    to: [data.to],
+    subject: `We couldn't confirm your transfer ${data.reference}`,
+    react: createElement(BankTransferNotConfirmedEmail, {
+      name: data.name,
+      reference: data.reference,
+      reason: data.reason,
+      subscribeUrl: `${appUrl()}/subscribe`,
+    }),
+  });
+  if (error) console.error("[sendTransferNotConfirmed] Resend error:", error);
+  return { success: !error, error: error?.message };
 }

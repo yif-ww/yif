@@ -168,18 +168,18 @@ export default async function AdminDashboardPage() {
           )}
         </div>
 
-        {/* Pending Applications */}
+        {/* Accounts that chose a plan but have not paid */}
         <div className="rounded-2xl bg-white/5 border border-white/8 px-6 py-6">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-display text-lg font-semibold text-white">
-              Pending Applications
+              Not paid yet
             </h2>
             <span className="bg-[var(--yif-terracotta)]/15 text-[var(--yif-terracotta)] text-xs font-bold px-2 py-0.5 rounded-full">
               {pendingMembers.length}
             </span>
           </div>
           {pendingMembers.length === 0 ? (
-            <p className="text-white/30 text-sm">No pending applications.</p>
+            <p className="text-white/30 text-sm">Nobody is waiting to pay.</p>
           ) : (
             <div className="space-y-4">
               {pendingMembers.map((p) => (
@@ -195,19 +195,17 @@ export default async function AdminDashboardPage() {
                       {p.tier.name}
                     </span>
                   </div>
-                  <p className="text-xs text-white/35 mb-2">Awaiting review</p>
-                  <div className="flex items-center gap-2">
-                    <button className="text-xs px-2.5 py-1 rounded-lg bg-[var(--yif-green)]/15 text-[var(--yif-green)] border border-[var(--yif-green)]/20 hover:bg-[var(--yif-green)]/25 transition-colors">
-                      Approve
-                    </button>
-                    <button className="text-xs px-2.5 py-1 rounded-lg bg-[var(--yif-terracotta)]/10 text-[var(--yif-terracotta)] border border-[var(--yif-terracotta)]/20 hover:bg-[var(--yif-terracotta)]/20 transition-colors">
-                      Reject
-                    </button>
-                  </div>
+                  <p className="text-xs text-white/35">Chose a plan, payment not finished</p>
                 </div>
               ))}
             </div>
           )}
+          <Link
+            href="/staff/payments"
+            className="mt-4 inline-block text-sm font-semibold text-[var(--yif-gold)] hover:underline"
+          >
+            Check bank transfers →
+          </Link>
         </div>
       </div>
 

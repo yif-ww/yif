@@ -75,7 +75,7 @@ Lane rules:
 | 16 | mobile-finish-release | yif, yif-mobile | Build Plan §M8–M9 | blocked: Firebase project, Sentry DSN, Apple/Google developer accounts | plans/16-mobile-finish-release.md |
 | 17 | mobile-community | yif-mobile, yif-community | Community Architecture §8 | blocked: after 15 is live | plans/17-mobile-community.md |
 | 18 | website-register-then-subscribe | yif | Owner request 2026-12-07 | done (2026-12-08; not released, release with 19) | plans/18-website-register-then-subscribe.md |
-| 19 | website-bank-transfer | yif | Owner request 2026-12-07 | planned (after 18; release 18 and 19 together) | plans/19-website-bank-transfer.md |
+| 19 | website-bank-transfer | yif | Owner request 2026-12-07 | done (2026-12-08; not released, release 18 and 19 together) | plans/19-website-bank-transfer.md |
 
 Order notes: in lane A, run 18 then 19 before the other open lane A items (owner, 2026-12-07); never release 18 without 19. 06 must be done before 08. Items 09 to 13 can run in any order after 08, but 10 before 11 (level-locked courses), and 11 before 12 (direct messages are gated by level).
 

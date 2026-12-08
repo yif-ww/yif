@@ -493,6 +493,13 @@ model Transaction {
   // Admin annotation
   notes           String?
 
+  // Bank transfers (provider "bank_transfer"). The member says when the receipt
+  // went out on WhatsApp; a payments approver then confirms or refuses it.
+  receiptSentAt   DateTime?
+  reviewedAt      DateTime?
+  reviewedById    String?
+  reviewNote      String? // reason shown to the member when not confirmed
+
   paidAt          DateTime?
   // Set once, in the same database transaction that activates the membership or
   // confirms the ticket, so a repeated webhook or page reload never fulfils twice.
@@ -506,5 +513,22 @@ model Transaction {
   @@index([createdAt])
   @@index([currency])
   @@index([provider])
+  @@index([provider, status])
   @@map("transaction")
+}
+
+// One row, id "default", edited in /admin/settings/payments.
+model PaymentSettings {
+  id                        String   @id @default("default")
+  bankTransferEnabled       Boolean  @default(true)
+  bankName                  String?
+  accountName               String?
+  accountNumber             String?
+  whatsappNumber            String?
+  // Off until Paystack finishes onboarding the NGO.
+  paystackMembershipEnabled Boolean  @default(false)
+  updatedAt                 DateTime @updatedAt
+  updatedById               String?
+
+  @@map("payment_settings")
 }

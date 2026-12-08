@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import type { PaymentMethod } from "@/lib/bank-transfer-rules";
 import { formatCurrency } from "@/lib/currency";
 import type { CheckoutCurrency } from "@/lib/membership-checkout";
 import { startMembershipPayment, type PaymentState } from "./actions";
@@ -19,18 +20,40 @@ const ROW =
 const RADIO = "size-5 flex-none accent-[var(--yif-gold)]";
 const HEADING = "font-display text-3xl font-semibold text-[var(--yif-navy)]";
 
+const METHODS: Record<PaymentMethod, { label: string; about: string; button: string }> = {
+  bank_transfer: {
+    label: "Bank transfer",
+    about:
+      "Pay into YIF's Nigerian account, then send the receipt on WhatsApp. We switch on your membership after checking it.",
+    button: "Continue to bank details",
+  },
+  paystack: {
+    label: "Card payment",
+    about: "You finish paying on Paystack. Your membership starts as soon as the payment succeeds.",
+    button: "Continue to Paystack",
+  },
+  stripe: {
+    label: "Card payment",
+    about: "You finish paying on Stripe. Your membership starts as soon as the payment succeeds.",
+    button: "Continue to Stripe",
+  },
+};
+
 export function SubscribeForm({
   plans,
   currencies,
   initialSlug,
   initialCurrency,
   country,
+  methods,
 }: {
   plans: Plan[];
   currencies: CheckoutCurrency[];
   initialSlug: string;
   initialCurrency: CheckoutCurrency;
   country: string | null;
+  /** At least one. */
+  methods: PaymentMethod[];
 }) {
   const [state, action, pending] = useActionState<PaymentState, FormData>(
     startMembershipPayment,
@@ -38,11 +61,11 @@ export function SubscribeForm({
   );
   const [slug, setSlug] = useState(initialSlug);
   const [currency, setCurrency] = useState(initialCurrency);
+  const [method, setMethod] = useState(methods[0]);
 
   const priceOf = (plan: Plan) => plan.prices.find((p) => p.currency === currency)?.amount ?? 0;
   const chosen = plans.find((p) => p.slug === slug && priceOf(p) > 0) ?? plans.find((p) => priceOf(p) > 0);
   const total = chosen ? formatCurrency(priceOf(chosen), currency) : null;
-  const provider = currency === "NGN" ? "Paystack" : "Stripe";
 
   return (
     <form action={action} className="flex w-full max-w-2xl flex-col gap-8">
@@ -113,12 +136,30 @@ export function SubscribeForm({
 
       <section className="flex flex-col gap-3">
         <h2 className={HEADING}>Payment</h2>
-        <div className="rounded-xl border-[1.5px] border-[var(--yif-gold)] bg-white px-5 py-4">
-          <strong className="text-[17px] text-[var(--yif-navy)]">Card payment</strong>
-          <p className="text-sm text-[#4a4a4a]">
-            You finish paying on {provider}. Your membership starts as soon as the payment succeeds.
+        {methods.map((m) => (
+          <label key={m} className={ROW}>
+            <input
+              type="radio"
+              name="method"
+              value={m}
+              checked={method === m}
+              onChange={() => setMethod(m)}
+              className={RADIO}
+            />
+            <span className="flex flex-col gap-1">
+              <strong className="text-[17px] text-[var(--yif-navy)]">{METHODS[m].label}</strong>
+              <span className="text-sm leading-normal text-[#4a4a4a]">{METHODS[m].about}</span>
+            </span>
+          </label>
+        ))}
+        {country === "Nigeria" && !methods.includes("paystack") && (
+          <p className="flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-dashed border-[#e2d7c2] px-5 py-4 text-[#6b6253]">
+            Card payment
+            <span className="rounded-full bg-[var(--yif-cream-dark)] px-2.5 py-1 text-xs font-semibold text-[#5c5446]">
+              Coming soon
+            </span>
           </p>
-        </div>
+        )}
         <p className="text-sm text-[#5c5c5c]">
           Prices shown for {country ?? "your country"}. Wrong country?{" "}
           <Link href="/contact" className="underline">
@@ -153,7 +194,7 @@ export function SubscribeForm({
           disabled={pending || !chosen}
           className="min-h-13 rounded-xl bg-[var(--yif-navy)] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[var(--yif-navy-light)] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {pending ? "One moment…" : `Continue to ${provider} →`}
+          {pending ? "One moment…" : `${METHODS[method].button} →`}
         </button>
       </section>
     </form>

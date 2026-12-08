@@ -11,14 +11,18 @@ const NAV_ITEMS = [
   { label: "Transactions", href: "/admin/transactions", icon: "₦" },
   { label: "Revenue", href: "/admin/revenue", icon: "↗" },
   { label: "Tiers & Pricing", href: "/admin/settings/tiers", icon: "⊹" },
+  { label: "Bank transfers", href: "/staff/payments", icon: "⇄" },
+  { label: "Payment settings", href: "/admin/settings/payments", icon: "⚙" },
 ];
 
 export default function AdminShell({
   children,
   adminName,
+  waitingTransfers,
 }: {
   children: React.ReactNode;
   adminName: string;
+  waitingTransfers: number;
 }) {
   const pathname = usePathname();
   const initials = adminName
@@ -68,6 +72,11 @@ export default function AdminShell({
               >
                 <span className="text-base w-5 text-center">{item.icon}</span>
                 {item.label}
+                {item.href === "/staff/payments" && waitingTransfers > 0 && (
+                  <span className="ml-auto rounded-full bg-[var(--yif-gold-light)] px-2 text-xs font-semibold text-[var(--yif-navy-dark)]">
+                    {waitingTransfers}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -99,8 +108,8 @@ export default function AdminShell({
 
       {/* Mobile top bar */}
       <div className="fixed top-0 inset-x-0 z-40 lg:hidden bg-[var(--yif-navy)] border-b border-white/8 px-4 py-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="w-6 h-6 rounded bg-[var(--yif-terracotta)]/20 flex items-center justify-center">
               <span className="font-display text-[var(--yif-terracotta)] font-bold text-xs">
                 A
@@ -110,7 +119,7 @@ export default function AdminShell({
               Admin Panel
             </span>
           </div>
-          <nav className="flex items-center gap-1">
+          <nav className="flex min-w-0 items-center gap-1 overflow-x-auto">
             {NAV_ITEMS.map((item) => {
               const active =
                 pathname === item.href ||
@@ -120,7 +129,7 @@ export default function AdminShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 py-1.5 text-xs rounded-lg transition-colors ${
+                  className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs rounded-lg transition-colors ${
                     active
                       ? "bg-[var(--yif-terracotta)]/15 text-[var(--yif-terracotta)]"
                       : "text-white/40 hover:text-white"
