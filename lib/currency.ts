@@ -11,7 +11,10 @@ export interface CurrencyConfig {
   presets: number[];
   /** Minimum payment amount */
   min: number;
-  /** Maximum payment amount (contact us above this) */
+  /**
+   * Maximum payment amount (contact us above this). Foreign currencies stop at
+   * 999,999, the most Stripe Checkout accepts in one charge.
+   */
   max: number;
 }
 
@@ -23,7 +26,7 @@ export const CURRENCIES: Record<SupportedCurrency, CurrencyConfig> = {
     locale: "en-NG",
     presets: [5_000, 10_000, 25_000, 50_000],
     min: 100,
-    max: 10_000_000,
+    max: 100_000_000,
   },
   USD: {
     code: "USD",
@@ -32,7 +35,7 @@ export const CURRENCIES: Record<SupportedCurrency, CurrencyConfig> = {
     locale: "en-US",
     presets: [5, 10, 25, 50],
     min: 1,
-    max: 10_000,
+    max: 999_999,
   },
   EUR: {
     code: "EUR",
@@ -41,7 +44,7 @@ export const CURRENCIES: Record<SupportedCurrency, CurrencyConfig> = {
     locale: "de-DE",
     presets: [5, 10, 25, 50],
     min: 1,
-    max: 10_000,
+    max: 999_999,
   },
   GBP: {
     code: "GBP",
@@ -50,7 +53,7 @@ export const CURRENCIES: Record<SupportedCurrency, CurrencyConfig> = {
     locale: "en-GB",
     presets: [5, 10, 20, 50],
     min: 1,
-    max: 10_000,
+    max: 999_999,
   },
 };
 
