@@ -7,6 +7,7 @@ import { notFound, redirect } from "next/navigation";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { SubmitButton } from "@/components/ui/SubmitButton";
+import { WhatsAppQr } from "@/components/ui/WhatsAppQr";
 import { getOwnTransfer } from "@/lib/bank-transfer";
 import {
   bankAccounts,
@@ -300,6 +301,7 @@ export default async function TransferPage({
               Open WhatsApp
             </a>
             <span className="text-sm text-[#5c5c5c]">Sends to {settings.whatsappNumber}</span>
+            <WhatsAppQr link={chat} />
           </Step>
           <Step n={3} title="Tell us you've sent it">
             <p className="text-[#4a4a4a]">This puts your payment in the approval queue.</p>
