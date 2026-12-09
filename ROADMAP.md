@@ -74,8 +74,8 @@ Lane rules:
 | 15 | community-launch | yif-community, yif | Community PRD §7–8 | planned (owner creates cloud accounts) | plans/15-community-launch.md |
 | 16 | mobile-finish-release | yif, yif-mobile | Build Plan §M8–M9 | blocked: Firebase project, Sentry DSN, Apple/Google developer accounts | plans/16-mobile-finish-release.md |
 | 17 | mobile-community | yif-mobile, yif-community | Community Architecture §8 | blocked: after 15 is live | plans/17-mobile-community.md |
-| 18 | website-register-then-subscribe | yif | Owner request 2026-12-07 | done (2026-12-08; not released, release with 19) | plans/18-website-register-then-subscribe.md |
-| 19 | website-bank-transfer | yif | Owner request 2026-12-07 | done (2026-12-08; not released, release 18 and 19 together) | plans/19-website-bank-transfer.md |
+| 18 | website-register-then-subscribe | yif | Owner request 2026-12-07 | done (built 2026-12-08, live 2026-12-09 with 19) | plans/18-website-register-then-subscribe.md |
+| 19 | website-bank-transfer | yif | Owner request 2026-12-07 | done (built 2026-12-08, live 2026-12-09, PRs #6 and #7) | plans/19-website-bank-transfer.md |
 
 Order notes: in lane A, run 18 then 19 before the other open lane A items (owner, 2026-12-07); never release 18 without 19. 06 must be done before 08. Items 09 to 13 can run in any order after 08, but 10 before 11 (level-locked courses), and 11 before 12 (direct messages are gated by level).
 
@@ -115,7 +115,8 @@ Order notes: in lane A, run 18 then 19 before the other open lane A items (owner
 - If an item ends unfinished, commit the work so far as `item NN (in progress): <what is done>`, but only if lint and build pass; otherwise leave it uncommitted and say why in `HANDOFF.md`.
 - Never commit `.env*` files, secrets, `node_modules`, build output or downloaded raw datasets.
 - Never push, merge into `main` or deploy without the owner's OK in the current chat. `main` on the website deploys to production.
-- Never run `prisma migrate` or tests against the database in `.env.local`. It is the real production database. Use a throwaway database from `node scripts/start-test-db.mjs`, and pass `DATABASE_URL` explicitly.
+- Never run `prisma migrate` or tests against the database in `.env.local`, and never assume which database is live. **Verified 2026-12-09: `.env.local` is NOT the database the live site uses**; Vercel's Production `DATABASE_URL` points at a different Neon host. A release once migrated the wrong one and broke every admin page and every read of `Transaction` until the owner re-ran the migration on the right one. Use a throwaway database from `node scripts/start-test-db.mjs`, and pass `DATABASE_URL` explicitly.
+- Before merging code that needs a migration, the owner runs `pnpm prisma migrate status` and then `migrate deploy` with the **Vercel Production** `DATABASE_URL` (typed in the owner's own terminal, never pasted into chat; check the `Datasource` host line first). Merge only after it says all migrations are applied. Vercel builds with `next build` only, so a merge never migrates.
 - Never modify `c:\Users\rexed\codes\singletree`.
 - Never put secrets (keys, passwords, database URLs) in the repo, in chat, or in `HANDOFF.md`.
 - On Windows, long Bash heredocs fail. Write files with the Write tool.
