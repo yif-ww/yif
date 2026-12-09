@@ -64,7 +64,7 @@ export function TierCards({ tiers }: { tiers: Tier[] }) {
       )}
 
       {/* Tier cards */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
         {tiers.map((tier) => {
           const color = tier.color ?? "#888888";
           const priceEntry = tier.prices.find((p) => p.currency === selectedCurrency);
@@ -114,7 +114,7 @@ export function TierCards({ tiers }: { tiers: Tier[] }) {
 
       {selectedCurrency !== "NGN" && (
         <p className="mt-4 text-center text-xs text-[var(--muted)]">
-          International payments processed securely via Stripe. NGN payments via Paystack.
+          International card payments are processed securely by Stripe. Members in Nigeria pay in naira.
         </p>
       )}
     </div>

@@ -5,7 +5,7 @@ interface TrustBadgeProps {
 
 /**
  * UN/ECOSOC trust signal badge — required on all public pages.
- * Registration number: IT 28744 | Status granted 2019
+ * Registration number: IT 28744 | Status granted 2018
  */
 export function TrustBadge({
   variant = "pill",

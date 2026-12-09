@@ -111,7 +111,7 @@ export function AboutHero() {
         >
           {[
             { figure: "2005", label: "Year Founded" },
-            { figure: "2019", label: "UN/ECOSOC Status" },
+            { figure: "2018", label: "UN/ECOSOC Status" },
             { figure: "19+", label: "Countries Represented" },
             { figure: "IT 28744", label: "Registration No." },
           ].map(({ figure, label }) => (

@@ -1,420 +1,176 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { startMembershipApplication, type ApplyState } from "./actions";
-import type { TierWithPrices } from "@/lib/membership";
+import { startTransition, useActionState, useEffect, useState } from "react";
+import { registerAccount, type RegisterState } from "./actions";
 
 type CountryOption = { name: string; continent: string };
 
-const CURRENCY_SYMBOLS: Record<string, string> = {
-  NGN: "₦",
-  USD: "$",
-  GBP: "£",
-  EUR: "€",
-};
+const INPUT =
+  "min-h-12 w-full rounded-xl border-[1.5px] border-[#d6c9b0] bg-white px-4 py-3 text-[15px] text-[var(--yif-charcoal)] focus:border-[var(--yif-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--yif-navy)] disabled:opacity-60";
 
-const STEPS = [
-  { num: "01", label: "Choose Tier" },
-  { num: "02", label: "Your Details" },
-  { num: "03", label: "Payment" },
-  { num: "04", label: "Activated" },
-];
-
-const initialState: ApplyState = {};
-
-function formatPrice(amount: number, currency: string): string {
-  const sym = CURRENCY_SYMBOLS[currency] ?? currency;
-  return `${sym}${amount.toLocaleString()}`;
+function Field({
+  id,
+  label,
+  errors,
+  hint,
+  children,
+}: {
+  id: string;
+  label: string;
+  errors?: string[];
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <label htmlFor={id} className="text-sm font-semibold text-[var(--yif-navy)]">
+        {label}
+      </label>
+      {children}
+      {hint && !errors && <p className="text-[13px] text-[#5c5c5c]">{hint}</p>}
+      {errors && (
+        <p role="alert" className="text-[13px] text-red-700">
+          {errors[0]}
+        </p>
+      )}
+    </div>
+  );
 }
 
-export function MembershipApplyForm({
-  isLoggedIn,
-  tiers,
-}: {
-  isLoggedIn: boolean;
-  tiers: TierWithPrices[];
-}) {
-  const searchParams = useSearchParams();
-  const tierParam = searchParams.get("tier") ?? tiers[0]?.slug ?? "";
-  const currencyParam = searchParams.get("currency") ?? "NGN";
-
-  const validTierSlug = tiers.find((t) => t.slug === tierParam)
-    ? tierParam
-    : (tiers[0]?.slug ?? "");
-  const validCurrency = ["NGN", "USD", "GBP", "EUR"].includes(currencyParam)
-    ? currencyParam
-    : "NGN";
-
-  const [step, setStep] = useState<1 | 2>(1);
-  const [selectedTierSlug, setSelectedTierSlug] = useState(validTierSlug);
-  const [selectedCurrency] = useState(validCurrency);
-
-  // Cascading location state
+export function RegisterForm({ tier, currency }: { tier?: string; currency?: string }) {
+  const [state, formAction, pending] = useActionState<RegisterState, FormData>(
+    registerAccount,
+    {},
+  );
   const [countries, setCountries] = useState<CountryOption[]>([]);
   const [country, setCountry] = useState("");
-  const [states, setStates] = useState<string[]>([]);
-  const [stateProvince, setStateProvince] = useState("");
-  const [cities, setCities] = useState<string[]>([]);
-  const [cityDistrict, setCityDistrict] = useState("");
+  // States are remembered with the country they belong to, so a late reply for
+  // an earlier choice is never shown.
+  const [loaded, setLoaded] = useState<{ country: string; states: string[] }>({
+    country: "",
+    states: [],
+  });
+  const states = loaded.country === country ? loaded.states : [];
 
   useEffect(() => {
-    let cancelled = false;
     fetch("/api/locations/countries")
       .then((r) => r.json())
-      .then((list: CountryOption[]) => { if (!cancelled) setCountries(list); })
+      .then(setCountries)
       .catch(() => {});
-    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
-    if (!country) { setStates([]); return; }
-    let cancelled = false;
+    if (!country) return;
     fetch(`/api/locations/states?country=${encodeURIComponent(country)}`)
       .then((r) => r.json())
-      .then((list: string[]) => { if (!cancelled) setStates(list); })
+      .then((list: string[]) => setLoaded({ country, states: list }))
       .catch(() => {});
-    return () => { cancelled = true; };
   }, [country]);
 
-  useEffect(() => {
-    if (!country || !stateProvince) { setCities([]); return; }
-    let cancelled = false;
-    fetch(
-      `/api/locations/cities?country=${encodeURIComponent(country)}&state=${encodeURIComponent(stateProvince)}`,
-    )
-      .then((r) => r.json())
-      .then((list: string[]) => { if (!cancelled) setCities(list); })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [country, stateProvince]);
-
-  const [state, formAction, isPending] = useActionState(
-    startMembershipApplication,
-    initialState,
-  );
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [step]);
-
-  const tier = tiers.find((t) => t.slug === selectedTierSlug) ?? tiers[0];
-  const priceEntry = tier?.prices.find((p) => p.currency === selectedCurrency);
-  const priceDisplay = priceEntry
-    ? formatPrice(priceEntry.amount, selectedCurrency)
-    : "—";
-
-  const isInternational = selectedCurrency !== "NGN";
-
-  if (!tier) {
-    return (
-      <div className="min-h-screen bg-[var(--yif-cream)] flex items-center justify-center">
-        <p className="text-[var(--muted)]">No membership tiers are available right now.</p>
-      </div>
-    );
-  }
+  const errors = state.fieldErrors ?? {};
 
   return (
-    <div className="min-h-screen bg-[var(--yif-cream)] py-16 px-4">
-      <div className="mx-auto max-w-2xl">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <Link
-            href="/membership"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--yif-gold)] hover:text-[var(--yif-gold-light)] mb-4"
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M9 11L5 7l4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Back to Membership
-          </Link>
-          <h1 className="font-display text-4xl font-semibold text-[var(--yif-navy)]">
-            Join YIF
+    <div className="bg-[var(--yif-cream)] px-5 py-12 text-[var(--yif-charcoal)]">
+      <div className="mx-auto flex max-w-3xl flex-col gap-7">
+        <div className="flex flex-col gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a4722a]">
+            Step 1 · Create your account
+          </p>
+          <h1 className="font-display text-4xl leading-none font-semibold text-[var(--yif-navy)] sm:text-6xl">
+            Join the Yoruba Indigenes&apos; Foundation
           </h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            Complete the steps below to become a member.
+          <p className="text-[17px] leading-relaxed">
+            Creating an account is free and takes a minute. Next, you choose a yearly membership
+            plan and pay to open the member portal.
+          </p>
+          <p className="text-sm">
+            Already have an account?{" "}
+            <Link href="/login" className="font-semibold text-[var(--yif-navy)] underline">
+              Sign in
+            </Link>
           </p>
         </div>
 
-        {/* Progress Steps */}
-        <div className="flex items-center justify-center gap-0 mb-10">
-          {STEPS.map((s, i) => {
-            const isCompleted = step === 2 && i === 0;
-            const isActive = (step === 1 && i === 0) || (step === 2 && i === 1);
-            return (
-              <div key={s.num} className="flex items-center">
-                <div className="flex flex-col items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${isCompleted ? "bg-[var(--yif-green)] text-white" : isActive ? "bg-[var(--yif-navy)] text-white" : "bg-[var(--yif-cream-dark)] text-[var(--muted)]"}`}>
-                    {isCompleted ? (
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <path d="M3 7l3 3 5-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    ) : s.num}
-                  </div>
-                  <span className={`mt-1 text-[10px] font-semibold uppercase tracking-wide hidden sm:block ${isActive ? "text-[var(--yif-navy)]" : "text-[var(--muted)]"}`}>
-                    {s.label}
-                  </span>
-                </div>
-                {i < STEPS.length - 1 && (
-                  <div className={`w-12 sm:w-20 h-px mx-1 ${isCompleted ? "bg-[var(--yif-green)]" : "bg-[var(--yif-cream-dark)]"}`} />
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <form
+          // Submitted by hand so a rejected form keeps what was typed.
+          onSubmit={(e) => {
+            e.preventDefault();
+            const data = new FormData(e.currentTarget);
+            startTransition(() => formAction(data));
+          }}
+          className="flex flex-col gap-5 rounded-2xl border-[1.5px] border-[#e2d7c2] bg-white p-5 sm:p-7"
+        >
+          {tier && <input type="hidden" name="tier" value={tier} />}
+          {currency && <input type="hidden" name="currency" value={currency} />}
 
-        {/* Step 1: Choose Tier */}
-        {step === 1 && (
-          <div className="animate-fade-up">
-            <h2 className="font-display text-2xl font-semibold text-[var(--yif-navy)] mb-2 text-center">
-              Choose Your Membership Tier
-            </h2>
-            {isInternational && (
-              <p className="text-center text-xs text-[var(--muted)] mb-6">
-                Prices shown in {selectedCurrency} · Payment via Stripe
-              </p>
-            )}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              {tiers.map((t) => {
-                const p = t.prices.find((pr) => pr.currency === selectedCurrency);
-                const displayPrice = p ? formatPrice(p.amount, selectedCurrency) : "—";
-                const color = t.color ?? "#888888";
-                return (
-                  <button
-                    key={t.slug}
-                    type="button"
-                    onClick={() => setSelectedTierSlug(t.slug)}
-                    className={`rounded-2xl border-2 p-5 text-left transition-all ${selectedTierSlug === t.slug ? "border-[var(--yif-navy)] bg-white shadow-md" : "border-[var(--yif-cream-dark)] bg-white/60 hover:border-[var(--yif-navy)]/40"}`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold uppercase tracking-wide" style={{ color }}>
-                        {t.name}
-                      </span>
-                      <div className={`w-4 h-4 rounded-full border-2 transition-colors ${selectedTierSlug === t.slug ? "border-[var(--yif-navy)] bg-[var(--yif-navy)]" : "border-[var(--yif-cream-dark)]"}`} />
-                    </div>
-                    <p className="font-display text-2xl font-bold text-[var(--yif-navy)]">
-                      {displayPrice}
-                      <span className="text-sm font-sans font-normal text-[var(--muted)]"> /year</span>
-                    </p>
-                    {t.description && (
-                      <p className="mt-1.5 text-xs text-[var(--muted)] leading-relaxed">
-                        {t.description}
-                      </p>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              className="w-full rounded-xl bg-[var(--yif-navy)] py-3.5 text-sm font-semibold text-white hover:bg-[var(--yif-navy-light)] transition-colors"
-            >
-              Continue with {tier.name} — {priceDisplay}/year
-            </button>
+          {state.error && (
+            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {state.error}
+            </p>
+          )}
+
+          <Field id="fullName" label="Full name" errors={errors.fullName}>
+            <input id="fullName" name="fullName" autoComplete="name" required placeholder="As it should appear on your card" className={INPUT} />
+          </Field>
+          <div className="flex flex-wrap gap-5 *:flex-1 *:basis-56">
+            <Field id="email" label="Email" errors={errors.email}>
+              <input id="email" name="email" type="email" autoComplete="email" required className={INPUT} />
+            </Field>
+            <Field id="phone" label="Phone (WhatsApp if you have it)" errors={errors.phone}>
+              <input id="phone" name="phone" type="tel" autoComplete="tel" required placeholder="+234" className={INPUT} />
+            </Field>
           </div>
-        )}
-
-        {/* Step 2: Details + Payment */}
-        {step === 2 && (
-          <div className="animate-fade-up">
-            {/* Selected Tier Summary */}
-            <div
-              className="rounded-xl border p-4 mb-6 flex items-center justify-between"
-              style={{ borderColor: `${tier.color ?? "#888"}40`, backgroundColor: `${tier.color ?? "#888"}08` }}
-            >
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: tier.color ?? "#888" }}>
-                  Selected Tier
-                </p>
-                <p className="font-display text-xl font-bold text-[var(--yif-navy)]">
-                  {tier.name} — {priceDisplay}/year
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="text-xs font-semibold text-[var(--muted)] hover:text-[var(--yif-navy)] underline"
-              >
-                Change
-              </button>
-            </div>
-
-            <form action={formAction}>
-              <input type="hidden" name="tierSlug" value={selectedTierSlug} />
-              <input type="hidden" name="currency" value={selectedCurrency} />
-
-              <h2 className="font-display text-2xl font-semibold text-[var(--yif-navy)] mb-5">
-                Complete Your Application
-              </h2>
-
-              {state.error && (
-                <div className="mb-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-                  {state.error}
-                </div>
-              )}
-
-              {!isLoggedIn && (
-                <div className="mb-6 rounded-xl border border-[var(--yif-cream-dark)] bg-white p-5">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display text-lg font-semibold text-[var(--yif-navy)]">
-                      Create your account
-                    </h3>
-                    <Link href="/login?from=/membership/apply" className="text-xs font-semibold text-[var(--yif-gold)] hover:text-[var(--yif-gold-light)] underline">
-                      Already a member? Log in
-                    </Link>
-                  </div>
-                  <div className="space-y-4">
-                    {[
-                      { id: "fullName", label: "Full Name", type: "text", placeholder: "Adebayo Ogundimu", autoComplete: "name" },
-                      { id: "email", label: "Email", type: "email", placeholder: "you@example.com", autoComplete: "email" },
-                      { id: "password", label: "Password", type: "password", placeholder: "At least 8 characters", autoComplete: "new-password" },
-                    ].map((field) => (
-                      <div key={field.id}>
-                        <label htmlFor={field.id} className="block text-sm font-semibold text-[var(--yif-navy)] mb-1.5">
-                          {field.label} <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                          id={field.id}
-                          name={field.id}
-                          type={field.type}
-                          autoComplete={field.autoComplete}
-                          placeholder={field.placeholder}
-                          {...(field.type === "password" ? { minLength: 8 } : {})}
-                          className="w-full rounded-lg border border-[var(--yif-cream-dark)] bg-white px-4 py-2.5 text-sm text-[var(--yif-charcoal)] placeholder-[var(--muted)] focus:border-[var(--yif-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--yif-navy)]"
-                        />
-                        {state.fieldErrors?.[field.id] && (
-                          <p className="mt-1 text-xs text-red-600">{state.fieldErrors[field.id]![0]}</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-4 mb-6">
-                {/* Phone */}
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-semibold text-[var(--yif-navy)] mb-1.5">
-                    Phone Number <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+1 234 567 8901"
-                    className="w-full rounded-lg border border-[var(--yif-cream-dark)] bg-white px-4 py-2.5 text-sm text-[var(--yif-charcoal)] placeholder-[var(--muted)] focus:border-[var(--yif-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--yif-navy)]"
-                  />
-                  {state.fieldErrors?.phone && (
-                    <p className="mt-1 text-xs text-red-600">{state.fieldErrors.phone[0]}</p>
-                  )}
-                </div>
-
-                {/* Country */}
-                <div>
-                  <label htmlFor="country" className="block text-sm font-semibold text-[var(--yif-navy)] mb-1.5">
-                    Country <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="country"
-                    name="country"
-                    value={country}
-                    onChange={(e) => { setCountry(e.target.value); setStateProvince(""); setCityDistrict(""); }}
-                    className="w-full rounded-lg border border-[var(--yif-cream-dark)] bg-white px-4 py-2.5 text-sm text-[var(--yif-charcoal)] focus:border-[var(--yif-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--yif-navy)]"
-                  >
-                    <option value="">{countries.length === 0 ? "Loading…" : "Select country"}</option>
-                    {countries.map((c) => (
-                      <option key={c.name} value={c.name}>{c.name}</option>
-                    ))}
-                  </select>
-                  {state.fieldErrors?.country && (
-                    <p className="mt-1 text-xs text-red-600">{state.fieldErrors.country[0]}</p>
-                  )}
-                </div>
-
-                {/* State */}
-                <div>
-                  <label htmlFor="stateProvince" className="block text-sm font-semibold text-[var(--yif-navy)] mb-1.5">
-                    State / Province
-                  </label>
-                  <select
-                    id="stateProvince"
-                    name="stateProvince"
-                    value={stateProvince}
-                    disabled={!country || states.length === 0}
-                    onChange={(e) => { setStateProvince(e.target.value); setCityDistrict(""); }}
-                    className="w-full rounded-lg border border-[var(--yif-cream-dark)] bg-white px-4 py-2.5 text-sm text-[var(--yif-charcoal)] focus:border-[var(--yif-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--yif-navy)] disabled:opacity-60"
-                  >
-                    <option value="">{!country ? "Select country first" : states.length === 0 ? "No states available" : "Select state / province"}</option>
-                    {states.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                </div>
-
-                {/* City */}
-                <div>
-                  <label htmlFor="cityDistrict" className="block text-sm font-semibold text-[var(--yif-navy)] mb-1.5">
-                    City / District <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="cityDistrict"
-                    name="cityDistrict"
-                    value={cityDistrict}
-                    disabled={!stateProvince || cities.length === 0}
-                    onChange={(e) => setCityDistrict(e.target.value)}
-                    className="w-full rounded-lg border border-[var(--yif-cream-dark)] bg-white px-4 py-2.5 text-sm text-[var(--yif-charcoal)] focus:border-[var(--yif-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--yif-navy)] disabled:opacity-60"
-                  >
-                    <option value="">{!stateProvince ? "Select state first" : cities.length === 0 ? "No cities available" : "Select city / district"}</option>
-                    {cities.map((c) => <option key={c} value={c}>{c}</option>)}
-                  </select>
-                  {state.fieldErrors?.cityDistrict && (
-                    <p className="mt-1 text-xs text-red-600">{state.fieldErrors.cityDistrict[0]}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* Payment summary */}
-              <div className="rounded-xl bg-[var(--yif-navy)] text-white p-5 mb-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60 mb-3">
-                  Order Summary
-                </p>
-                <div className="flex items-center justify-between text-sm mb-2">
-                  <span className="text-white/80">{tier.name} Membership (1 year)</span>
-                  <span className="font-semibold">{priceDisplay}</span>
-                </div>
-                <div className="border-t border-white/20 mt-3 pt-3 flex items-center justify-between">
-                  <span className="font-semibold">Total Due</span>
-                  <span className="font-display text-xl font-bold text-[var(--yif-gold)]">
-                    {priceDisplay}
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-xs text-[var(--muted)] text-center mb-5">
-                {isInternational
-                  ? `You will be redirected to Stripe to complete payment in ${selectedCurrency}.`
-                  : "You will be redirected to Paystack to complete payment securely."}{" "}
-                Your membership activates immediately after successful payment.
-              </p>
-
-              <button
-                type="submit"
-                disabled={isPending}
-                className="w-full rounded-xl bg-[var(--yif-gold)] py-3.5 text-sm font-bold text-[var(--yif-navy-dark)] hover:bg-[var(--yif-gold-light)] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-              >
-                {isPending ? "Redirecting to payment…" : `Pay ${priceDisplay} Securely`}
-              </button>
-
-              <p className="mt-3 text-center text-xs text-[var(--muted)]">
-                Secured by{" "}
-                <span className="font-semibold text-[var(--yif-charcoal)]">
-                  {isInternational ? "Stripe" : "Paystack"}
-                </span>{" "}
-                · Cancel anytime
-              </p>
-            </form>
+          <Field id="password" label="Password" errors={errors.password} hint="At least 8 characters.">
+            <input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} className={INPUT} />
+          </Field>
+          <div className="flex flex-wrap gap-5 *:flex-1 *:basis-56">
+            <Field id="country" label="Country you live in" errors={errors.country}>
+              <select id="country" name="country" required value={country} onChange={(e) => setCountry(e.target.value)} className={INPUT}>
+                <option value="">{countries.length ? "Select country" : "Loading…"}</option>
+                {countries.map((c) => (
+                  <option key={c.name} value={c.name}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id="stateProvince" label="State or region" errors={errors.stateProvince}>
+              <select id="stateProvince" name="stateProvince" disabled={!states.length} className={INPUT} key={country}>
+                <option value="">
+                  {states.length ? "Select state or region" : country ? "None listed" : "Select country first"}
+                </option>
+                {states.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id="cityDistrict" label="City or district" errors={errors.cityDistrict}>
+              <input id="cityDistrict" name="cityDistrict" autoComplete="address-level2" required className={INPUT} />
+            </Field>
           </div>
-        )}
+
+          <button
+            type="submit"
+            disabled={pending}
+            className="min-h-13 rounded-xl bg-[var(--yif-navy)] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[var(--yif-navy-light)] disabled:opacity-60"
+          >
+            {pending ? "Creating your account…" : "Create my account"}
+          </button>
+          <p className="text-center text-[13px] leading-relaxed text-[#5c5c5c]">
+            By creating an account you agree to our{" "}
+            <Link href="/terms" className="underline">
+              terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="underline">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </form>
       </div>
     </div>
   );

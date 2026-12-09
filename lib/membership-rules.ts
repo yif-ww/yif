@@ -1,6 +1,8 @@
 // lib/membership-rules.ts — membership rules with no database or network, so
 // they can be tested on their own. Used by payment fulfilment (lib/fulfillment.ts).
 
+import { hasActivePlan } from "./membership-access";
+
 /** What a membership payment is for. Matches the values stored with each checkout. */
 export type MembershipPaymentType =
   | "membership" // first activation, or reactivation after expiry
@@ -28,6 +30,27 @@ export function addYears(date: Date, years: number): Date {
   ).getUTCDate();
   result.setUTCDate(Math.min(day, lastDay));
   return result;
+}
+
+/**
+ * What paying for `tier` means for someone with this membership record, or null
+ * when it is not a payment at all (moving down a plan while still paid up).
+ */
+export function choosePaymentType(input: {
+  current: {
+    tierId: string;
+    status: string;
+    expiresAt: Date | null;
+    tier: { sortOrder: number };
+  } | null;
+  tier: { id: string; sortOrder: number };
+  now: Date;
+}): MembershipPaymentType | null {
+  const { current, tier, now } = input;
+  if (!current) return "membership";
+  if (current.tierId === tier.id && current.expiresAt) return "membership_renewal";
+  if (!hasActivePlan(current, now)) return "membership";
+  return tier.sortOrder < current.tier.sortOrder ? null : "membership_upgrade";
 }
 
 /**

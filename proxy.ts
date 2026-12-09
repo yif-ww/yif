@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
     request.cookies.get("__Secure-better-auth.session_token");
 
   if (!sessionCookie) {
-    if (pathname.startsWith("/dashboard") || pathname.startsWith("/admin")) {
+    if (["/dashboard", "/admin", "/subscribe", "/staff"].some((p) => pathname.startsWith(p))) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
       return NextResponse.redirect(loginUrl);
@@ -28,5 +28,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*"],
+  matcher: ["/dashboard/:path*", "/admin/:path*", "/subscribe/:path*", "/staff/:path*"],
 };

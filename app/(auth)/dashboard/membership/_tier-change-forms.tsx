@@ -2,55 +2,11 @@
 
 import { useActionState, useState } from "react";
 import {
-  initMembershipUpgrade,
   scheduleMembershipDowngrade,
   cancelPendingDowngrade,
 } from "./actions";
 
 type ActionState = { error?: string; success?: boolean };
-
-// ─── Upgrade Button ───────────────────────────────────────────────
-// Plain form submit → server action → redirect to Paystack
-export function UpgradeButton({
-  tierSlug,
-  tierName,
-  price,
-  color,
-  label,
-}: {
-  tierSlug: string;
-  tierName: string;
-  price: string;
-  color: string;
-  label?: string;
-}) {
-  const [state, action, pending] = useActionState<ActionState, FormData>(
-    initMembershipUpgrade,
-    {},
-  );
-
-  return (
-    <form action={action} className="w-full">
-      <input type="hidden" name="tierSlug" value={tierSlug} />
-      {state.error && (
-        <p className="text-xs text-red-600 mb-2">{state.error}</p>
-      )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold transition-all disabled:opacity-60"
-        style={{
-          background: color,
-          color: "#fff",
-        }}
-      >
-        {pending
-          ? "Redirecting…"
-          : (label ?? `Upgrade to ${tierName} — ${price}`)}
-      </button>
-    </form>
-  );
-}
 
 // ─── Downgrade Button ─────────────────────────────────────────────
 // Shows a confirmation panel before scheduling the downgrade.

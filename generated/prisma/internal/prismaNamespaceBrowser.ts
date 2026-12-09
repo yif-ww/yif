@@ -71,7 +71,8 @@ export const ModelName = {
   CheckIn: 'CheckIn',
   Donation: 'Donation',
   ScholarshipApplication: 'ScholarshipApplication',
-  Transaction: 'Transaction'
+  Transaction: 'Transaction',
+  PaymentSettings: 'PaymentSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -436,6 +437,10 @@ export const TransactionScalarFieldEnum = {
   metadata: 'metadata',
   rawResponse: 'rawResponse',
   notes: 'notes',
+  receiptSentAt: 'receiptSentAt',
+  reviewedAt: 'reviewedAt',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
   paidAt: 'paidAt',
   fulfilledAt: 'fulfilledAt',
   createdAt: 'createdAt',
@@ -443,6 +448,24 @@ export const TransactionScalarFieldEnum = {
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+export const PaymentSettingsScalarFieldEnum = {
+  id: 'id',
+  bankTransferEnabled: 'bankTransferEnabled',
+  bankName: 'bankName',
+  accountName: 'accountName',
+  accountNumber: 'accountNumber',
+  secondBankName: 'secondBankName',
+  secondAccountName: 'secondAccountName',
+  secondAccountNumber: 'secondAccountNumber',
+  whatsappNumber: 'whatsappNumber',
+  paystackMembershipEnabled: 'paystackMembershipEnabled',
+  updatedAt: 'updatedAt',
+  updatedById: 'updatedById'
+} as const
+
+export type PaymentSettingsScalarFieldEnum = (typeof PaymentSettingsScalarFieldEnum)[keyof typeof PaymentSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "@/lib/auth-client";
+import { ADMIN, PAYMENTS_APPROVER } from "@/lib/roles";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -24,7 +25,14 @@ export default function LoginForm() {
         setError(result.error.message ?? "Invalid email or password.");
       } else {
         const role = (result.data?.user as { role?: string } | null)?.role;
-        router.push(role === "admin" ? "/admin/dashboard" : "/dashboard");
+        // The portal itself sends people without a paid plan to /subscribe.
+        router.push(
+          role === ADMIN
+            ? "/admin/dashboard"
+            : role === PAYMENTS_APPROVER
+              ? "/staff/payments"
+              : "/dashboard",
+        );
       }
     } catch (err) {
       console.error(err);

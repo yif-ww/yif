@@ -7,6 +7,7 @@
 // lib/fulfillment.ts, triggered by the provider's webhook.
 
 import { z } from "zod";
+import { getPaymentSettings } from "@/lib/payment-settings";
 import { prisma } from "@/lib/prisma";
 import { paystackRequest, toKobo } from "@/lib/paystack";
 import { assertStripeConfigured, stripe, toStripeMinor } from "@/lib/stripe";
@@ -226,6 +227,13 @@ export async function startMembershipCheckout(
   };
 
   if (input.currency === "NGN") {
+    if (!(await getPaymentSettings()).paystackMembershipEnabled) {
+      throw new ApiError(
+        409,
+        "PAYMENT_METHOD_UNAVAILABLE",
+        "Please pay by bank transfer on yifww.org.",
+      );
+    }
     const init = await deps.paystackInitialize({
       email,
       amount: toKobo(price),

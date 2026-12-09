@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
+import { PAYMENTS_APPROVER } from "@/lib/roles";
 
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: "⬡" },
@@ -36,6 +37,11 @@ export default function DashboardLayout({
     (user as { role?: string } | undefined)?.role === "admin"
       ? "Admin"
       : "Member";
+
+  const nav =
+    (user as { role?: string } | undefined)?.role === PAYMENTS_APPROVER
+      ? [...NAV, { href: "/staff/payments", label: "Bank transfers", icon: "⇄" }]
+      : NAV;
 
   async function handleSignOut() {
     await signOut();
@@ -77,7 +83,7 @@ export default function DashboardLayout({
 
         {/* Nav */}
         <nav className="flex-1 space-y-0.5">
-          {NAV.map((item) => {
+          {nav.map((item) => {
             const active =
               item.href === "/dashboard"
                 ? pathname === "/dashboard"

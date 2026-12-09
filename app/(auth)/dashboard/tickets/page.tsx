@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 export const metadata: Metadata = {
   title: "My Tickets | YIF Member Portal",
@@ -19,8 +17,7 @@ function metaStr(metadata: unknown, key: string): string {
 }
 
 export default async function TicketsPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
+  const { session } = await requireMemberAccess();
 
   const tickets = await prisma.transaction.findMany({
     where: { userId: session.user.id, purpose: "TICKET", status: "SUCCESS" },

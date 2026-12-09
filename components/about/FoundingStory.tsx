@@ -14,7 +14,7 @@ const TIMELINE = [
     highlight: false,
   },
   {
-    year: "2019",
+    year: "2018",
     title: "UN/ECOSOC Recognition",
     description:
       "The United Nations Economic and Social Council granted YIF Special Consultative Status, recognising the Foundation's significant contributions to culture, community development, and international Yoruba representation. Registration No. IT 28744.",

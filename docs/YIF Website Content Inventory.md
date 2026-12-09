@@ -18,7 +18,7 @@
 
 - Registration Number: IT 28744
 - Founded: 2005/06
-- Status: UN/ECOSOC Special Consultative Status (granted 2019)
+- Status: UN/ECOSOC Special Consultative Status (granted 2018; corrected by the owner on 2026-12-07, earlier drafts said 2019)
 
 **Founding Leadership:**
 
@@ -170,10 +170,11 @@ Capital accumulation for the Foundation to meet its constant, short, and long-ra
 
 **Membership Tiers:**
 
-- Gold: N10,000
-- Silver: N5,000
-- Platinum: N20,000
-- Diamond: N15,000
+- Silver: N10,000
+- Gold: N20,000
+- Diamond: N50,000
+
+(Set by the owner on 2026-12-08, per year. Outside Nigeria: 10, 20 and 50 in USD, GBP or EUR.)
 
 ---
 
@@ -295,10 +296,11 @@ Nigeria
 
 **Membership Tiers (Economic Empowerment Project):**
 
-- Gold: N10,000
-- Silver: N5,000
-- Platinum: N20,000
-- Diamond: N15,000
+- Silver: N10,000
+- Gold: N20,000
+- Diamond: N50,000
+
+(Set by the owner on 2026-12-08, per year. Outside Nigeria: 10, 20 and 50 in USD, GBP or EUR.)
 
 ### 6.2 Membership Benefits
 
@@ -509,7 +511,7 @@ The following statement appears multiple times throughout the website:
 - **Contact Email Addresses:** 2
 - **Phone Numbers:** 3
 - **Website URLs:** 2
-- **Membership Tiers:** 4
+- **Membership Tiers:** 3
 - **Programs/Initiatives:** 4 major programs
 
 ---

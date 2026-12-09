@@ -1,34 +1,29 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
-import { getActiveTiers } from "@/lib/membership";
-import { MembershipApplyForm } from "./_form";
+import { redirect } from "next/navigation";
+import { HOME_FOR } from "@/lib/membership-access";
+import { getViewer } from "@/lib/require-member-access";
 import { pageMetadata } from "@/lib/seo";
+import { RegisterForm } from "./_form";
 
 export const metadata: Metadata = pageMetadata({
   title: "Apply for Membership",
   description:
-    "Apply to join the Yoruba Indigenes' Foundation. Choose a membership tier, complete the short application and become part of the global Yoruba community.",
+    "Apply to join the Yoruba Indigenes' Foundation. Create your free account, then choose a yearly membership plan and become part of the global Yoruba community.",
   path: "/membership/apply",
 });
 
-export default async function MembershipApplyPage() {
-  const [session, tiers] = await Promise.all([
-    auth.api.getSession({ headers: await headers() }),
-    getActiveTiers(),
-  ]);
-  const isLoggedIn = Boolean(session);
+export default async function MembershipApplyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tier?: string; currency?: string }>;
+}) {
+  const { tier, currency } = await searchParams;
+  const viewer = await getViewer();
+  if (viewer) {
+    if (viewer.access === "member") redirect("/dashboard");
+    if (viewer.access === "admin") redirect(HOME_FOR.admin);
+    redirect(tier ? `/subscribe?tier=${encodeURIComponent(tier)}` : "/subscribe");
+  }
 
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[var(--yif-cream)] flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-[var(--yif-navy)] border-t-transparent animate-spin" />
-        </div>
-      }
-    >
-      <MembershipApplyForm isLoggedIn={isLoggedIn} tiers={tiers} />
-    </Suspense>
-  );
+  return <RegisterForm tier={tier} currency={currency} />;
 }

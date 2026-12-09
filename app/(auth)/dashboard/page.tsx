@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 export const metadata: Metadata = {
   title: "Dashboard | YIF Member Portal",
@@ -37,10 +35,7 @@ const QUICK_ACTIONS = [
 ];
 
 export default async function DashboardPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
-  if ((session.user as { role?: string }).role === "admin")
-    redirect("/admin/dashboard");
+  const { session } = await requireMemberAccess();
 
   const userId = session.user.id;
   const firstName = session.user.name?.split(" ")[0] ?? "Member";

@@ -1,9 +1,8 @@
 "use server";
 
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 const profileSchema = z.object({
   name: z.string().min(1, "Name is required").max(100),
@@ -34,8 +33,7 @@ export async function updateProfile(data: {
   cityDistrict: string;
   bio: string;
 }): Promise<{ success: boolean; error?: string }> {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) return { success: false, error: "Unauthorized" };
+  const { session } = await requireMemberAccess();
 
   const parsed = profileSchema.safeParse(data);
   if (!parsed.success) {
@@ -69,8 +67,7 @@ export async function updateNotifications(data: {
   notifMemberUpdates: boolean;
   notifScholarshipNews: boolean;
 }): Promise<{ success: boolean; error?: string }> {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) return { success: false, error: "Unauthorized" };
+  const { session } = await requireMemberAccess();
 
   const parsed = notifSchema.safeParse(data);
   if (!parsed.success) {

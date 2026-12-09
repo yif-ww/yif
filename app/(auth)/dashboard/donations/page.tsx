@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
+import { requireMemberAccess } from "@/lib/require-member-access";
 
 export const metadata: Metadata = {
   title: "My Donations | YIF Member Portal",
@@ -19,8 +17,7 @@ function getCause(metadata: Prisma.JsonValue): string {
 }
 
 export default async function DonationsPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
+  const { session } = await requireMemberAccess();
 
   const donations = await prisma.transaction.findMany({
     where: {

@@ -4,6 +4,9 @@
 //
 //   node scripts/start-test-db.mjs
 //
+// To run a second copy beside another, set TEST_DB_PORT_BASE (default 51313;
+// the database listens on base + 1).
+//
 // It prints a connection address. In a second terminal, from the website folder:
 //
 //   $env:DATABASE_URL = "<that address>"; pnpm prisma migrate deploy      (PowerShell)
@@ -21,12 +24,14 @@ const require = createRequire(import.meta.url);
 const fromPrisma = createRequire(require.resolve("prisma/package.json"));
 const { startPrismaDevServer } = await import(pathToFileURL(fromPrisma.resolve("@prisma/dev")).href);
 
+const base = Number(process.env.TEST_DB_PORT_BASE ?? 51313);
+
 const server = await startPrismaDevServer({
-  name: "yif-test",
+  name: base === 51313 ? "yif-test" : `yif-test-${base}`,
   persistenceMode: "stateless",
-  port: 51313,
-  databasePort: 51314,
-  shadowDatabasePort: 51315,
+  port: base,
+  databasePort: base + 1,
+  shadowDatabasePort: base + 2,
 });
 
 console.log("Throwaway database ready. Connection address:");
