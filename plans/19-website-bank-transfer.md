@@ -89,3 +89,4 @@ Bank transfer for tickets and donations. Receipt upload on the site. Automatic b
 - A transfer whose receipt is marked sent is never replaced by a new one. The member can still cancel it; it then shows in `/admin/transactions` as abandoned, not in the queue.
 - Approvers can be added from any non-admin account (new accounts have the role "user", not "member").
 - Also changed: the admin Overview box "Pending Applications" had buttons that did nothing; it is now "Not paid yet" with a link to the queue.
+- Released 2026-12-09 (PR #6; WhatsApp QR code on the transfer page in PR #7). The first migration run hit the wrong database (see ROADMAP "Working rules"); it was re-run on the one Vercel uses, and the plans and bank details were saved there.
