@@ -163,7 +163,8 @@ export default function PrivacyPage() {
               We use strictly necessary cookies for authentication (session
               tokens). We do not use third-party advertising cookies. You may
               disable cookies in your browser settings, though this may affect
-              site functionality.
+              site functionality. We also use Vercel Analytics to count page
+              visits and see where visitors come from. It does not use cookies.
             </p>
           </section>
 
