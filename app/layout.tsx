@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ORG, SITE_URL } from "@/lib/org-facts";
 import { siteGraph } from "@/lib/schema";
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <JsonLd data={siteGraph()} />
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
