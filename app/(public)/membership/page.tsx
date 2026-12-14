@@ -39,6 +39,31 @@ const STEPS = [
   },
 ];
 
+const BENEFITS = [
+  {
+    title: "Career Opportunities",
+    items: ["Job placement support, at home and in the diaspora"],
+  },
+  {
+    title: "United Nations Access",
+    items: [
+      "Take part in UN programmes anywhere in the world",
+      "Support to attend UN and ECOSOC seminars and conferences",
+      "Guidance towards UN programme and job opportunities",
+    ],
+  },
+  { title: "Education", items: ["Educational and bursary support"] },
+  {
+    title: "Culture and Heritage",
+    items: ["A living home to practise, celebrate and pass on Yoruba culture"],
+  },
+  { title: "Welfare", items: ["Health and food support"] },
+  {
+    title: "Networking",
+    items: ["Meet Yoruba sons and daughters across the world"],
+  },
+];
+
 export default async function MembershipPage() {
   const tiers = await getActiveTiers();
   const range = nairaRange(tiers);
@@ -112,6 +137,41 @@ export default async function MembershipPage() {
         You can pay in naira, US dollars, pounds or euros, and you receive a
         membership number and member-portal access once your payment is confirmed.
       </AnswerSummary>
+
+      {/* Benefits */}
+      <section id="benefits" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--yif-gold)] mb-2">
+              Why Join
+            </p>
+            <h2 className="font-display text-4xl font-semibold text-[var(--yif-navy)]">
+              Your Heritage Is Your Strength
+            </h2>
+            <p className="mt-3 text-[var(--muted)] max-w-xl mx-auto text-sm">
+              Whether you live at home or abroad, membership connects you to
+              opportunity, culture and support.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {BENEFITS.map((benefit) => (
+              <div
+                key={benefit.title}
+                className="rounded-2xl border border-[var(--yif-cream-dark)] border-t-4 border-t-[var(--yif-gold)] bg-[var(--yif-cream)] p-6"
+              >
+                <h3 className="font-display text-lg font-semibold text-[var(--yif-navy)] mb-3">
+                  {benefit.title}
+                </h3>
+                <ul className="space-y-2 text-sm text-[var(--muted)] leading-relaxed">
+                  {benefit.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Tiers */}
       <section id="tiers" className="py-20 px-4 sm:px-6 lg:px-8 bg-[var(--yif-cream)]">

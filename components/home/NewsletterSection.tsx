@@ -1,21 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState, useState } from "react";
+import { subscribeToNewsletter } from "./newsletter-actions";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setLoading(true);
-    // TODO: Replace with real API call in Phase 8 (email integration)
-    await new Promise<void>((resolve) => setTimeout(resolve, 800));
-    setSubmitted(true);
-    setLoading(false);
-  }
+  const [state, action, loading] = useActionState(subscribeToNewsletter, {});
 
   return (
     <section className="relative bg-[var(--yif-terracotta)] py-20 sm:py-24 overflow-hidden">
@@ -41,7 +31,7 @@ export function NewsletterSection() {
           news from the global Yoruba community.
         </p>
 
-        {submitted ? (
+        {state.success ? (
           <div className="inline-flex items-center gap-3 bg-white/15 border border-white/25 rounded-full px-8 py-4 text-white font-semibold">
             <svg
               width="16"
@@ -62,14 +52,16 @@ export function NewsletterSection() {
           </div>
         ) : (
           <form
-            onSubmit={handleSubmit}
+            action={action}
             className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
           >
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
             </label>
             <input
               id="newsletter-email"
+              name="email"
               type="email"
               required
               value={email}
@@ -85,6 +77,12 @@ export function NewsletterSection() {
               {loading ? "Subscribing…" : "Subscribe"}
             </button>
           </form>
+        )}
+
+        {state.message && (
+          <p role="alert" className="mt-4 text-white text-sm font-semibold">
+            {state.message}
+          </p>
         )}
 
         <p className="mt-5 text-white/40 text-xs">

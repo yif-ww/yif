@@ -62,7 +62,7 @@ export default function ContactForm() {
       {state.success === false && !state.errors && (
         <div className="rounded-lg bg-[var(--yif-terracotta)]/10 border border-[var(--yif-terracotta)]/30 px-5 py-4">
           <p className="text-sm text-[var(--yif-terracotta)] font-medium">
-            Something went wrong. Please try again.
+            {state.message ?? "Something went wrong. Please try again."}
           </p>
         </div>
       )}

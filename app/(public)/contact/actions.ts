@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { emailFoundation } from "@/lib/enquiries";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -46,12 +47,19 @@ export async function submitContactForm(
     return { success: false, errors: fieldErrors };
   }
 
-  // Send email via env-configured SMTP
-  // Requires: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO_EMAIL
-  // Integration left for deployment configuration (nodemailer / Resend / etc.)
-  // For now log submission on the server and return success
   const { name, email, subject, message, phone } = result.data;
-  console.log("[YIF Contact Form]", { name, email, subject, phone, message });
+  const sent = await emailFoundation({
+    subject: `Website enquiry (${subject}) from ${name}`,
+    lines: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone ?? "not given"}`, "", message],
+    replyTo: email,
+  });
+
+  if (!sent) {
+    return {
+      success: false,
+      message: "We could not send your message. Please try again, or reach us on WhatsApp.",
+    };
+  }
 
   return {
     success: true,
